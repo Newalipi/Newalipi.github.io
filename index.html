@@ -219,7 +219,12 @@
   .btn-primary{background:var(--crimson);color:var(--on-crimson)}
   .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
   /* Nepali (India) sits right beside "Try the converter" in the hero */
-  .btn-india{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson)}
+  .btn-india{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson);gap:6px}
+  /* small India flag on the same line as "Nepali (India)" — hero button,
+     menu link and section heading; it sits outside the translated text,
+     so it stays in English, नेपाली and Newa-script modes alike */
+  .flag-in{font-size:.92em;line-height:1;flex:0 0 auto}
+  #nepali-india h2 .flag-in{font-size:.8em;margin-right:.28em;vertical-align:.06em}
   .btn:hover{transform:translateY(-1px)}
 
   .hero-card{
@@ -247,7 +252,7 @@
   }
   .nav a:hover{border-color:var(--crimson);color:var(--crimson)}
   /* Nepali (India) sits right beside Converter in the menu */
-  .nav a.nav-india{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson)}
+  .nav a.nav-india{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson);gap:6px}
 
   section{padding:52px 0 8px;scroll-margin-top:72px}
   .section-head{max-width:44rem;margin-bottom:24px}
@@ -609,6 +614,9 @@
     section{scroll-margin-top:176px}
     .detail{scroll-margin-top:176px}
     .india-grid{grid-template-columns:1fr}
+    /* flag stays snug so the hero buttons keep their one-row pairing */
+    .cta-row .btn-india{gap:5px}
+    .nav a.nav-india{gap:4px}
     .india-goal{padding:16px}
     .india-card{padding:14px}
     .india-col-india .india-word{font-size:1.42rem}
@@ -681,7 +689,7 @@
         <a class="btn btn-primary" href="#learn" data-i18n="ctaStart">Start with the letters</a>
         <a class="btn btn-ghost" href="#transliterate" data-i18n="ctaTranslit">English → Nepali</a>
         <a class="btn btn-ghost" href="#converter" data-i18n="ctaConverter">Try the converter</a>
-        <a class="btn btn-ghost btn-india" href="#nepali-india" data-i18n="navIndia">Nepali (India)</a>
+        <a class="btn btn-ghost btn-india" href="#nepali-india"><span class="flag-in" aria-hidden="true">🇮🇳</span><span data-i18n="navIndia">Nepali (India)</span></a>
       </div>
     </div>
     <div class="hero-card">
@@ -705,7 +713,7 @@
     <a href="#practice" data-i18n-html="navPractice">Quiz &amp; tracing</a>
     <a href="#transliterate" data-i18n="navTranslit">English → Nepali</a>
     <a href="#converter" data-i18n="navConverter">Converter</a>
-    <a class="nav-india" href="#nepali-india" data-i18n="navIndia">Nepali (India)</a>
+    <a class="nav-india" href="#nepali-india"><span class="flag-in" aria-hidden="true">🇮🇳</span><span data-i18n="navIndia">Nepali (India)</span></a>
     <a href="#about" data-i18n="navAbout">About the script</a>
   </div>
 </nav>
@@ -767,7 +775,7 @@
   <!-- ================= NEPALI (INDIA) ================= -->
   <section id="nepali-india">
     <div class="section-head">
-      <h2 data-i18n="indiaTitle">Nepali (India)</h2>
+      <h2><span class="flag-in" aria-hidden="true">🇮🇳</span><span data-i18n="indiaTitle">Nepali (India)</span></h2>
       <p data-i18n="indiaIntro">Same language, two homes. Nepali grew up in India too — in Darjeeling, Kalimpong (कालेबुङ), Siliguri (सिलगढी), Sikkim and Assam — and on 20 August 1992 it was recognised in the Constitution of India. Living in a different home, some words stayed the same and some became different. This section shows both, side by side.</p>
     </div>
     <div class="india-goal">
