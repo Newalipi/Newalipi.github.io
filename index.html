@@ -16,7 +16,7 @@
 <meta name="description" content="Learn to read Nepali in Newa (Prachalit) script: vowels, consonants, vowel signs, numbers, everyday words, a quiz, tracing practice, a Devanagari–Newa converter, unlimited online English-to-Nepali translation and Roman Nepali transliteration into Devanagari and Newa script, with word suggestions while you type, plus Nepali (India): how Indian Nepali differs from Nepal's Nepali, word by word." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   @font-face{
     font-family:"Noto Sans Newa";
@@ -101,7 +101,7 @@
 
   /* ---------- system language + theme menu ---------- */
   .langbar{background:var(--surface);border-bottom:1px solid var(--line)}
-  .langbar-inner{display:flex;align-items:center;gap:12px 36px;flex-wrap:wrap;padding-top:max(10px,env(safe-area-inset-top,0px));padding-bottom:10px}
+  .langbar-inner{display:flex;align-items:center;gap:12px 26px;flex-wrap:wrap;padding-top:max(10px,env(safe-area-inset-top,0px));padding-bottom:10px}
   .setting{display:flex;align-items:center;gap:14px}
   .setting-theme{margin-left:auto}
   .langbar-label{line-height:1.3}
@@ -112,7 +112,7 @@
     overflow:hidden;background:var(--bg);
   }
   .seg-btn{
-    border:0;background:transparent;padding:9px 18px;font-weight:700;font-size:1rem;
+    border:0;background:transparent;padding:9px 15px;font-weight:700;font-size:1rem;
     display:inline-flex;align-items:center;justify-content:center;gap:7px;
     transition:background .15s ease,color .15s ease;
   }
@@ -122,6 +122,8 @@
   .seg-btn svg{width:17px;height:17px;flex:0 0 auto}
   .lang-btn-dev{font-family:"Nepali Jha Always","Noto Sans Devanagari",sans-serif}
   .lang-btn-newa{font-family:"Noto Sans Newa",sans-serif}
+  .lang-btn-hi{font-family:"Noto Sans Devanagari",sans-serif}
+  .lang-btn-bn{font-family:"Noto Sans Bengali",sans-serif}
   /* mobile: two compact rows — small label at the left, switch beside it,
      both switches aligned; the whole menu is about 110px tall */
   @media (max-width:700px){
@@ -142,8 +144,17 @@
       font-size:.85rem;line-height:1.2;white-space:nowrap;gap:4px;
     }
     .seg-btn svg{width:15px;height:15px}
+    /* five language choices: label on its own line, choices wrap into
+       two neat rows — English / नेपाली / Newa script, then हिन्दी / বাংলা */
+    .setting-lang{grid-template-columns:1fr;gap:4px}
+    #langSwitch{flex-wrap:wrap;border-radius:18px}
+    #langSwitch .lang-btn{flex:1 1 22%}
     /* the Newa-script choice is the longest text, so it gets the widest share */
-    .lang-btn[data-lang="ne-newa"]{flex:1.35 1 0;font-size:.82rem}
+    #langSwitch .lang-btn[data-lang="ne-newa"]{flex:1.7 1 36%;font-size:.8rem}
+    #langSwitch .lang-btn[data-lang="hi"],#langSwitch .lang-btn[data-lang="bn"]{
+      flex:1 1 40%;border-top:1px solid var(--line);
+    }
+    #langSwitch .lang-btn[data-lang="hi"]{border-left:0}
     .theme-btn[data-theme-choice="system"]{flex:1.2 1 0}
     .logo-bar{padding:12px 16px 0}
   }
@@ -161,6 +172,20 @@
   html[data-lang-mode="ne-newa"] body,
   html[data-lang-mode="ne-newa"] h1,html[data-lang-mode="ne-newa"] h2,html[data-lang-mode="ne-newa"] h3{
     font-family:"Noto Sans Newa","Nepali Jha Always","Noto Sans Devanagari",sans-serif;
+  }
+  html[data-lang-mode="hi"] body,
+  html[data-lang-mode="hi"] h1,html[data-lang-mode="hi"] h2,html[data-lang-mode="hi"] h3{
+    font-family:"Noto Sans Devanagari","Baloo 2",system-ui,sans-serif;
+  }
+  html[data-lang-mode="bn"] body,
+  html[data-lang-mode="bn"] h1,html[data-lang-mode="bn"] h2,html[data-lang-mode="bn"] h3{
+    font-family:"Noto Sans Bengali","Nepali Jha Always","Noto Sans Devanagari",sans-serif;
+  }
+  html[data-lang-mode="bn"] body{line-height:1.65}
+  /* Bangla explanations that were pinned to the Nepali-झ font */
+  html[data-lang-mode="bn"] .detail .note,html[data-lang-mode="bn"] .group-title,
+  html[data-lang-mode="bn"] .quiz-feedback,html[data-lang-mode="bn"] .translit-guide{
+    font-family:"Noto Sans Bengali","Nepali Jha Always","Noto Sans Devanagari",sans-serif;
   }
   html[data-lang-mode="ne-newa"] body{line-height:1.7}
   html[data-lang-mode="ne-newa"] h1,html[data-lang-mode="ne-newa"] h2,html[data-lang-mode="ne-newa"] h3{line-height:1.45}
@@ -493,7 +518,7 @@
   .footer-brand{text-align:center;margin:0 0 22px}
   .footer-location{
     margin:10px 0 0;font-size:1.05rem;font-weight:600;color:var(--ink);
-    font-family:"Nepali Jha Always","Noto Sans Newa","Noto Sans Devanagari",sans-serif;
+    font-family:"Nepali Jha Always","Noto Sans Newa","Noto Sans Bengali","Noto Sans Devanagari",sans-serif;
   }
 
   @media (max-width:860px){
@@ -588,7 +613,9 @@
     .langbar-label b{font-size:.72rem}
     .seg-btn{font-size:.8rem;padding:6px 2px}
     .seg-btn svg{width:14px;height:14px}
-    .lang-btn[data-lang="ne-newa"]{flex:1.5 1 0;font-size:.72rem}
+    .setting-lang{grid-template-columns:1fr}
+    #langSwitch .lang-btn{font-size:.78rem}
+    #langSwitch .lang-btn[data-lang="ne-newa"]{font-size:.68rem}
     .nav a{font-size:.86rem}
     .letters{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))}
     .letter-card .glyph{font-size:1.95rem}
@@ -625,7 +652,7 @@
   .india-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}
   .india-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .india-num{color:var(--muted);font-size:.88rem;font-weight:700}
-  .india-en{font-family:"Baloo 2","Noto Sans Devanagari",sans-serif;font-weight:800;font-size:1.12rem;margin-right:auto}
+  .india-en{font-family:"Baloo 2","Noto Sans Bengali","Noto Sans Devanagari",sans-serif;font-weight:800;font-size:1.12rem;margin-right:auto}
   .badge{border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:700;line-height:1.5;white-space:nowrap}
   .badge-ok{background:var(--good-soft);color:var(--good)}
   .badge-wait{background:var(--gold-soft);color:var(--ink)}
@@ -667,7 +694,7 @@
 
 <div class="langbar">
   <div class="wrap langbar-inner">
-    <div class="setting">
+    <div class="setting setting-lang">
       <div class="langbar-label">
         <b data-i18n="sysLang">System language</b>
       </div>
@@ -677,6 +704,10 @@
           aria-label="नेपाली">नेपाली</button>
         <button class="seg-btn lang-btn lang-btn-newa" data-lang="ne-newa" aria-pressed="false" lang="ne-Newa"
           aria-label="नेपाली नेवा लिपिमा">𑐣𑐾𑐥𑐵𑐮 · 𑐣𑐾𑐰𑐵 𑐮𑐶𑐥𑐶</button>
+        <button class="seg-btn lang-btn lang-btn-hi" data-lang="hi" aria-pressed="false" lang="hi"
+          aria-label="हिन्दी">हिन्दी</button>
+        <button class="seg-btn lang-btn lang-btn-bn" data-lang="bn" aria-pressed="false" lang="bn"
+          aria-label="বাংলা">বাংলা</button>
       </div>
     </div>
     <div class="setting setting-theme">
@@ -732,7 +763,7 @@
       <h1 data-i18n-html="heroTitle">Learn <span class="accent">Newa</span> Letters</h1>
       <p class="lede" data-i18n-html="heroLede">Read <strong>Nepali in Newa (Prachalit) script</strong> — one letter at a time.
         Same language you speak, written in the old script of the Kathmandu Valley.</p>
-      <div class="script-choice" aria-label="Nepali in two scripts">
+      <div class="script-choice" id="scriptChoice" aria-label="Nepali in two scripts">
         <div><b data-i18n="scriptDeva">Nepali — Devanagari</b><span class="word dev-word">नेपाल</span></div>
         <div><b data-i18n="scriptNewa">Nepali — Newa script</b><span class="word newa">𑐣𑐾𑐥𑐵𑐮</span></div>
       </div>
@@ -757,7 +788,7 @@
   </div>
 </header>
 
-<nav class="nav" aria-label="Sections">
+<nav class="nav" id="mainNav" aria-label="Sections">
   <div class="wrap nav-inner">
     <a href="#learn" data-i18n-html="navLetters">Letters <span class="newa">𑐀𑐎</span></a>
     <a href="#words" data-i18n="navWords">Everyday words</a>
@@ -778,7 +809,7 @@
       <p data-i18n="learnIntro">Tap any letter to see it big, with an example word. When you know a letter well, mark it — watch your progress grow.</p>
     </div>
 
-    <div class="tabs" role="group" aria-label="Letter groups">
+    <div class="tabs" id="letterTabs" role="group" aria-label="Letter groups">
       <button class="tab" data-cat="vowel" aria-pressed="true" data-i18n="tabVowel">स्वर · Vowels</button>
       <button class="tab" data-cat="consonant" aria-pressed="false" data-i18n="tabConsonant">व्यञ्जन · Consonants</button>
       <button class="tab" data-cat="matra" aria-pressed="false" data-i18n="tabMatra">मात्रा · Vowel signs</button>
@@ -839,7 +870,7 @@
     <div class="india-tools">
       <input class="search" id="indiaSearch" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Search — try “door”, “dailo” or “दैलो”" aria-label="Search Indian Nepali words" />
     </div>
-    <div class="tabs india-filters" role="group" aria-label="Word categories">
+    <div class="tabs india-filters" id="indiaCatTabs" role="group" aria-label="Word categories">
       <button class="tab" data-india-cat="all" aria-pressed="true" data-i18n="catAll">All</button>
       <button class="tab" data-india-cat="home" aria-pressed="false" data-i18n="catHome">Home</button>
       <button class="tab" data-india-cat="food" aria-pressed="false" data-i18n="catFood">Food</button>
@@ -848,7 +879,7 @@
       <button class="tab" data-india-cat="verbs" aria-pressed="false" data-i18n="catVerbs">Verbs &amp; common</button>
       <button class="tab" data-india-cat="place" aria-pressed="false" data-i18n="catPlace">Place names</button>
     </div>
-    <div class="tabs india-filters" role="group" aria-label="Same or different">
+    <div class="tabs india-filters" id="indiaKindTabs" role="group" aria-label="Same or different">
       <button class="tab" data-india-kind="all" aria-pressed="true" data-i18n="filterAll">All words</button>
       <button class="tab" data-india-kind="different" aria-pressed="false" data-i18n="filterDiff">Different only</button>
       <button class="tab" data-india-kind="same" aria-pressed="false" data-i18n="filterSame">Same only</button>
@@ -869,7 +900,7 @@
       <div class="panel">
         <h3 data-i18n="quizTitle">Letter quiz</h3>
         <p class="sub" data-i18n="quizSub">Pick the right answer. Build a streak!</p>
-        <div class="quiz-modes" role="group" aria-label="Quiz direction">
+        <div class="quiz-modes" id="quizModes" role="group" aria-label="Quiz direction">
           <button class="tab" id="quizModeA" aria-pressed="true" data-i18n="quizModeA">Newa → sound</button>
           <button class="tab" id="quizModeB" aria-pressed="false" data-i18n="quizModeB">Sound → Newa</button>
         </div>
@@ -909,7 +940,7 @@
         Word suggestions appear while you type. Roman Nepali (<strong>namaste, mero naam</strong>) also works — tap its button below.</p>
     </div>
     <div class="converter">
-      <div class="translit-modes" role="group" aria-label="Translation mode">
+      <div class="translit-modes" id="translitModes" role="group" aria-label="Translation mode">
         <button class="mode-btn" id="modeEnglish" data-translit-mode="english" aria-pressed="true" data-i18n="modeEnglish">English → Nepali</button>
         <button class="mode-btn" id="modeRoman" data-translit-mode="roman" aria-pressed="false" data-i18n="modeRoman">Roman Nepali → Nepali</button>
       </div>
@@ -977,7 +1008,7 @@
       <p data-i18n="convIntro">Type Nepali in Devanagari and read it in Newa script — or the other way round. Your name, your village, a whole poem: try anything.</p>
     </div>
     <div class="converter">
-      <div class="conv-dir" role="group" aria-label="Conversion direction">
+      <div class="conv-dir" id="convDir" role="group" aria-label="Conversion direction">
         <button class="tab" id="dirToNewa" aria-pressed="true" data-i18n-html="dirToNewa">Devanagari → <span class="newa">𑐣𑐾𑐥𑐵𑐮</span> Newa</button>
         <button class="tab" id="dirToDev" aria-pressed="false" data-i18n-html="dirToDev"><span class="newa">𑐣𑐾𑐥𑐵𑐮</span> Newa → Devanagari</button>
       </div>
@@ -1174,145 +1205,162 @@ function convert(text, map){
 }
 function toNewa(text){ return convert(text, DEV_TO_NEWA); }
 
-/* ============ system language: English / Nepali Devanagari (Nepali झ) / Nepali in Newa script ============
-   UI strings are kept in English and Nepali (Devanagari). The Newa-script
+/* ============ system language: English / Nepali (Devanagari, Nepali झ) /
+   Nepali in Newa script / Hindi (हिन्दी) / Bangla (বাংলা) ============
+   UI strings are kept in English, Nepali, Hindi and Bangla. The Newa-script
    version is the same Nepali text converted letter for letter with toNewa(),
-   so the two Nepali options always say exactly the same thing. */
-var currentLang = "en"; /* "en" | "ne" | "ne-newa" */
+   so the two Nepali options always say exactly the same thing. Learning
+   content itself (Newa letters, Devanagari examples, Nepali words such as
+   कालेबुङ, सिलगढी, दैलो) is never translated — only labels, instructions
+   and meaning explanations follow the chosen language. */
+var currentLang = "en"; /* "en" | "ne" | "ne-newa" | "hi" | "bn" */
 var STR = {
-  docTitle:{en:"Learn Newa Letters — Nepali in Newa Script",ne:"नेवा अक्षर सिक्नुहोस् — नेपाली नेवा लिपिमा"},
-  sysLang:{en:"System language",ne:"प्रणालीको भाषा"},
-  theme:{en:"Theme",ne:"थिम"},
-  themeSystem:{en:"System",ne:"प्रणाली"},
-  themeLight:{en:"Light",ne:"उज्यालो"},
-  themeDark:{en:"Dark",ne:"अँध्यारो"},
-  heroTitle:{en:'Learn <span class="accent">Newa</span> Letters',ne:'<span class="accent">नेवा</span> अक्षर सिक्नुहोस्'},
-  heroLede:{en:'Read <strong>Nepali in Newa (Prachalit) script</strong> — one letter at a time. Same language you speak, written in the old script of the Kathmandu Valley.',ne:'<strong>नेपाली नेवा (प्रचलित) लिपिमा</strong> पढ्न सिक्नुहोस् — एक-एक अक्षर गर्दै। तपाईंले बोल्ने उही भाषा, काठमाडौं उपत्यकाको पुरानो लिपिमा लेखिएको।'},
-  scriptDeva:{en:"Nepali — Devanagari",ne:"नेपाली — देवनागरी"},
-  scriptNewa:{en:"Nepali — Newa script",ne:"नेपाली — नेवा लिपि"},
-  ctaStart:{en:"Start with the letters",ne:"अक्षरबाट सुरु गर्नुहोस्"},
-  ctaTranslit:{en:"English → Nepali",ne:"अङ्ग्रेजी → नेपाली"},
-  ctaConverter:{en:"Try the converter",ne:"रूपान्तरक चलाउनुहोस्"},
-  heroCardText:{en:"Every Devanagari letter has a Newa partner. Learn the partners, and you can read Nepali in Newa script.",ne:"हरेक देवनागरी अक्षरको एउटा नेवा साथी छ। साथीहरू चिन्नुहोस्, अनि तपाईं नेपाली नेवा लिपिमा पढ्न सक्नुहुन्छ।"},
-  bhanuTitle:{en:"Adikavi (आदिकवि) — first poet of Nepali",ne:"आदिकवि — नेपालीका पहिलो कवि"},
-  bhanuName:{en:'Bhanubhakta Acharya <span class="bhanu-dev">भानुभक्त आचार्य</span>',ne:"भानुभक्त आचार्य"},
-  bhanuDates:{en:"Born 13 July 1814 (29 Ashadh 1871 BS), Chundi Ramgha, Tanahun · Died 1868 (1925 BS), Setighat, Tanahun",ne:"जन्म: १३ जुलाई १८१४ (२९ असार १८७१ वि.सं.), चुण्डी रम्घा, तनहुँ · मृत्यु: १८६८ (१९२५ वि.सं.), सेतीघाट, तनहुँ"},
-  bhanuBody1:{en:"He first translated the Ramayana from Sanskrit into simple Nepali verse — the Bhanubhakta Ramayana. People who did not know Sanskrit could now hear and read the great story in their own mother tongue.",ne:"उहाँले पहिलो पटक रामायण संस्कृतबाट सरल नेपाली पद्यमा अनुवाद गर्नुभयो — भानुभक्त रामायण। संस्कृत नजान्ने मानिसले पनि अब यो महान् कथा आफ्नै मातृभाषामा सुन्न र पढ्न सके।"},
-  bhanuBody2:{en:"His writing gave Nepali a shared literary form and dignity. Every year, Bhanu Jayanti on his birthday is celebrated in Nepal, Darjeeling, Sikkim and Nepali communities everywhere.",ne:"उहाँको लेखाइले नेपालीलाई साझा साहित्यिक रूप र गरिमा दियो। हरेक वर्ष उहाँको जन्मदिनमा भानु जयन्ती नेपाल, दार्जिलिङ, सिक्किम र जहाँ-जहाँ नेपाली समुदाय छ, त्यहाँ मनाइन्छ।"},
-  bhanuAlt:{en:"Portrait of Bhanubhakta Acharya wearing a red topi",ne:"रातो टोपी लगाउनुभएका भानुभक्त आचार्यको तस्बिर"},
-  navLetters:{en:'Letters <span class="newa">𑐀𑐎</span>',ne:'अक्षरहरू <span class="newa">𑐀𑐎</span>'},
-  navWords:{en:"Everyday words",ne:"दैनिक शब्दहरू"},
-  navPractice:{en:"Quiz &amp; tracing",ne:"प्रश्नोत्तरी र लेखाइ"},
-  navTranslit:{en:"English → Nepali",ne:"अङ्ग्रेजी → नेपाली"},
-  navConverter:{en:"Converter",ne:"रूपान्तरक"},
-  navAbout:{en:"About the script",ne:"लिपिबारे"},
-  navIndia:{en:"Nepali (India)",ne:"नेपाली (भारत)"},
-  indiaTitle:{en:"Nepali (India)",ne:"नेपाली (भारत)"},
-  indiaIntro:{en:"Same language, two homes. Nepali grew up in India too — in Darjeeling, Kalimpong (कालेबुङ), Siliguri (सिलगढी), Sikkim and Assam — and on 20 August 1992 it was recognised in the Constitution of India. Living in a different home, some words stayed the same and some became different. This section shows both, side by side.",ne:"उही भाषा, दुई घर। नेपाली भारतमा पनि हुर्कियो — दार्जिलिङ, कालेबुङ, सिलगढी, सिक्किम र आसाममा — र २० अगस्ट १९९२ मा यसले भारतको संविधानमा मान्यता पायो। फरक घरमा बस्दा केही शब्द उस्तै रहे, केही फरक भए। यस खण्डमा दुवै सँगसँगै देखाइएका छन्।"},
-  indiaGoal:{en:"Goal: at least 1,000 words. This is the first 100, corrected batch by batch by Pratyaksha. ✓ = confirmed by Pratyaksha. ? = still to be confirmed — a guess, not final. Internet lists get Indian Nepali wrong (door is दैलो, not दरवाजा; path stays बाटो; tea stays चिया), so every word here waits for Pratyaksha's correction.",ne:"लक्ष्य: कम्तीमा १,००० शब्द। यो पहिलो १०० शब्द हो, प्रत्यक्षाले समूह-समूहमा सच्याउँदै हुनुहुन्छ। ✓ = प्रत्यक्षाले पुष्टि गरेको। ? = पुष्टि हुन बाँकी — अनुमान मात्र, अन्तिम होइन। इन्टरनेटका सूचीले भारतीय नेपाली गलत लेख्छन् (ढोका दैलो हो, दरवाजा होइन; बाटो बाटो नै रहन्छ; चिया चिया नै रहन्छ), त्यसैले यहाँको हरेक शब्द प्रत्यक्षाको सच्याइको पर्खाइमा छ।"},
-  indiaProgress:{en:"{n} of 1,000 words · first batch",ne:"१,००० मध्ये {n} शब्द · पहिलो समूह"},
-  indiaSearchPh:{en:"Search — try “door”, “dailo” or “दैलो”",ne:"खोज्नुहोस् — “door”, “dailo” वा “दैलो”"},
-  catAll:{en:"All",ne:"सबै"},
-  catHome:{en:"Home",ne:"घर"},
-  catFood:{en:"Food",ne:"खाना"},
-  catFamily:{en:"Family",ne:"परिवार"},
-  catDaily:{en:"Daily life",ne:"दैनिक जीवन"},
-  catVerbs:{en:"Verbs & common",ne:"क्रिया र चल्ती शब्द"},
-  catPlace:{en:"Place names",ne:"ठाउँका नाम"},
-  filterAll:{en:"All words",ne:"सबै शब्द"},
-  filterDiff:{en:"Different only",ne:"फरक मात्र"},
-  filterSame:{en:"Same only",ne:"उही मात्र"},
-  filterConfirmed:{en:"✓ Confirmed only",ne:"✓ पुष्टि भएका मात्र"},
-  colNepal:{en:"Nepal's Nepali",ne:"नेपालको नेपाली"},
-  colIndia:{en:"Nepali (India)",ne:"नेपाली (भारत)"},
-  colNewa:{en:"In Newa script",ne:"नेवा लिपिमा"},
-  englishName:{en:"English name",ne:"अङ्ग्रेजी नाम"},
-  confirmed:{en:"✓ Confirmed",ne:"✓ पुष्टि भएको"},
-  toConfirm:{en:"? To be confirmed",ne:"? पुष्टि हुन बाँकी"},
-  sameWord:{en:"Same word",ne:"उही शब्द"},
-  diffWord:{en:"Different word",ne:"फरक शब्द"},
-  placeWord:{en:"Place name",ne:"ठाउँको नाम"},
-  indiaShowing:{en:"Showing {n} of {total} words",ne:"{total} मध्ये {n} शब्द देखाइएको छ"},
-  indiaNone:{en:"No word matches. Try another search or filter.",ne:"कुनै शब्द मिलेन। अर्को खोज वा छनोट चलाउनुहोस्।"},
-  indiaNote:{en:"This list grows batch by batch — first 100 words now, at least 1,000 the goal. Words with ? are not final until Pratyaksha confirms them.",ne:"यो सूची समूह-समूहमा बढ्दै जान्छ — अहिले पहिलो १०० शब्द, लक्ष्य कम्तीमा १,०००। ? भएका शब्द प्रत्यक्षाले पुष्टि नगरेसम्म अन्तिम होइनन्।"},
-  learnTitle:{en:'Letters <span class="newa">𑐀𑐎𑑂𑐲𑐬</span>',ne:'अक्षरहरू <span class="newa">𑐀𑐎𑑂𑐲𑐬</span>'},
-  learnIntro:{en:"Tap any letter to see it big, with an example word. When you know a letter well, mark it — watch your progress grow.",ne:"कुनै अक्षर छोएर त्यसलाई ठुलो रूपमा उदाहरण शब्दसहित हेर्नुहोस्। राम्ररी चिनेको अक्षरमा चिनो लगाउनुहोस् — तपाईंको प्रगति बढेको हेर्नुहोस्।"},
-  tabVowel:{en:"स्वर · Vowels",ne:"स्वर"},
-  tabConsonant:{en:"व्यञ्जन · Consonants",ne:"व्यञ्जन"},
-  tabMatra:{en:"मात्रा · Vowel signs",ne:"मात्रा"},
-  tabNumber:{en:"अङ्क · Numbers",ne:"अङ्क"},
-  tabExtra:{en:"Extra Newa letters",ne:"थप नेवा अक्षरहरू"},
-  searchPh:{en:"Search — try “ka”, “क” or “book”",ne:"खोज्नुहोस् — “ka”, “क” वा “किताब”"},
-  thisVisit:{en:"this visit",ne:"यस पटक"},
-  traceThis:{en:"✎ Trace this letter",ne:"✎ यो अक्षरको अभ्यास"},
-  wordsTitle:{en:'Everyday words <span class="newa">𑐱𑐧𑑂𑐡</span>',ne:'दैनिक शब्दहरू <span class="newa">𑐱𑐧𑑂𑐡</span>'},
-  wordsIntro:{en:"Nepali words you already know, in Newa script. Tap a word to open it in the converter and see it change.",ne:"तपाईंले चिनेका नेपाली शब्दहरू नेवा लिपिमा। कुनै शब्द छोएर रूपान्तरकमा खोल्नुहोस् र बदलिएको हेर्नुहोस्।"},
-  practiceTitle:{en:'Practice <span class="newa">𑐀𑐨𑑂𑐫𑐵𑐳</span>',ne:'अभ्यास <span class="newa">𑐀𑐨𑑂𑐫𑐵𑐳</span>'},
-  practiceIntro:{en:"A quick quiz to test your eyes, and tracing to teach your hand.",ne:"आँखा जाँच्न छोटो प्रश्नोत्तरी, हात सिकाउन लेखाइ अभ्यास।"},
-  quizTitle:{en:"Letter quiz",ne:"अक्षर प्रश्नोत्तरी"},
-  quizSub:{en:"Pick the right answer. Build a streak!",ne:"सही उत्तर छान्नुहोस्। लगातार सही दिनुहोस्!"},
-  quizModeA:{en:"Newa → sound",ne:"नेवा → आवाज"},
-  quizModeB:{en:"Sound → Newa",ne:"आवाज → नेवा"},
-  quizNext:{en:"Next letter →",ne:"अर्को अक्षर →"},
-  traceTitle:{en:"Trace the letter",ne:"अक्षर लेखेर अभ्यास गर्नुहोस्"},
-  traceSub:{en:"Draw over the faint letter with your finger or mouse. Now tracing:",ne:"फिका अक्षरमाथि औँला वा माउसले लेख्नुहोस्। अहिले अभ्यास:"},
-  traceClear:{en:"Clear",ne:"मेट्नुहोस्"},
-  traceRandom:{en:"Another letter",ne:"अर्को अक्षर"},
-  translitTitle:{en:'English → Nepali <span class="newa">𑐣𑐾𑐥𑐵𑐮</span>',ne:'अङ्ग्रेजी → नेपाली <span class="newa">𑐣𑐾𑐥𑐵𑐮</span>'},
-  translitIntro:{en:'Type English words or sentences — <strong>water, friend, good morning, I love my mother tongue</strong> — and read the Nepali translation in <strong>Devanagari and Newa script, both at once</strong>. <strong>Any English word or sentence works — online translation is unlimited</strong>, and the built-in dictionary answers instantly. Word suggestions appear while you type: tap the correct word, and the next word is predicted for you. Roman Nepali (<strong>namaste, mero naam</strong>) also works — tap its button below.',ne:'अङ्ग्रेजी शब्द वा वाक्य लेख्नुहोस् — <strong>water, friend, good morning, I love my mother tongue</strong> — र नेपाली अनुवाद <strong>देवनागरी र नेवा लिपि दुवैमा एकैसाथ</strong> पढ्नुहोस्। <strong>कुनै पनि अङ्ग्रेजी शब्द वा वाक्य चल्छ — अनलाइन अनुवाद असीमित छ</strong>, र भित्रको शब्दकोशले तुरुन्तै उत्तर दिन्छ। लेख्दै गर्दा शब्द सुझाव देखिन्छ: सही शब्द छुनुहोस्, अर्को शब्दको अनुमान पनि देखिन्छ। रोमन नेपाली (<strong>namaste, mero naam</strong>) पनि चल्छ — तल त्यसको बटन छुनुहोस्।'},
-  modeEnglish:{en:"English → Nepali",ne:"अङ्ग्रेजी → नेपाली"},
-  modeRoman:{en:"Roman Nepali → Nepali",ne:"रोमन नेपाली → नेपाली"},
-  translitLabelEn:{en:"English",ne:"अङ्ग्रेजी"},
-  translitGuideEn:{en:'Try: <b>water</b> पानी · <b>friend</b> साथी · <b>good morning</b> शुभ प्रभात · <b>mother</b> आमा · <b>language</b> भाषा',ne:'चलाउनुहोस्: <b>water</b> पानी · <b>friend</b> साथी · <b>good morning</b> शुभ प्रभात · <b>mother</b> आमा · <b>language</b> भाषा'},
-  translitNoteEn:{en:'Any English word or sentence can be translated online — unlimited words. The built-in dictionary answers instantly while the online translation loads, and keeps working without internet.',ne:'कुनै पनि अङ्ग्रेजी शब्द वा वाक्य अनलाइन अनुवाद गर्न सकिन्छ — असीमित शब्द। अनलाइन अनुवाद आउँदासम्म भित्रको शब्दकोशले तुरुन्तै उत्तर दिन्छ, र इन्टरनेट नभए पनि चल्छ।'},
-  translateBtn:{en:"Translate online",ne:"अनलाइन अनुवाद गर्नुहोस्"},
-  statusReady:{en:"Online translation ready — unlimited words",ne:"अनलाइन अनुवाद तयार छ — असीमित शब्द"},
-  statusLoading:{en:"Dictionary shown — translating online…",ne:"शब्दकोश देखाइएको छ — अनलाइन अनुवाद हुँदै छ…"},
-  statusOnline:{en:"✓ Online translation — unlimited words",ne:"✓ अनलाइन अनुवाद — असीमित शब्द"},
-  statusOffline:{en:"Dictionary only — no internet or online service unavailable",ne:"शब्दकोश मात्र — इन्टरनेट छैन वा अनलाइन सेवा उपलब्ध छैन"},
-  predictComplete:{en:"Word suggestions — tap the correct word",ne:"शब्द सुझाव — सही शब्द छुनुहोस्"},
-  predictNext:{en:"Predicted next word — tap to add",ne:"अर्को शब्दको अनुमान — थप्न छुनुहोस्"},
-  predictHint:{en:"Tap a word to use it · ↓ key for keyboard",ne:"शब्द छोएर प्रयोग गर्नुहोस् · किबोर्डमा ↓ कुञ्जी"},
-  predictNone:{en:"No suggestion yet — keep typing.",ne:"अहिले सुझाव छैन — लेख्दै जानुहोस्।"},
-  translitLabel:{en:"English letters · Roman Nepali",ne:"अङ्ग्रेजी अक्षर · रोमन नेपाली"},
-  translitGuide:{en:'Long sound: <b>aa</b> आ · <b>ee</b> ई · <b>oo</b> ऊ &nbsp;·&nbsp; <b>chh</b> छ · <b>jh</b> झ · <b>sh</b> श · <b>ai</b> ऐ · <b>au</b> औ · <b>~</b> ँ',ne:'लामो आवाज: <b>aa</b> आ · <b>ee</b> ई · <b>oo</b> ऊ &nbsp;·&nbsp; <b>chh</b> छ · <b>jh</b> झ · <b>sh</b> श · <b>ai</b> ऐ · <b>au</b> औ · <b>~</b> ँ'},
-  tryLabel:{en:"Try:",ne:"चलाएर हेर्नुहोस्:"},
-  labelDeva:{en:"नेपाली · Devanagari",ne:"नेपाली · देवनागरी"},
-  labelNewa:{en:'<span class="newa">𑐣𑐾𑐥𑐵𑐮</span> · Newa script',ne:'<span class="newa">𑐣𑐾𑐥𑐵𑐮</span> · नेवा लिपि'},
-  copy:{en:"Copy",ne:"कपी गर्नुहोस्"},
-  translitNote:{en:'Spelling follows common Roman Nepali. If a word looks short, try a long sound — <strong>pani</strong> पानी, <strong>saathi</strong> साथी.',ne:'हिज्जे चल्ती रोमन नेपालीअनुसार छ। शब्द छोटो देखिए लामो आवाज चलाउनुहोस् — <strong>pani</strong> पानी, <strong>saathi</strong> साथी.'},
-  convTitle:{en:'Converter <span class="newa">𑐧𑐡𑐮𑑂𑐣𑐸𑐴𑑀𑐳𑑂</span>',ne:'रूपान्तरक <span class="newa">𑐧𑐡𑐮𑑂𑐣𑐸𑐴𑑀𑐳𑑂</span>'},
-  convIntro:{en:"Type Nepali in Devanagari and read it in Newa script — or the other way round. Your name, your village, a whole poem: try anything.",ne:"नेपाली देवनागरीमा लेखेर नेवा लिपिमा पढ्नुहोस् — वा उल्टो पनि। तपाईंको नाम, तपाईंको गाउँ, पूरै कविता: जे पनि चलाउनुहोस्।"},
-  dirToNewa:{en:'Devanagari → <span class="newa">𑐣𑐾𑐥𑐵𑐮</span> Newa',ne:'देवनागरी → <span class="newa">𑐣𑐾𑐥𑐵𑐮</span> नेवा'},
-  dirToDev:{en:'<span class="newa">𑐣𑐾𑐥𑐵𑐮</span> Newa → Devanagari',ne:'<span class="newa">𑐣𑐾𑐥𑐵𑐮</span> नेवा → देवनागरी'},
-  copyResult:{en:"Copy result",ne:"नतिजा कपी गर्नुहोस्"},
-  aboutTitle:{en:"About the script",ne:"लिपिबारे"},
-  aboutIntro:{en:"Newa script is also called Prachalit. It is the traditional script of the Newar people of the Kathmandu Valley, used for centuries in manuscripts, inscriptions and books.",ne:"नेवा लिपिलाई प्रचलित पनि भनिन्छ। यो काठमाडौं उपत्यकाका नेवार समुदायको परम्परागत लिपि हो, शताब्दीयौँदेखि हस्तलिखित ग्रन्थ, शिलालेख र किताबमा प्रयोग भएको।"},
-  about1Title:{en:"One sound, one letter",ne:"एउटा आवाज, एउटा अक्षर"},
-  about1Body:{en:"Newa works like Devanagari: consonants carry a small “a”, vowel signs (मात्रा) change the sound, and the halanta 𑑂 joins letters together — क् + ष = क्ष.",ne:"नेवा देवनागरीझैँ चल्छ: व्यञ्जनमा सानो “अ” हुन्छ, मात्राले आवाज बदल्छ, र हलन्त 𑑂 ले अक्षर जोड्छ — क् + ष = क्ष।"},
-  about2Title:{en:"Nepali, two scripts",ne:"नेपाली, दुई लिपि"},
-  about2Body:{en:"Nepali is usually written in Devanagari, but the same words can be written in Newa script: नेपाल भाषा, letter for letter. A language can live in more than one script.",ne:"नेपाली प्रायः देवनागरीमा लेखिन्छ, तर उही शब्द नेवा लिपिमा पनि लेख्न सकिन्छ: नेपाल भाषा, अक्षर-अक्षर मिलाएर। एउटा भाषा एकभन्दा बढी लिपिमा बाँच्न सक्छ।"},
-  about3Title:{en:"In Unicode since 2014",ne:"सन् २०१४ देखि युनिकोडमा"},
-  about3Body:{en:"Newa joined Unicode in 2014 (Unicode 7.0) (block U+11400–U+1147F), so phones and computers can show it with a font like Noto Sans Newa — the free font used on this page.",ne:"नेवा सन् २०१४ मा युनिकोडमा आयो (युनिकोड ७.०, खण्ड U+11400–U+1147F), त्यसैले फोन र कम्प्युटरले नोटो सान्स नेवाजस्तो फन्टले यसलाई देखाउन सक्छन् — यस पृष्ठमा प्रयोग भएको निःशुल्क फन्ट।"},
-  footerLocation:{en:"सिलगढी, दार्जिलिङ · Siliguri, Darjeeling",ne:"सिलगढी, दार्जिलिङ"},
-  footer1:{en:'<span class="newa">𑐩𑐵𑐟𑐺𑐨𑐵𑐲𑐵 𑐧𑐔𑐵𑐍𑑄</span> · मातृभाषा बचाऔं — save the mother tongue.',ne:'<span class="newa">𑐩𑐵𑐟𑐺𑐨𑐵𑐲𑐵 𑐧𑐔𑐵𑐍𑑄</span> · मातृभाषा बचाऔं।'},
-  footer2:{en:'Letters shown in Noto Sans Newa, a free open-source font (SIL Open Font License). Devanagari is shown in the Nepali Jha Always font, so <span class="dev-word">झ</span> always has its Nepali shape. Letter shapes follow the Unicode Newa block.',ne:"अक्षरहरू निःशुल्क खुला फन्ट नोटो सान्स नेवामा देखाइएका छन्। देवनागरी नेपाली झ सधैँ फन्टमा छ, त्यसैले झ सधैँ नेपाली रूपमा देखिन्छ। अक्षरका आकार युनिकोड नेवा खण्डअनुसार छन्।"},
-  know:{en:"✓ I know this letter",ne:"✓ यो अक्षर चिन्छु"},
-  knownUndo:{en:"✓ Known — tap to undo",ne:"✓ चिनियो — फिर्ता गर्न छुनुहोस्"},
-  progress:{en:"{c} of {t} letters known",ne:"{t} मध्ये {c} अक्षर चिनियो"},
-  emptySearch:{en:"No letter matches “{q}” in this group. Try another search.",ne:"यस समूहमा “{q}” सँग मिल्ने अक्षर छैन। अर्को खोज चलाउनुहोस्।"},
-  quizAskSound:{en:"Which sound is this letter?",ne:"यो अक्षरको आवाज कुन हो?"},
-  quizAskLetter:{en:"Which Newa letter makes this sound?",ne:"यो आवाज कुन नेवा अक्षरले दिन्छ?"},
-  score:{en:"Score {s} · Streak {k}",ne:"अङ्क {s} · लगातार {k}"},
-  correct:{en:"✓ Correct! {d} · {r}{ex}",ne:"✓ सही! {d} · {r}{ex}"},
-  notQuite:{en:"Not quite. It is {d} · {r}{ex}.",ne:"मिलेन। यो {d} · {r} हो{ex}।"},
-  asIn:{en:" — as in {w} ({m})",ne:" — जस्तै {w}"},
-  copied:{en:"✓ Copied!",ne:"✓ कपी भयो!"},
-  writeFirst:{en:"Write something first.",ne:"पहिला केही लेख्नुहोस्।"},
-  copyFail:{en:"Copy did not work here — select the result and copy it.",ne:"यहाँ कपी भएन — नतिजा छानेर कपी गर्नुहोस्।"},
-  phWriteDeva:{en:"यहाँ लेख्नुहोस्…",ne:"यहाँ लेख्नुहोस्…"},
-  phOutNewa:{en:"Newa script will appear here…",ne:"नेवा लिपि यहाँ देखिन्छ…"},
-  phOutDeva:{en:"Devanagari will appear here…",ne:"देवनागरी यहाँ देखिन्छ…"}
+  docTitle:{en:"Learn Newa Letters — Nepali in Newa Script",ne:"नेवा अक्षर सिक्नुहोस् — नेपाली नेवा लिपिमा",hi:"नेवा अक्षर सीखें — नेवा लिपि में नेपाली",bn:"নেওয়া অক্ষর শিখুন — নেওয়া লিপিতে নেপালি"},
+  sysLang:{en:"System language",ne:"प्रणालीको भाषा",hi:"सिस्टम भाषा",bn:"সিস্টেমের ভাষা"},
+  theme:{en:"Theme",ne:"थिम",hi:"थीम",bn:"থিম"},
+  themeSystem:{en:"System",ne:"प्रणाली",hi:"सिस्टम",bn:"সিস্টেম"},
+  themeLight:{en:"Light",ne:"उज्यालो",hi:"लाइट",bn:"লাইট"},
+  themeDark:{en:"Dark",ne:"अँध्यारो",hi:"डार्क",bn:"ডার্ক"},
+  heroTitle:{en:'Learn <span class="accent">Newa</span> Letters',ne:'<span class="accent">नेवा</span> अक्षर सिक्नुहोस्',hi:"<span class=\"accent\">नेवा</span> अक्षर सीखें",bn:"<span class=\"accent\">নেওয়া</span> অক্ষর শিখুন"},
+  heroLede:{en:'Read <strong>Nepali in Newa (Prachalit) script</strong> — one letter at a time. Same language you speak, written in the old script of the Kathmandu Valley.',ne:'<strong>नेपाली नेवा (प्रचलित) लिपिमा</strong> पढ्न सिक्नुहोस् — एक-एक अक्षर गर्दै। तपाईंले बोल्ने उही भाषा, काठमाडौं उपत्यकाको पुरानो लिपिमा लेखिएको।',hi:"एक-एक अक्षर करके <strong>नेवा (प्रचलित) लिपि में नेपाली</strong> पढ़ना सीखें। वही भाषा जो आप बोलते हैं, काठमांडू घाटी की पुरानी लिपि में लिखी हुई।",bn:"একটি একটি করে অক্ষর শিখে <strong>নেওয়া (প্রচলিত) লিপিতে নেপালি</strong> পড়তে শিখুন। আপনি যে ভাষায় কথা বলেন, সেই ভাষাই কাঠমান্ডু উপত্যকার পুরনো লিপিতে লেখা।"},
+  scriptDeva:{en:"Nepali — Devanagari",ne:"नेपाली — देवनागरी",hi:"नेपाली — देवनागरी",bn:"নেপালি — দেবনাগরী"},
+  scriptNewa:{en:"Nepali — Newa script",ne:"नेपाली — नेवा लिपि",hi:"नेपाली — नेवा लिपि",bn:"নেপালি — নেওয়া লিপি"},
+  ctaStart:{en:"Start with the letters",ne:"अक्षरबाट सुरु गर्नुहोस्",hi:"अक्षरों से शुरुआत करें",bn:"অক্ষর দিয়ে শুরু করুন"},
+  ctaTranslit:{en:"English → Nepali",ne:"अङ्ग्रेजी → नेपाली",hi:"अंग्रेज़ी → नेपाली",bn:"ইংরেজি → নেপালি"},
+  ctaConverter:{en:"Try the converter",ne:"रूपान्तरक चलाउनुहोस्",hi:"कन्वर्टर आज़माएँ",bn:"কনভার্টার ব্যবহার করে দেখুন"},
+  heroCardText:{en:"Every Devanagari letter has a Newa partner. Learn the partners, and you can read Nepali in Newa script.",ne:"हरेक देवनागरी अक्षरको एउटा नेवा साथी छ। साथीहरू चिन्नुहोस्, अनि तपाईं नेपाली नेवा लिपिमा पढ्न सक्नुहुन्छ।",hi:"हर देवनागरी अक्षर का एक नेवा साथी है। साथियों को पहचानिए, फिर आप नेवा लिपि में नेपाली पढ़ सकेंगे।",bn:"প্রতিটি দেবনাগরী অক্ষরের একটি নেওয়া সঙ্গী আছে। সঙ্গীদের চিনুন, তাহলেই আপনি নেওয়া লিপিতে নেপালি পড়তে পারবেন।"},
+  bhanuTitle:{en:"Adikavi (आदिकवि) — first poet of Nepali",ne:"आदिकवि — नेपालीका पहिलो कवि",hi:"आदिकवि — नेपाली के पहले कवि",bn:"আদিকবি (आदिकवि) — নেপালি ভাষার প্রথম কবি"},
+  bhanuName:{en:'Bhanubhakta Acharya <span class="bhanu-dev">भानुभक्त आचार्य</span>',ne:"भानुभक्त आचार्य",hi:"भानुभक्त आचार्य",bn:"ভানুভক্ত আচার্য <span class=\"bhanu-dev\">भानुभक्त आचार्य</span>"},
+  bhanuDates:{en:"Born 13 July 1814 (29 Ashadh 1871 BS), Chundi Ramgha, Tanahun · Died 1868 (1925 BS), Setighat, Tanahun",ne:"जन्म: १३ जुलाई १८१४ (२९ असार १८७१ वि.सं.), चुण्डी रम्घा, तनहुँ · मृत्यु: १८६८ (१९२५ वि.सं.), सेतीघाट, तनहुँ",hi:"जन्म: १३ जुलाई १८१४ (२९ आषाढ़ १८७१ वि.सं.), चुण्डी रम्घा, तनहुँ · मृत्यु: १८६८ (१९२५ वि.सं.), सेतीघाट, तनहुँ",bn:"জন্ম: ১৩ জুলাই ১৮১৪ (২৯ আষাঢ় ১৮৭১ বি.সং.), চুন্ডি রমঘা, তনহুঁ · মৃত্যু: ১৮৬৮ (১৯২৫ বি.সং.), সেতিঘাট, তনহুঁ"},
+  bhanuBody1:{en:"He first translated the Ramayana from Sanskrit into simple Nepali verse — the Bhanubhakta Ramayana. People who did not know Sanskrit could now hear and read the great story in their own mother tongue.",ne:"उहाँले पहिलो पटक रामायण संस्कृतबाट सरल नेपाली पद्यमा अनुवाद गर्नुभयो — भानुभक्त रामायण। संस्कृत नजान्ने मानिसले पनि अब यो महान् कथा आफ्नै मातृभाषामा सुन्न र पढ्न सके।",hi:"उन्होंने पहली बार रामायण का संस्कृत से सरल नेपाली पद्य में अनुवाद किया — भानुभक्त रामायण। जो लोग संस्कृत नहीं जानते थे, वे भी अब यह महान कथा अपनी मातृभाषा में सुन और पढ़ सकते थे।",bn:"তিনি প্রথমবার রামায়ণ সংস্কৃত থেকে সহজ নেপালি পদ্যে অনুবাদ করেন — ভানুভক্ত রামায়ণ। যাঁরা সংস্কৃত জানতেন না, তাঁরাও এখন এই মহান কাহিনি নিজের মাতৃভাষায় শুনতে ও পড়তে পারলেন।"},
+  bhanuBody2:{en:"His writing gave Nepali a shared literary form and dignity. Every year, Bhanu Jayanti on his birthday is celebrated in Nepal, Darjeeling, Sikkim and Nepali communities everywhere.",ne:"उहाँको लेखाइले नेपालीलाई साझा साहित्यिक रूप र गरिमा दियो। हरेक वर्ष उहाँको जन्मदिनमा भानु जयन्ती नेपाल, दार्जिलिङ, सिक्किम र जहाँ-जहाँ नेपाली समुदाय छ, त्यहाँ मनाइन्छ।",hi:"उनके लेखन ने नेपाली को साझा साहित्यिक रूप और गरिमा दी। हर वर्ष उनके जन्मदिन पर भानु जयंती नेपाल, दार्जिलिंग, सिक्किम और हर जगह नेपाली समुदायों में मनाई जाती है।",bn:"তাঁর লেখা নেপালি ভাষাকে একটি অভিন্ন সাহিত্যিক রূপ ও মর্যাদা দিয়েছে। প্রতি বছর তাঁর জন্মদিনে নেপাল, দার্জিলিং, সিকিম এবং সব জায়গার নেপালি সম্প্রদায়ে ভানু জয়ন্তী পালিত হয়।"},
+  bhanuAlt:{en:"Portrait of Bhanubhakta Acharya wearing a red topi",ne:"रातो टोपी लगाउनुभएका भानुभक्त आचार्यको तस्बिर",hi:"लाल टोपी पहने भानुभक्त आचार्य का चित्र",bn:"লাল টুপি পরা ভানুভক্ত আচার্যের ছবি"},
+  navLetters:{en:'Letters <span class="newa">𑐀𑐎</span>',ne:'अक्षरहरू <span class="newa">𑐀𑐎</span>',hi:"अक्षर <span class=\"newa\">𑐀𑐎</span>",bn:"অক্ষর <span class=\"newa\">𑐀𑐎</span>"},
+  navWords:{en:"Everyday words",ne:"दैनिक शब्दहरू",hi:"रोज़ के शब्द",bn:"প্রতিদিনের শব্দ"},
+  navPractice:{en:"Quiz &amp; tracing",ne:"प्रश्नोत्तरी र लेखाइ",hi:"प्रश्नोत्तरी और लेखन अभ्यास",bn:"কুইজ ও লেখার অনুশীলন"},
+  navTranslit:{en:"English → Nepali",ne:"अङ्ग्रेजी → नेपाली",hi:"अंग्रेज़ी → नेपाली",bn:"ইংরেজি → নেপালি"},
+  navConverter:{en:"Converter",ne:"रूपान्तरक",hi:"कन्वर्टर",bn:"কনভার্টার"},
+  navAbout:{en:"About the script",ne:"लिपिबारे",hi:"लिपि के बारे में",bn:"লিপি সম্পর্কে"},
+  navIndia:{en:"Nepali (India)",ne:"नेपाली (भारत)",hi:"नेपाली (भारत)",bn:"নেপালি (ভারত)"},
+  indiaTitle:{en:"Nepali (India)",ne:"नेपाली (भारत)",hi:"नेपाली (भारत)",bn:"নেপালি (ভারত)"},
+  indiaIntro:{en:"Same language, two homes. Nepali grew up in India too — in Darjeeling, Kalimpong (कालेबुङ), Siliguri (सिलगढी), Sikkim and Assam — and on 20 August 1992 it was recognised in the Constitution of India. Living in a different home, some words stayed the same and some became different. This section shows both, side by side.",ne:"उही भाषा, दुई घर। नेपाली भारतमा पनि हुर्कियो — दार्जिलिङ, कालेबुङ, सिलगढी, सिक्किम र आसाममा — र २० अगस्ट १९९२ मा यसले भारतको संविधानमा मान्यता पायो। फरक घरमा बस्दा केही शब्द उस्तै रहे, केही फरक भए। यस खण्डमा दुवै सँगसँगै देखाइएका छन्।",hi:"एक ही भाषा, दो घर। नेपाली भारत में भी बड़ी हुई — दार्जिलिंग, कालिम्पोंग (कालेबुङ), सिलीगुड़ी (सिलगढी), सिक्किम और असम में — और २० अगस्त १९९२ को उसे भारत के संविधान में मान्यता मिली। अलग घर में रहते हुए कुछ शब्द वैसे ही रहे और कुछ बदल गए। इस भाग में दोनों साथ-साथ दिखाए गए हैं।",bn:"একই ভাষা, দুটি বাড়ি। নেপালি ভারতেও বড় হয়েছে — দার্জিলিং, কালিম্পং (कालेबुङ), শিলিগুড়ি (सिलगढी), সিকিম ও অসমে — এবং ২০ আগস্ট ১৯৯২-এ ভারতের সংবিধানে এটি স্বীকৃতি পায়। আলাদা বাড়িতে থাকতে থাকতে কিছু শব্দ একই রয়ে গেছে, কিছু বদলে গেছে। এই অংশে দুটোই পাশাপাশি দেখানো হয়েছে।"},
+  indiaGoal:{en:"Goal: at least 1,000 words. This is the first 100, corrected batch by batch by Pratyaksha. ✓ = confirmed by Pratyaksha. ? = still to be confirmed — a guess, not final. Internet lists get Indian Nepali wrong (door is दैलो, not दरवाजा; path stays बाटो; tea stays चिया), so every word here waits for Pratyaksha's correction.",ne:"लक्ष्य: कम्तीमा १,००० शब्द। यो पहिलो १०० शब्द हो, प्रत्यक्षाले समूह-समूहमा सच्याउँदै हुनुहुन्छ। ✓ = प्रत्यक्षाले पुष्टि गरेको। ? = पुष्टि हुन बाँकी — अनुमान मात्र, अन्तिम होइन। इन्टरनेटका सूचीले भारतीय नेपाली गलत लेख्छन् (ढोका दैलो हो, दरवाजा होइन; बाटो बाटो नै रहन्छ; चिया चिया नै रहन्छ), त्यसैले यहाँको हरेक शब्द प्रत्यक्षाको सच्याइको पर्खाइमा छ।",hi:"लक्ष्य: कम से कम १,००० शब्द। ये पहले १०० शब्द हैं, जिन्हें प्रत्यक्षा समूह-दर-समूह सुधार रहे हैं। ✓ = प्रत्यक्षा द्वारा पुष्ट। ? = पुष्टि बाकी — केवल अनुमान, अंतिम नहीं। इंटरनेट की सूचियाँ भारतीय नेपाली गलत लिखती हैं (द्वार के लिए दैलो है, दरवाजा नहीं; रास्ता बाटो ही रहता है; चाय चिया ही रहती है), इसलिए यहाँ हर शब्द प्रत्यक्षा के सुधार की प्रतीक्षा करता है।",bn:"লক্ষ্য: অন্তত ১,০০০ শব্দ। এগুলো প্রথম ১০০ শব্দ, প্রত্যক্ষা দল ধরে ধরে সংশোধন করছেন। ✓ = প্রত্যক্ষার দ্বারা নিশ্চিত। ? = নিশ্চিত করা বাকি — শুধু অনুমান, চূড়ান্ত নয়। ইন্টারনেটের তালিকা ভারতীয় নেপালি ভুল লেখে (দরজা হলো दैलो, दरवाजा নয়; পথ बाटो-ই থাকে; চা चिया-ই থাকে), তাই এখানে প্রতিটি শব্দ প্রত্যক্ষার সংশোধনের অপেক্ষায় আছে।"},
+  indiaProgress:{en:"{n} of 1,000 words · first batch",ne:"१,००० मध्ये {n} शब्द · पहिलो समूह",hi:"{n} / १,००० शब्द · पहला समूह",bn:"১,০০০-এর মধ্যে {n} শব্দ · প্রথম দল"},
+  indiaSearchPh:{en:"Search — try “door”, “dailo” or “दैलो”",ne:"खोज्नुहोस् — “door”, “dailo” वा “दैलो”",hi:"खोजें — “door”, “dailo” या “दैलो” आज़माएँ",bn:"খুঁজুন — “door”, “dailo” বা “दैलो” লিখে দেখুন"},
+  catAll:{en:"All",ne:"सबै",hi:"सभी",bn:"সব"},
+  catHome:{en:"Home",ne:"घर",hi:"घर",bn:"বাড়ি"},
+  catFood:{en:"Food",ne:"खाना",hi:"खाना",bn:"খাবার"},
+  catFamily:{en:"Family",ne:"परिवार",hi:"परिवार",bn:"পরিবার"},
+  catDaily:{en:"Daily life",ne:"दैनिक जीवन",hi:"रोज़ का जीवन",bn:"প্রতিদিনের জীবন"},
+  catVerbs:{en:"Verbs & common",ne:"क्रिया र चल्ती शब्द",hi:"क्रिया और आम शब्द",bn:"ক্রিয়া ও সাধারণ শব্দ"},
+  catPlace:{en:"Place names",ne:"ठाउँका नाम",hi:"स्थानों के नाम",bn:"জায়গার নাম"},
+  filterAll:{en:"All words",ne:"सबै शब्द",hi:"सभी शब्द",bn:"সব শব্দ"},
+  filterDiff:{en:"Different only",ne:"फरक मात्र",hi:"केवल अलग",bn:"শুধু আলাদা"},
+  filterSame:{en:"Same only",ne:"उही मात्र",hi:"केवल एक जैसे",bn:"শুধু একই"},
+  filterConfirmed:{en:"✓ Confirmed only",ne:"✓ पुष्टि भएका मात्र",hi:"✓ केवल पुष्ट",bn:"✓ শুধু নিশ্চিত"},
+  colNepal:{en:"Nepal's Nepali",ne:"नेपालको नेपाली",hi:"नेपाल की नेपाली",bn:"নেপালের নেপালি"},
+  colIndia:{en:"Nepali (India)",ne:"नेपाली (भारत)",hi:"नेपाली (भारत)",bn:"নেপালি (ভারত)"},
+  colNewa:{en:"In Newa script",ne:"नेवा लिपिमा",hi:"नेवा लिपि में",bn:"নেওয়া লিপিতে"},
+  englishName:{en:"English name",ne:"अङ्ग्रेजी नाम",hi:"अंग्रेज़ी नाम",bn:"ইংরেজি নাম"},
+  confirmed:{en:"✓ Confirmed",ne:"✓ पुष्टि भएको",hi:"✓ पुष्ट",bn:"✓ নিশ্চিত"},
+  toConfirm:{en:"? To be confirmed",ne:"? पुष्टि हुन बाँकी",hi:"? पुष्टि बाकी",bn:"? নিশ্চিত করা বাকি"},
+  sameWord:{en:"Same word",ne:"उही शब्द",hi:"एक ही शब्द",bn:"একই শব্দ"},
+  diffWord:{en:"Different word",ne:"फरक शब्द",hi:"अलग शब्द",bn:"আলাদা শব্দ"},
+  placeWord:{en:"Place name",ne:"ठाउँको नाम",hi:"स्थान का नाम",bn:"জায়গার নাম"},
+  indiaShowing:{en:"Showing {n} of {total} words",ne:"{total} मध्ये {n} शब्द देखाइएको छ",hi:"{total} में से {n} शब्द दिखाए गए हैं",bn:"{total}টির মধ্যে {n}টি শব্দ দেখানো হচ্ছে"},
+  indiaNone:{en:"No word matches. Try another search or filter.",ne:"कुनै शब्द मिलेन। अर्को खोज वा छनोट चलाउनुहोस्।",hi:"कोई शब्द नहीं मिला। दूसरी खोज या छँटाई आज़माएँ।",bn:"কোনো শব্দ মেলেনি। অন্য খোঁজ বা বাছাই ব্যবহার করে দেখুন।"},
+  indiaNote:{en:"This list grows batch by batch — first 100 words now, at least 1,000 the goal. Words with ? are not final until Pratyaksha confirms them.",ne:"यो सूची समूह-समूहमा बढ्दै जान्छ — अहिले पहिलो १०० शब्द, लक्ष्य कम्तीमा १,०००। ? भएका शब्द प्रत्यक्षाले पुष्टि नगरेसम्म अन्तिम होइनन्।",hi:"यह सूची समूह-दर-समूह बढ़ती है — अभी पहले १०० शब्द, लक्ष्य कम से कम १,०००। ? वाले शब्द प्रत्यक्षा के पुष्ट करने तक अंतिम नहीं हैं।",bn:"এই তালিকা দল ধরে ধরে বাড়ে — এখন প্রথম ১০০ শব্দ, লক্ষ্য অন্তত ১,০০০। ? থাকা শব্দ প্রত্যক্ষা নিশ্চিত না করা পর্যন্ত চূড়ান্ত নয়।"},
+  learnTitle:{en:'Letters <span class="newa">𑐀𑐎𑑂𑐲𑐬</span>',ne:'अक्षरहरू <span class="newa">𑐀𑐎𑑂𑐲𑐬</span>',hi:"अक्षर <span class=\"newa\">𑐀𑐎𑑂𑐲𑐬</span>",bn:"অক্ষর <span class=\"newa\">𑐀𑐎𑑂𑐲𑐬</span>"},
+  learnIntro:{en:"Tap any letter to see it big, with an example word. When you know a letter well, mark it — watch your progress grow.",ne:"कुनै अक्षर छोएर त्यसलाई ठुलो रूपमा उदाहरण शब्दसहित हेर्नुहोस्। राम्ररी चिनेको अक्षरमा चिनो लगाउनुहोस् — तपाईंको प्रगति बढेको हेर्नुहोस्।",hi:"किसी अक्षर को छूकर उसे उदाहरण शब्द के साथ बड़ा देखें। जो अक्षर अच्छी तरह पहचान लें, उस पर निशान लगाएँ — अपनी प्रगति बढ़ती देखें।",bn:"কোনো অক্ষরে স্পর্শ করে উদাহরণ শব্দসহ বড় করে দেখুন। যে অক্ষর ভালো করে চিনে ফেলেছেন, তাতে চিহ্ন দিন — আপনার অগ্রগতি বাড়তে দেখুন।"},
+  tabVowel:{en:"स्वर · Vowels",ne:"स्वर",hi:"स्वर · स्वर वर्ण",bn:"স্বর (स्वर) · স্বরবর্ণ"},
+  tabConsonant:{en:"व्यञ्जन · Consonants",ne:"व्यञ्जन",hi:"व्यञ्जन · व्यंजन वर्ण",bn:"ব্যঞ্জন (व्यञ्जन) · ব্যঞ্জনবর্ণ"},
+  tabMatra:{en:"मात्रा · Vowel signs",ne:"मात्रा",hi:"मात्रा · स्वर चिह्न",bn:"মাত্রা (मात्रा) · স্বরচিহ্ন"},
+  tabNumber:{en:"अङ्क · Numbers",ne:"अङ्क",hi:"अङ्क · अंक",bn:"অঙ্ক (अङ्क) · সংখ্যা"},
+  tabExtra:{en:"Extra Newa letters",ne:"थप नेवा अक्षरहरू",hi:"अतिरिक्त नेवा अक्षर",bn:"অতিরিক্ত নেওয়া অক্ষর"},
+  searchPh:{en:"Search — try “ka”, “क” or “book”",ne:"खोज्नुहोस् — “ka”, “क” वा “किताब”",hi:"खोजें — “ka”, “क” या “किताब” आज़माएँ",bn:"খুঁজুন — “ka”, “क” বা “किताब” লিখে দেখুন"},
+  thisVisit:{en:"this visit",ne:"यस पटक",hi:"इस बार",bn:"এইবার"},
+  traceThis:{en:"✎ Trace this letter",ne:"✎ यो अक्षरको अभ्यास",hi:"✎ इस अक्षर का अभ्यास करें",bn:"✎ এই অক্ষরের অনুশীলন করুন"},
+  wordsTitle:{en:'Everyday words <span class="newa">𑐱𑐧𑑂𑐡</span>',ne:'दैनिक शब्दहरू <span class="newa">𑐱𑐧𑑂𑐡</span>',hi:"रोज़ के शब्द <span class=\"newa\">𑐱𑐧𑑂𑐡</span>",bn:"প্রতিদিনের শব্দ <span class=\"newa\">𑐱𑐧𑑂𑐡</span>"},
+  wordsIntro:{en:"Nepali words you already know, in Newa script. Tap a word to open it in the converter and see it change.",ne:"तपाईंले चिनेका नेपाली शब्दहरू नेवा लिपिमा। कुनै शब्द छोएर रूपान्तरकमा खोल्नुहोस् र बदलिएको हेर्नुहोस्।",hi:"आपके जाने हुए नेपाली शब्द, नेवा लिपि में। किसी शब्द को छूकर कन्वर्टर में खोलें और उसे बदलते देखें।",bn:"আপনার জানা নেপালি শব্দ, নেওয়া লিপিতে। কোনো শব্দে স্পর্শ করে কনভার্টারে খুলুন এবং বদলাতে দেখুন।"},
+  practiceTitle:{en:'Practice <span class="newa">𑐀𑐨𑑂𑐫𑐵𑐳</span>',ne:'अभ्यास <span class="newa">𑐀𑐨𑑂𑐫𑐵𑐳</span>',hi:"अभ्यास <span class=\"newa\">𑐀𑐨𑑂𑐫𑐵𑐳</span>",bn:"অনুশীলন <span class=\"newa\">𑐀𑐨𑑂𑐫𑐵𑐳</span>"},
+  practiceIntro:{en:"A quick quiz to test your eyes, and tracing to teach your hand.",ne:"आँखा जाँच्न छोटो प्रश्नोत्तरी, हात सिकाउन लेखाइ अभ्यास।",hi:"आँखों को परखने के लिए छोटी प्रश्नोत्तरी, और हाथ को सिखाने के लिए लेखन अभ्यास।",bn:"চোখ পরীক্ষার জন্য ছোট কুইজ, আর হাত শেখানোর জন্য লেখার অনুশীলন।"},
+  quizTitle:{en:"Letter quiz",ne:"अक्षर प्रश्नोत्तरी",hi:"अक्षर प्रश्नोत्तरी",bn:"অক্ষর কুইজ"},
+  quizSub:{en:"Pick the right answer. Build a streak!",ne:"सही उत्तर छान्नुहोस्। लगातार सही दिनुहोस्!",hi:"सही उत्तर चुनें। लगातार सही देते रहें!",bn:"সঠিক উত্তর বেছে নিন। পরপর সঠিক উত্তর দিন!"},
+  quizModeA:{en:"Newa → sound",ne:"नेवा → आवाज",hi:"नेवा → ध्वनि",bn:"নেওয়া → ধ্বনি"},
+  quizModeB:{en:"Sound → Newa",ne:"आवाज → नेवा",hi:"ध्वनि → नेवा",bn:"ধ্বনি → নেওয়া"},
+  quizNext:{en:"Next letter →",ne:"अर्को अक्षर →",hi:"अगला अक्षर →",bn:"পরের অক্ষর →"},
+  traceTitle:{en:"Trace the letter",ne:"अक्षर लेखेर अभ्यास गर्नुहोस्",hi:"अक्षर लिखकर अभ्यास करें",bn:"অক্ষর লিখে অনুশীলন করুন"},
+  traceSub:{en:"Draw over the faint letter with your finger or mouse. Now tracing:",ne:"फिका अक्षरमाथि औँला वा माउसले लेख्नुहोस्। अहिले अभ्यास:",hi:"हल्के अक्षर के ऊपर उँगली या माउस से लिखें। अभी अभ्यास:",bn:"হালকা অক্ষরের ওপর আঙুল বা মাউস দিয়ে লিখুন। এখন অনুশীলন:"},
+  traceClear:{en:"Clear",ne:"मेट्नुहोस्",hi:"मिटाएँ",bn:"মুছুন"},
+  traceRandom:{en:"Another letter",ne:"अर्को अक्षर",hi:"दूसरा अक्षर",bn:"অন্য অক্ষর"},
+  translitTitle:{en:'English → Nepali <span class="newa">𑐣𑐾𑐥𑐵𑐮</span>',ne:'अङ्ग्रेजी → नेपाली <span class="newa">𑐣𑐾𑐥𑐵𑐮</span>',hi:"अंग्रेज़ी → नेपाली <span class=\"newa\">𑐣𑐾𑐥𑐵𑐮</span>",bn:"ইংরেজি → নেপালি <span class=\"newa\">𑐣𑐾𑐥𑐵𑐮</span>"},
+  translitIntro:{en:'Type English words or sentences — <strong>water, friend, good morning, I love my mother tongue</strong> — and read the Nepali translation in <strong>Devanagari and Newa script, both at once</strong>. <strong>Any English word or sentence works — online translation is unlimited</strong>, and the built-in dictionary answers instantly. Word suggestions appear while you type: tap the correct word, and the next word is predicted for you. Roman Nepali (<strong>namaste, mero naam</strong>) also works — tap its button below.',ne:'अङ्ग्रेजी शब्द वा वाक्य लेख्नुहोस् — <strong>water, friend, good morning, I love my mother tongue</strong> — र नेपाली अनुवाद <strong>देवनागरी र नेवा लिपि दुवैमा एकैसाथ</strong> पढ्नुहोस्। <strong>कुनै पनि अङ्ग्रेजी शब्द वा वाक्य चल्छ — अनलाइन अनुवाद असीमित छ</strong>, र भित्रको शब्दकोशले तुरुन्तै उत्तर दिन्छ। लेख्दै गर्दा शब्द सुझाव देखिन्छ: सही शब्द छुनुहोस्, अर्को शब्दको अनुमान पनि देखिन्छ। रोमन नेपाली (<strong>namaste, mero naam</strong>) पनि चल्छ — तल त्यसको बटन छुनुहोस्।',hi:"अंग्रेज़ी शब्द या वाक्य लिखें — <strong>water, friend, good morning, I love my mother tongue</strong> — और नेपाली अनुवाद <strong>देवनागरी और नेवा लिपि दोनों में एक साथ</strong> पढ़ें। <strong>कोई भी अंग्रेज़ी शब्द या वाक्य चलेगा — ऑनलाइन अनुवाद असीमित है</strong>, और अंदर का शब्दकोश तुरंत उत्तर देता है। लिखते समय शब्दों के सुझाव आते हैं: सही शब्द छुएँ, अगला शब्द भी अनुमान से दिखेगा। रोमन नेपाली (<strong>namaste, mero naam</strong>) भी चलती है — नीचे उसका बटन छुएँ।",bn:"ইংরেজি শব্দ বা বাক্য লিখুন — <strong>water, friend, good morning, I love my mother tongue</strong> — এবং নেপালি অনুবাদ <strong>দেবনাগরী ও নেওয়া লিপি দুটোতেই একসঙ্গে</strong> পড়ুন। <strong>যেকোনো ইংরেজি শব্দ বা বাক্য চলবে — অনলাইন অনুবাদ সীমাহীন</strong>, আর ভেতরের অভিধান সঙ্গে সঙ্গে উত্তর দেয়। লিখতে লিখতে শব্দের পরামর্শ আসে: সঠিক শব্দে স্পর্শ করুন, পরের শব্দের অনুমানও দেখা যাবে। রোমান নেপালিও (<strong>namaste, mero naam</strong>) চলবে — নিচে তার বোতামে স্পর্শ করুন।"},
+  modeEnglish:{en:"English → Nepali",ne:"अङ्ग्रेजी → नेपाली",hi:"अंग्रेज़ी → नेपाली",bn:"ইংরেজি → নেপালি"},
+  modeRoman:{en:"Roman Nepali → Nepali",ne:"रोमन नेपाली → नेपाली",hi:"रोमन नेपाली → नेपाली",bn:"রোমান নেপালি → নেপালি"},
+  translitLabelEn:{en:"English",ne:"अङ्ग्रेजी",hi:"अंग्रेज़ी",bn:"ইংরেজি"},
+  translitGuideEn:{en:'Try: <b>water</b> पानी · <b>friend</b> साथी · <b>good morning</b> शुभ प्रभात · <b>mother</b> आमा · <b>language</b> भाषा',ne:'चलाउनुहोस्: <b>water</b> पानी · <b>friend</b> साथी · <b>good morning</b> शुभ प्रभात · <b>mother</b> आमा · <b>language</b> भाषा',hi:"आज़माएँ: <b>water</b> पानी · <b>friend</b> साथी · <b>good morning</b> शुभ प्रभात · <b>mother</b> आमा · <b>language</b> भाषा",bn:"লিখে দেখুন: <b>water</b> पानी · <b>friend</b> साथी · <b>good morning</b> शुभ प्रभात · <b>mother</b> आमा · <b>language</b> भाषा"},
+  translitNoteEn:{en:'Any English word or sentence can be translated online — unlimited words. The built-in dictionary answers instantly while the online translation loads, and keeps working without internet.',ne:'कुनै पनि अङ्ग्रेजी शब्द वा वाक्य अनलाइन अनुवाद गर्न सकिन्छ — असीमित शब्द। अनलाइन अनुवाद आउँदासम्म भित्रको शब्दकोशले तुरुन्तै उत्तर दिन्छ, र इन्टरनेट नभए पनि चल्छ।',hi:"कोई भी अंग्रेज़ी शब्द या वाक्य ऑनलाइन अनुवाद किया जा सकता है — असीमित शब्द। ऑनलाइन अनुवाद आने तक अंदर का शब्दकोश तुरंत उत्तर देता है, और इंटरनेट के बिना भी चलता है।",bn:"যেকোনো ইংরেজি শব্দ বা বাক্য অনলাইনে অনুবাদ করা যায় — সীমাহীন শব্দ। অনলাইন অনুবাদ আসা পর্যন্ত ভেতরের অভিধান সঙ্গে সঙ্গে উত্তর দেয়, এবং ইন্টারনেট ছাড়াও চলে।"},
+  translateBtn:{en:"Translate online",ne:"अनलाइन अनुवाद गर्नुहोस्",hi:"ऑनलाइन अनुवाद करें",bn:"অনলাইনে অনুবাদ করুন"},
+  statusReady:{en:"Online translation ready — unlimited words",ne:"अनलाइन अनुवाद तयार छ — असीमित शब्द",hi:"ऑनलाइन अनुवाद तैयार है — असीमित शब्द",bn:"অনলাইন অনুবাদ তৈরি — সীমাহীন শব্দ"},
+  statusLoading:{en:"Dictionary shown — translating online…",ne:"शब्दकोश देखाइएको छ — अनलाइन अनुवाद हुँदै छ…",hi:"शब्दकोश दिखाया गया है — ऑनलाइन अनुवाद हो रहा है…",bn:"অভিধান দেখানো হয়েছে — অনলাইনে অনুবাদ হচ্ছে…"},
+  statusOnline:{en:"✓ Online translation — unlimited words",ne:"✓ अनलाइन अनुवाद — असीमित शब्द",hi:"✓ ऑनलाइन अनुवाद — असीमित शब्द",bn:"✓ অনলাইন অনুবাদ — সীমাহীন শব্দ"},
+  statusOffline:{en:"Dictionary only — no internet or online service unavailable",ne:"शब्दकोश मात्र — इन्टरनेट छैन वा अनलाइन सेवा उपलब्ध छैन",hi:"केवल शब्दकोश — इंटरनेट नहीं है या ऑनलाइन सेवा उपलब्ध नहीं है",bn:"শুধু অভিধান — ইন্টারনেট নেই বা অনলাইন সেবা পাওয়া যাচ্ছে না"},
+  predictComplete:{en:"Word suggestions — tap the correct word",ne:"शब्द सुझाव — सही शब्द छुनुहोस्",hi:"शब्द सुझाव — सही शब्द छुएँ",bn:"শব্দের পরামর্শ — সঠিক শব্দে স্পর্শ করুন"},
+  predictNext:{en:"Predicted next word — tap to add",ne:"अर्को शब्दको अनुमान — थप्न छुनुहोस्",hi:"अगले शब्द का अनुमान — जोड़ने के लिए छुएँ",bn:"পরের শব্দের অনুমান — যোগ করতে স্পর্শ করুন"},
+  predictHint:{en:"Tap a word to use it · ↓ key for keyboard",ne:"शब्द छोएर प्रयोग गर्नुहोस् · किबोर्डमा ↓ कुञ्जी",hi:"शब्द छूकर उपयोग करें · कीबोर्ड पर ↓ कुंजी",bn:"শব্দে স্পর্শ করে ব্যবহার করুন · কীবোর্ডে ↓ চাবি"},
+  predictNone:{en:"No suggestion yet — keep typing.",ne:"अहिले सुझाव छैन — लेख्दै जानुहोस्।",hi:"अभी कोई सुझाव नहीं — लिखते रहें।",bn:"এখন কোনো পরামর্শ নেই — লিখতে থাকুন।"},
+  translitLabel:{en:"English letters · Roman Nepali",ne:"अङ्ग्रेजी अक्षर · रोमन नेपाली",hi:"अंग्रेज़ी अक्षर · रोमन नेपाली",bn:"ইংরেজি অক্ষর · রোমান নেপালি"},
+  translitGuide:{en:'Long sound: <b>aa</b> आ · <b>ee</b> ई · <b>oo</b> ऊ &nbsp;·&nbsp; <b>chh</b> छ · <b>jh</b> झ · <b>sh</b> श · <b>ai</b> ऐ · <b>au</b> औ · <b>~</b> ँ',ne:'लामो आवाज: <b>aa</b> आ · <b>ee</b> ई · <b>oo</b> ऊ &nbsp;·&nbsp; <b>chh</b> छ · <b>jh</b> झ · <b>sh</b> श · <b>ai</b> ऐ · <b>au</b> औ · <b>~</b> ँ',hi:"लंबी ध्वनि: <b>aa</b> आ · <b>ee</b> ई · <b>oo</b> ऊ &nbsp;·&nbsp; <b>chh</b> छ · <b>jh</b> <span class=\"dev-word\">झ</span> · <b>sh</b> श · <b>ai</b> ऐ · <b>au</b> औ · <b>~</b> ँ",bn:"দীর্ঘ ধ্বনি: <b>aa</b> आ · <b>ee</b> ई · <b>oo</b> ऊ &nbsp;·&nbsp; <b>chh</b> छ · <b>jh</b> <span class=\"dev-word\">झ</span> · <b>sh</b> श · <b>ai</b> ऐ · <b>au</b> औ · <b>~</b> ँ"},
+  tryLabel:{en:"Try:",ne:"चलाएर हेर्नुहोस्:",hi:"आज़माएँ:",bn:"লিখে দেখুন:"},
+  labelDeva:{en:"नेपाली · Devanagari",ne:"नेपाली · देवनागरी",hi:"नेपाली · देवनागरी",bn:"नेपाली · দেবনাগরী"},
+  labelNewa:{en:'<span class="newa">𑐣𑐾𑐥𑐵𑐮</span> · Newa script',ne:'<span class="newa">𑐣𑐾𑐥𑐵𑐮</span> · नेवा लिपि',hi:"<span class=\"newa\">𑐣𑐾𑐥𑐵𑐮</span> · नेवा लिपि",bn:"<span class=\"newa\">𑐣𑐾𑐥𑐵𑐮</span> · নেওয়া লিপি"},
+  copy:{en:"Copy",ne:"कपी गर्नुहोस्",hi:"कॉपी करें",bn:"কপি করুন"},
+  translitNote:{en:'Spelling follows common Roman Nepali. If a word looks short, try a long sound — <strong>pani</strong> पानी, <strong>saathi</strong> साथी.',ne:'हिज्जे चल्ती रोमन नेपालीअनुसार छ। शब्द छोटो देखिए लामो आवाज चलाउनुहोस् — <strong>pani</strong> पानी, <strong>saathi</strong> साथी.',hi:"वर्तनी आम रोमन नेपाली के अनुसार है। शब्द छोटा लगे तो लंबी ध्वनि आज़माएँ — <strong>pani</strong> पानी, <strong>saathi</strong> साथी।",bn:"বানান সাধারণ রোমান নেপালি অনুযায়ী। শব্দ ছোট মনে হলে দীর্ঘ ধ্বনি লিখে দেখুন — <strong>pani</strong> पानी, <strong>saathi</strong> साथी।"},
+  convTitle:{en:'Converter <span class="newa">𑐧𑐡𑐮𑑂𑐣𑐸𑐴𑑀𑐳𑑂</span>',ne:'रूपान्तरक <span class="newa">𑐧𑐡𑐮𑑂𑐣𑐸𑐴𑑀𑐳𑑂</span>',hi:"कन्वर्टर <span class=\"newa\">𑐧𑐡𑐮𑑂𑐣𑐸𑐴𑑀𑐳𑑂</span>",bn:"কনভার্টার <span class=\"newa\">𑐧𑐡𑐮𑑂𑐣𑐸𑐴𑑀𑐳𑑂</span>"},
+  convIntro:{en:"Type Nepali in Devanagari and read it in Newa script — or the other way round. Your name, your village, a whole poem: try anything.",ne:"नेपाली देवनागरीमा लेखेर नेवा लिपिमा पढ्नुहोस् — वा उल्टो पनि। तपाईंको नाम, तपाईंको गाउँ, पूरै कविता: जे पनि चलाउनुहोस्।",hi:"नेपाली देवनागरी में लिखकर नेवा लिपि में पढ़ें — या उल्टा भी। आपका नाम, आपका गाँव, पूरी कविता: कुछ भी आज़माएँ।",bn:"নেপালি দেবনাগরীতে লিখে নেওয়া লিপিতে পড়ুন — বা উল্টোটাও। আপনার নাম, আপনার গ্রাম, পুরো কবিতা: যেকোনো কিছু লিখে দেখুন।"},
+  dirToNewa:{en:'Devanagari → <span class="newa">𑐣𑐾𑐥𑐵𑐮</span> Newa',ne:'देवनागरी → <span class="newa">𑐣𑐾𑐥𑐵𑐮</span> नेवा',hi:"देवनागरी → <span class=\"newa\">𑐣𑐾𑐥𑐵𑐮</span> नेवा",bn:"দেবনাগরী → <span class=\"newa\">𑐣𑐾𑐥𑐵𑐮</span> নেওয়া"},
+  dirToDev:{en:'<span class="newa">𑐣𑐾𑐥𑐵𑐮</span> Newa → Devanagari',ne:'<span class="newa">𑐣𑐾𑐥𑐵𑐮</span> नेवा → देवनागरी',hi:"<span class=\"newa\">𑐣𑐾𑐥𑐵𑐮</span> नेवा → देवनागरी",bn:"<span class=\"newa\">𑐣𑐾𑐥𑐵𑐮</span> নেওয়া → দেবনাগরী"},
+  copyResult:{en:"Copy result",ne:"नतिजा कपी गर्नुहोस्",hi:"परिणाम कॉपी करें",bn:"ফলাফল কপি করুন"},
+  aboutTitle:{en:"About the script",ne:"लिपिबारे",hi:"लिपि के बारे में",bn:"লিপি সম্পর্কে"},
+  aboutIntro:{en:"Newa script is also called Prachalit. It is the traditional script of the Newar people of the Kathmandu Valley, used for centuries in manuscripts, inscriptions and books.",ne:"नेवा लिपिलाई प्रचलित पनि भनिन्छ। यो काठमाडौं उपत्यकाका नेवार समुदायको परम्परागत लिपि हो, शताब्दीयौँदेखि हस्तलिखित ग्रन्थ, शिलालेख र किताबमा प्रयोग भएको।",hi:"नेवा लिपि को प्रचलित भी कहते हैं। यह काठमांडू घाटी के नेवार समुदाय की पारंपरिक लिपि है, जो सदियों से हस्तलिखित ग्रंथों, शिलालेखों और किताबों में उपयोग होती आई है।",bn:"নেওয়া লিপিকে প্রচলিতও বলা হয়। এটি কাঠমান্ডু উপত্যকার নেওয়ার সম্প্রদায়ের ঐতিহ্যবাহী লিপি, শতাব্দীর পর শতাব্দী ধরে পাণ্ডুলিপি, শিলালিপি ও বইয়ে ব্যবহৃত হয়ে আসছে।"},
+  about1Title:{en:"One sound, one letter",ne:"एउटा आवाज, एउटा अक्षर",hi:"एक ध्वनि, एक अक्षर",bn:"একটি ধ্বনি, একটি অক্ষর"},
+  about1Body:{en:"Newa works like Devanagari: consonants carry a small “a”, vowel signs (मात्रा) change the sound, and the halanta 𑑂 joins letters together — क् + ष = क्ष.",ne:"नेवा देवनागरीझैँ चल्छ: व्यञ्जनमा सानो “अ” हुन्छ, मात्राले आवाज बदल्छ, र हलन्त 𑑂 ले अक्षर जोड्छ — क् + ष = क्ष।",hi:"नेवा देवनागरी की तरह चलती है: व्यंजनों में छोटा “अ” होता है, मात्रा ध्वनि बदलती है, और हलन्त 𑑂 अक्षरों को जोड़ता है — क् + ष = क्ष।",bn:"নেওয়া দেবনাগরীর মতোই চলে: ব্যঞ্জনে ছোট “অ” থাকে, মাত্রা (मात्रा) ধ্বনি বদলায়, আর হলন্ত 𑑂 অক্ষর জোড়ে — क् + ष = क्ष।"},
+  about2Title:{en:"Nepali, two scripts",ne:"नेपाली, दुई लिपि",hi:"नेपाली, दो लिपियाँ",bn:"নেপালি, দুটি লিপি"},
+  about2Body:{en:"Nepali is usually written in Devanagari, but the same words can be written in Newa script: नेपाल भाषा, letter for letter. A language can live in more than one script.",ne:"नेपाली प्रायः देवनागरीमा लेखिन्छ, तर उही शब्द नेवा लिपिमा पनि लेख्न सकिन्छ: नेपाल भाषा, अक्षर-अक्षर मिलाएर। एउटा भाषा एकभन्दा बढी लिपिमा बाँच्न सक्छ।",hi:"नेपाली आम तौर पर देवनागरी में लिखी जाती है, लेकिन वही शब्द नेवा लिपि में भी लिखे जा सकते हैं: नेपाल भाषा, अक्षर-दर-अक्षर। एक भाषा एक से अधिक लिपि में जीवित रह सकती है।",bn:"নেপালি সাধারণত দেবনাগরীতে লেখা হয়, কিন্তু একই শব্দ নেওয়া লিপিতেও লেখা যায়: नेपाल भाषा, অক্ষরে অক্ষরে মিলিয়ে। একটি ভাষা একাধিক লিপিতে বেঁচে থাকতে পারে।"},
+  about3Title:{en:"In Unicode since 2014",ne:"सन् २०१४ देखि युनिकोडमा",hi:"सन् २०१४ से यूनिकोड में",bn:"২০১৪ সাল থেকে ইউনিকোডে"},
+  about3Body:{en:"Newa joined Unicode in 2014 (Unicode 7.0) (block U+11400–U+1147F), so phones and computers can show it with a font like Noto Sans Newa — the free font used on this page.",ne:"नेवा सन् २०१४ मा युनिकोडमा आयो (युनिकोड ७.०, खण्ड U+11400–U+1147F), त्यसैले फोन र कम्प्युटरले नोटो सान्स नेवाजस्तो फन्टले यसलाई देखाउन सक्छन् — यस पृष्ठमा प्रयोग भएको निःशुल्क फन्ट।",hi:"नेवा सन् २०१४ में यूनिकोड में आई (यूनिकोड ७.०, खंड U+11400–U+1147F), इसलिए फ़ोन और कंप्यूटर नोटो सान्स नेवा जैसे फ़ॉन्ट से इसे दिखा सकते हैं — इस पृष्ठ पर उपयोग हुआ मुफ़्त फ़ॉन्ट।",bn:"নেওয়া ২০১৪ সালে ইউনিকোডে আসে (ইউনিকোড ৭.০, ব্লক U+11400–U+1147F), তাই ফোন ও কম্পিউটার নোটো সানস নেওয়ার মতো ফন্ট দিয়ে এটি দেখাতে পারে — এই পৃষ্ঠায় ব্যবহৃত বিনামূল্যের ফন্ট।"},
+  footerLocation:{en:"सिलगढी, दार्जिलिङ · Siliguri, Darjeeling",ne:"सिलगढी, दार्जिलिङ",hi:"सिलगढी, दार्जिलिङ · सिलीगुड़ी, दार्जिलिंग",bn:"শিলিগুড়ি, দার্জিলিং · सिलगढी, दार्जिलिङ"},
+  footer1:{en:'<span class="newa">𑐩𑐵𑐟𑐺𑐨𑐵𑐲𑐵 𑐧𑐔𑐵𑐍𑑄</span> · मातृभाषा बचाऔं — save the mother tongue.',ne:'<span class="newa">𑐩𑐵𑐟𑐺𑐨𑐵𑐲𑐵 𑐧𑐔𑐵𑐍𑑄</span> · मातृभाषा बचाऔं।',hi:"<span class=\"newa\">𑐩𑐵𑐟𑐺𑐨𑐵𑐲𑐵 𑐧𑐔𑐵𑐍𑑄</span> · मातृभाषा बचाऔं — मातृभाषा बचाइए।",bn:"<span class=\"newa\">𑐩𑐵𑐟𑐺𑐨𑐵𑐲𑐵 𑐧𑐔𑐵𑐍𑑄</span> · मातृभाषा बचाऔं — মাতৃভাষা বাঁচান।"},
+  footer2:{en:'Letters shown in Noto Sans Newa, a free open-source font (SIL Open Font License). Devanagari is shown in the Nepali Jha Always font, so <span class="dev-word">झ</span> always has its Nepali shape. Letter shapes follow the Unicode Newa block.',ne:"अक्षरहरू निःशुल्क खुला फन्ट नोटो सान्स नेवामा देखाइएका छन्। देवनागरी नेपाली झ सधैँ फन्टमा छ, त्यसैले झ सधैँ नेपाली रूपमा देखिन्छ। अक्षरका आकार युनिकोड नेवा खण्डअनुसार छन्।",hi:"अक्षर नोटो सान्स नेवा में दिखाए गए हैं, एक मुफ़्त खुला फ़ॉन्ट (SIL Open Font License)। देवनागरी नेपाली झ सधैँ फ़ॉन्ट में है, इसलिए <span class=\"dev-word\">झ</span> हमेशा नेपाली रूप में दिखता है। अक्षरों के आकार यूनिकोड नेवा खंड के अनुसार हैं।",bn:"অক্ষর নোটো সানস নেওয়ায় দেখানো হয়েছে, একটি বিনামূল্যের উন্মুক্ত ফন্ট (SIL Open Font License)। দেবনাগরী নেপালি ঝ সধৈঁ (नेपाली झ सधैँ) ফন্টে আছে, তাই <span class=\"dev-word\">झ</span> সবসময় নেপালি রূপে দেখা যায়। অক্ষরের আকার ইউনিকোড নেওয়া ব্লক অনুযায়ী।"},
+  know:{en:"✓ I know this letter",ne:"✓ यो अक्षर चिन्छु",hi:"✓ यह अक्षर मुझे आता है",bn:"✓ আমি এই অক্ষর চিনি"},
+  knownUndo:{en:"✓ Known — tap to undo",ne:"✓ चिनियो — फिर्ता गर्न छुनुहोस्",hi:"✓ पहचान लिया — वापस करने के लिए छुएँ",bn:"✓ চেনা হয়েছে — ফিরিয়ে নিতে স্পর্শ করুন"},
+  progress:{en:"{c} of {t} letters known",ne:"{t} मध्ये {c} अक्षर चिनियो",hi:"{t} में से {c} अक्षर पहचाने",bn:"{t}টির মধ্যে {c}টি অক্ষর চেনা হয়েছে"},
+  emptySearch:{en:"No letter matches “{q}” in this group. Try another search.",ne:"यस समूहमा “{q}” सँग मिल्ने अक्षर छैन। अर्को खोज चलाउनुहोस्।",hi:"इस समूह में “{q}” से मिलता अक्षर नहीं है। दूसरी खोज आज़माएँ।",bn:"এই দলে “{q}”-এর সঙ্গে মেলে এমন অক্ষর নেই। অন্য খোঁজ লিখে দেখুন।"},
+  quizAskSound:{en:"Which sound is this letter?",ne:"यो अक्षरको आवाज कुन हो?",hi:"इस अक्षर की ध्वनि कौन-सी है?",bn:"এই অক্ষরের ধ্বনি কোনটি?"},
+  quizAskLetter:{en:"Which Newa letter makes this sound?",ne:"यो आवाज कुन नेवा अक्षरले दिन्छ?",hi:"यह ध्वनि कौन-सा नेवा अक्षर देता है?",bn:"এই ধ্বনি কোন নেওয়া অক্ষর দেয়?"},
+  score:{en:"Score {s} · Streak {k}",ne:"अङ्क {s} · लगातार {k}",hi:"अंक {s} · लगातार {k}",bn:"স্কোর {s} · পরপর {k}"},
+  correct:{en:"✓ Correct! {d} · {r}{ex}",ne:"✓ सही! {d} · {r}{ex}",hi:"✓ सही! {d} · {r}{ex}",bn:"✓ সঠিক! {d} · {r}{ex}"},
+  notQuite:{en:"Not quite. It is {d} · {r}{ex}.",ne:"मिलेन। यो {d} · {r} हो{ex}।",hi:"नहीं मिला। यह {d} · {r} है{ex}।",bn:"মেলেনি। এটি {d} · {r}{ex}।"},
+  asIn:{en:" — as in {w} ({m})",ne:" — जस्तै {w}",hi:" — जैसे {w} ({m})",bn:" — যেমন {w} ({m})"},
+  copied:{en:"✓ Copied!",ne:"✓ कपी भयो!",hi:"✓ कॉपी हो गया!",bn:"✓ কপি হয়েছে!"},
+  writeFirst:{en:"Write something first.",ne:"पहिला केही लेख्नुहोस्।",hi:"पहले कुछ लिखें।",bn:"আগে কিছু লিখুন।"},
+  copyFail:{en:"Copy did not work here — select the result and copy it.",ne:"यहाँ कपी भएन — नतिजा छानेर कपी गर्नुहोस्।",hi:"यहाँ कॉपी नहीं हुआ — परिणाम चुनकर कॉपी करें।",bn:"এখানে কপি হয়নি — ফলাফল বেছে নিয়ে কপি করুন।"},
+  phWriteDeva:{en:"यहाँ लेख्नुहोस्…",ne:"यहाँ लेख्नुहोस्…",hi:"यहाँ लिखें…",bn:"এখানে লিখুন…"},
+  phOutNewa:{en:"Newa script will appear here…",ne:"नेवा लिपि यहाँ देखिन्छ…",hi:"नेवा लिपि यहाँ दिखेगी…",bn:"নেওয়া লিপি এখানে দেখা যাবে…"},
+  phOutDeva:{en:"Devanagari will appear here…",ne:"देवनागरी यहाँ देखिन्छ…",hi:"देवनागरी यहाँ दिखेगी…",bn:"দেবনাগরী এখানে দেখা যাবে…"},
+  ariaSections:{en:"Sections",ne:"खण्डहरू",hi:"भाग",bn:"অংশ"},
+  ariaScriptChoice:{en:"Nepali in two scripts",ne:"दुई लिपिमा नेपाली",hi:"दो लिपियों में नेपाली",bn:"দুটি লিপিতে নেপালি"},
+  ariaLetterGroups:{en:"Letter groups",ne:"अक्षर समूह",hi:"अक्षर समूह",bn:"অক্ষরের দল"},
+  ariaSearchLetters:{en:"Search letters in this group",ne:"यस समूहमा अक्षर खोज्नुहोस्",hi:"इस समूह में अक्षर खोजें",bn:"এই দলে অক্ষর খুঁজুন"},
+  ariaSearchIndia:{en:"Search Indian Nepali words",ne:"भारतीय नेपाली शब्द खोज्नुहोस्",hi:"भारतीय नेपाली शब्द खोजें",bn:"ভারতীয় নেপালি শব্দ খুঁজুন"},
+  ariaIndiaCats:{en:"Word categories",ne:"शब्द समूह",hi:"शब्द श्रेणियाँ",bn:"শব্দের শ্রেণি"},
+  ariaIndiaKind:{en:"Same or different",ne:"उही वा फरक",hi:"एक जैसे या अलग",bn:"একই না আলাদা"},
+  ariaQuizDir:{en:"Quiz direction",ne:"प्रश्नोत्तरी दिशा",hi:"प्रश्नोत्तरी की दिशा",bn:"কুইজের দিক"},
+  ariaTraceCanvas:{en:"Tracing canvas",ne:"लेखाइ अभ्यास ठाउँ",hi:"लेखन अभ्यास का स्थान",bn:"লেখার অনুশীলনের জায়গা"},
+  ariaTranslitMode:{en:"Translation mode",ne:"अनुवाद तरिका",hi:"अनुवाद का प्रकार",bn:"অনুবাদের ধরন"},
+  ariaConvDir:{en:"Conversion direction",ne:"रूपान्तरण दिशा",hi:"रूपांतरण की दिशा",bn:"রূপান্তরের দিক"},
+  ariaWordByWord:{en:"Word by word",ne:"शब्द-शब्द",hi:"शब्द-दर-शब्द",bn:"শব্দে শব্দে"},
+  ariaNewaOption:{en:"Newa letter option",ne:"नेवा अक्षर विकल्प",hi:"नेवा अक्षर विकल्प",bn:"নেওয়া অক্ষরের বিকল্প"},
 };
 var NOTE_NE = {
   "अ + anusvāra (ं), the nasal dot.":"अ + अनुस्वार (ं), नाकको थोप्लो।",
@@ -1341,29 +1389,281 @@ var NOTE_NE = {
   "Halanta ् — cuts the “a” and joins letters.":"हलन्त ् — “अ” काटेर अक्षर जोड्छ।",
   "A Newa letter for Nepal Bhasa. Devanagari has no single letter for this sound.":"नेपाल भाषाका लागि नेवा अक्षर। देवनागरीमा यस आवाजका लागि एउटै अक्षर छैन।"
 };
+/* letter notes in Hindi / Bangla, keyed by the English note */
+var NOTE_HI = {
+  "अ + anusvāra (ं), the nasal dot.":"अ + अनुस्वार (ं), नाक का बिंदु।",
+  "अ + visarga (ः), a soft breath after the vowel.":"अ + विसर्ग (ः), स्वर के बाद हल्की साँस।",
+  "ङ rarely starts a word — find it inside रङ.":"ङ शब्द की शुरुआत में कम आता है — रङ के अंदर खोजें।",
+  "झ — the letter Nepali writes its own way in Devanagari.":"झ — वह अक्षर जिसे नेपाली देवनागरी में अपने ढंग से लिखती है।",
+  "ञ hides inside ज्ञ (ज् + ञ).":"ञ ज्ञ (ज् + ञ) के अंदर छिपा है।",
+  "In Newa this letter is called “wa”.":"नेवा में इस अक्षर को “व” कहते हैं।",
+  "ष lives inside भाषा.":"ष भाषा के अंदर रहता है।",
+  "क् + ष joined with halanta.":"क् + ष हलन्त से जुड़ा है।",
+  "त् + र joined with halanta.":"त् + र हलन्त से जुड़ा है।",
+  "ज् + ञ joined with halanta.":"ज् + ञ हलन्त से जुड़ा है।",
+  "Sign ा — long ā.":"चिह्न ा — लंबा आ।",
+  "Sign ि — written before the letter, said after it.":"चिह्न ि — अक्षर से पहले लिखा जाता है, बाद में बोला जाता है।",
+  "Sign ी — long ī.":"चिह्न ी — लंबा ई।",
+  "Sign ु — short u, below the letter.":"चिह्न ु — छोटा उ, अक्षर के नीचे।",
+  "Sign ू — long ū.":"चिह्न ू — लंबा ऊ।",
+  "Sign ृ — the ṛ sound, as in मातृभाषा.":"चिह्न ृ — ऋ ध्वनि, जैसे मातृभाषा में।",
+  "Sign े — e, above the letter.":"चिह्न े — ए, अक्षर के ऊपर।",
+  "Sign ै — ai, a double stroke above.":"चिह्न ै — ऐ, ऊपर दोहरी रेखा।",
+  "Sign ो — o, around the letter.":"चिह्न ो — ओ, अक्षर के चारों ओर।",
+  "Sign ौ — au.":"चिह्न ौ — औ।",
+  "Anusvāra ं — a nasal hum.":"अनुस्वार ं — नाक से आती ध्वनि।",
+  "Visarga ः — a soft breath.":"विसर्ग ः — हल्की साँस।",
+  "Candrabindu ँ — the vowel goes through the nose.":"चन्द्रबिन्दु ँ — स्वर नाक से जाता है।",
+  "Halanta ् — cuts the “a” and joins letters.":"हलन्त ् — “अ” काटकर अक्षर जोड़ता है।",
+  "A Newa letter for Nepal Bhasa. Devanagari has no single letter for this sound.":"नेपाल भाषा के लिए नेवा अक्षर। देवनागरी में इस ध्वनि के लिए एक अक्षर नहीं है।",
+};
+var NOTE_BN = {
+  "अ + anusvāra (ं), the nasal dot.":"अ + অনুস্বার (ं), নাকের বিন্দু।",
+  "अ + visarga (ः), a soft breath after the vowel.":"अ + বিসর্গ (ঃ), স্বরের পরে হালকা শ্বাস।",
+  "ङ rarely starts a word — find it inside रङ.":"ङ শব্দের শুরুতে কম আসে — रङ-এর ভিতরে খুঁজুন।",
+  "झ — the letter Nepali writes its own way in Devanagari.":"झ — যে অক্ষর নেপালি দেবনাগরীতে নিজের মতো করে লেখে।",
+  "ञ hides inside ज्ञ (ज् + ञ).":"ञ ज्ञ (ज् + ञ)-এর ভিতরে লুকিয়ে আছে।",
+  "In Newa this letter is called “wa”.":"নেওয়ায় এই অক্ষরকে “व” বলা হয়।",
+  "ष lives inside भाषा.":"ष भाषा-এর ভিতরে থাকে।",
+  "क् + ष joined with halanta.":"क् + ष হলন্ত দিয়ে জোড়া।",
+  "त् + र joined with halanta.":"त् + र হলন্ত দিয়ে জোড়া।",
+  "ज् + ञ joined with halanta.":"ज् + ञ হলন্ত দিয়ে জোড়া।",
+  "Sign ा — long ā.":"চিহ্ন ा — দীর্ঘ আ।",
+  "Sign ि — written before the letter, said after it.":"চিহ্ন ि — অক্ষরের আগে লেখা হয়, পরে বলা হয়।",
+  "Sign ी — long ī.":"চিহ্ন ी — দীর্ঘ ঈ।",
+  "Sign ु — short u, below the letter.":"চিহ্ন ु — ছোট উ, অক্ষরের নিচে।",
+  "Sign ू — long ū.":"চিহ্ন ू — দীর্ঘ ঊ।",
+  "Sign ृ — the ṛ sound, as in मातृभाषा.":"চিহ্ন ृ — ঋ ধ্বনি, যেমন मातृभाषा-তে।",
+  "Sign े — e, above the letter.":"চিহ্ন े — এ, অক্ষরের ওপরে।",
+  "Sign ै — ai, a double stroke above.":"চিহ্ন ै — ঐ, ওপরে দুটি রেখা।",
+  "Sign ो — o, around the letter.":"চিহ্ন ो — ও, অক্ষরের চারপাশে।",
+  "Sign ौ — au.":"চিহ্ন ौ — ঔ।",
+  "Anusvāra ं — a nasal hum.":"অনুস্বার ं — নাক থেকে আসা ধ্বনি।",
+  "Visarga ः — a soft breath.":"বিসর্গ ः — হালকা শ্বাস।",
+  "Candrabindu ँ — the vowel goes through the nose.":"চন্দ্রবিন্দু ँ — স্বর নাক দিয়ে যায়।",
+  "Halanta ् — cuts the “a” and joins letters.":"হলন্ত ् — “অ” কেটে অক্ষর জোড়ে।",
+  "A Newa letter for Nepal Bhasa. Devanagari has no single letter for this sound.":"নেপাল ভাষার জন্য নেওয়া অক্ষর। দেবনাগরীতে এই ধ্বনির জন্য একটি অক্ষর নেই।",
+};
+/* consonant group titles: [Hindi, Bangla] */
+var GROUP_I18N = {
+  "क-वर्ग · from the throat":["क-वर्ग · कण्ठ से","ক-বর্গ (क-वर्ग) · কণ্ঠ থেকে"],
+  "च-वर्ग · from the palate":["च-वर्ग · तालु से","চ-বর্গ (च-वर्ग) · তালু থেকে"],
+  "ट-वर्ग · tongue curled back":["ट-वर्ग · जीभ पीछे मुड़ी","ট-বর্গ (ट-वर्ग) · জিভ পিছনে বাঁকানো"],
+  "त-वर्ग · tongue on the teeth":["त-वर्ग · जीभ दाँतों पर","ত-বর্গ (त-वर्ग) · জিভ দাঁতে"],
+  "प-वर्ग · from the lips":["प-वर्ग · होंठों से","প-বর্গ (प-वर्ग) · ঠোঁট থেকে"],
+  "य र ल व · flowing sounds":["य र ल व · बहती ध्वनियाँ","য র ল ব (य र ल व) · প্রবাহী ধ্বনি"],
+  "श ष स ह · hissing sounds":["श ष स ह · फुफकारती ध्वनियाँ","শ ষ স হ (श ष स ह) · শিস ধ্বনি"],
+  "जोडिएका अक्षर · joined letters":["जुड़े हुए अक्षर · संयुक्त अक्षर","যুক্তাক্ষর (जोडिएका अक्षर) · জোড়া অক্ষর"],
+};
+/* meaning of a Nepali example / everyday word: [Hindi, Bangla] */
+var MEANING_I18N = {
+  "अनार":["अनार","ডালিম"],
+  "आमा":["माँ","মা"],
+  "इँटा":["ईंट","ইট"],
+  "ईश्वर":["ईश्वर","ঈশ্বর"],
+  "उज्यालो":["उजला, प्रकाश","উজ্জ্বল, আলো"],
+  "ऊन":["ऊन","উল"],
+  "ऋतु":["ऋतु","ঋতু"],
+  "एक":["एक","এক"],
+  "ऐना":["आईना","আয়না"],
+  "ओठ":["होंठ","ঠোঁট"],
+  "औँला":["उँगली","আঙুল"],
+  "अङ्गुर":["अंगूर","আঙুর"],
+  "दुःख":["दुःख","দুঃখ"],
+  "किताब":["किताब","বই"],
+  "खाना":["खाना","খাবার"],
+  "गाउँ":["गाँव","গ্রাম"],
+  "घर":["घर","বাড়ি"],
+  "रङ":["रंग","রঙ"],
+  "चिया":["चाय","চা"],
+  "छाता":["छाता","ছাতা"],
+  "जनता":["जनता","জনগণ"],
+  "झण्डा":["झंडा","পতাকা"],
+  "ज्ञानी":["ज्ञानी","জ্ঞানী"],
+  "टोपी":["टोपी","টুপি"],
+  "ठाउँ":["जगह","জায়গা"],
+  "डाँडा":["पहाड़ी","পাহাড় (টিলা)"],
+  "ढोका":["द्वार","দরজা"],
+  "कारण":["कारण","কারণ"],
+  "तारा":["तारा","তারা"],
+  "थाल":["थाली","থালা"],
+  "दाजु":["बड़ा भाई","বড় ভাই"],
+  "धन्यवाद":["धन्यवाद","ধন্যবাদ"],
+  "नेपाल":["नेपाल","নেপাল"],
+  "पानी":["पानी","জল"],
+  "फूल":["फूल","ফুল"],
+  "बाटो":["रास्ता","পথ, রাস্তা"],
+  "भाषा":["भाषा","ভাষা"],
+  "मातृभाषा":["मातृभाषा","মাতৃভাষা"],
+  "यात्रा":["यात्रा","যাত্রা"],
+  "राति":["रात","রাত"],
+  "लुगा":["कपड़े","পোশাক"],
+  "वन":["वन","বন"],
+  "शान्ति":["शांति","শান্তি"],
+  "साथी":["दोस्त","বন্ধু"],
+  "हिमाल":["हिमालय","হিমালয়"],
+  "क्षमा":["क्षमा","ক্ষমা"],
+  "पत्र":["पत्र, पत्ता","চিঠি, পাতা"],
+  "ज्ञान":["ज्ञान","জ্ঞান"],
+  "काठमाडौं":["काठमांडू","কাঠমান্ডু"],
+  "गीत":["गीत","গান"],
+  "कुकुर":["कुत्ता","কুকুর"],
+  "कृषि":["खेती","কৃষি"],
+  "पैसा":["पैसा","টাকা"],
+  "कोठा":["कमरा","ঘর"],
+  "मौसम":["मौसम","আবহাওয়া"],
+  "आँखा":["आँख","চোখ"],
+  "शब्द":["शब्द","শব্দ"],
+  "शून्य":["शून्य","শূন্য"],
+  "दुई":["दो","দুই"],
+  "तीन":["तीन","তিন"],
+  "चार":["चार","চার"],
+  "पाँच":["पाँच","পাঁচ"],
+  "छ":["छह","ছয়"],
+  "सात":["सात","সাত"],
+  "आठ":["आठ","আট"],
+  "नौ":["नौ","নয়"],
+  "नमस्ते":["नमस्ते","নমস্কার"],
+  "बुबा":["पिता","বাবা"],
+  "विद्यालय":["विद्यालय","বিদ্যালয়"],
+  "बिहान":["सुबह","সকাল"],
+  "माया":["प्रेम","ভালোবাসা"],
+};
+/* English gloss on Nepali (India) cards: [Hindi, Bangla]; place names stay English */
+var INDIA_GLOSS_I18N = {
+  "Door":["द्वार","দরজা"],
+  "Window":["खिड़की","জানালা"],
+  "House":["घर","বাড়ি"],
+  "Room":["कमरा","ঘর"],
+  "Kitchen":["रसोई","রান্নাঘর"],
+  "Roof":["छत","ছাদ"],
+  "Wall":["दीवार","দেয়াল"],
+  "Floor":["फ़र्श","মেঝে"],
+  "Bed":["बिस्तर","বিছানা"],
+  "Chair":["कुर्सी","চেয়ার"],
+  "Table":["मेज़","টেবিল"],
+  "Key":["चाबी","চাবি"],
+  "Lock":["ताला","তালা"],
+  "Lamp / light":["दीपक / रोशनी","বাতি / আলো"],
+  "Fan":["पंखा","পাখা"],
+  "Stairs":["सीढ़ियाँ","সিঁড়ি"],
+  "Courtyard":["आँगन","উঠোন"],
+  "Village":["गाँव","গ্রাম"],
+  "Town":["शहर","শহর"],
+  "Road / path":["सड़क / रास्ता","রাস্তা / পথ"],
+  "Tea":["चाय","চা"],
+  "Water":["पानी","জল"],
+  "Cooked rice":["पका चावल (भात)","ভাত"],
+  "Lentils":["दाल","ডাল"],
+  "Vegetable curry":["सब्ज़ी","সবজির তরকারি"],
+  "Potato":["आलू","আলু"],
+  "Onion":["प्याज़","পেঁয়াজ"],
+  "Garlic":["लहसुन","রসুন"],
+  "Chilli":["मिर्च","লঙ্কা"],
+  "Salt":["नमक","নুন"],
+  "Sugar":["चीनी","চিনি"],
+  "Milk":["दूध","দুধ"],
+  "Egg":["अंडा","ডিম"],
+  "Meat":["मांस","মাংস"],
+  "Fish":["मछली","মাছ"],
+  "Bread / roti":["रोटी","রুটি"],
+  "Pickle":["अचार","আচার"],
+  "Local alcohol":["स्थानीय शराब","স্থানীয় মদ"],
+  "Chayote (iskus)":["इस्कुस (चायोटे)","ইস্কুস"],
+  "Pumpkin":["कद्दू","কুমড়ো"],
+  "Mother":["माँ","মা"],
+  "Father":["पिता","বাবা"],
+  "Big brother":["बड़ा भाई","বড় ভাই"],
+  "Small brother":["छोटा भाई","ছোট ভাই"],
+  "Big sister":["बड़ी बहन","বড় বোন"],
+  "Small sister":["छोटी बहन","ছোট বোন"],
+  "Grandfather":["दादा","ঠাকুরদা"],
+  "Grandmother":["दादी","ঠাকুরমা"],
+  "Uncle (father's elder brother)":["ताऊ","জ্যাঠা"],
+  "Aunt":["ताई","জেঠিমা"],
+  "Son":["बेटा","ছেলে"],
+  "Daughter":["बेटी","মেয়ে"],
+  "Husband":["पति","স্বামী"],
+  "Wife":["पत्नी","স্ত্রী"],
+  "Friend":["दोस्त","বন্ধু"],
+  "Guest":["मेहमान","অতিথি"],
+  "Child":["बच्चा","শিশু"],
+  "Old man":["बूढ़ा आदमी","বৃদ্ধ মানুষ"],
+  "Old woman":["बूढ़ी औरत","বৃদ্ধা মহিলা"],
+  "Neighbour":["पड़ोसी","প্রতিবেশী"],
+  "Market":["बाज़ार","বাজার"],
+  "Shop":["दुकान","দোকান"],
+  "Money":["पैसा","টাকা"],
+  "School":["स्कूल","স্কুল"],
+  "Book":["किताब","বই"],
+  "Pen":["कलम","কলম"],
+  "Bag":["झोला","ব্যাগ (ঝোলা)"],
+  "Clothes":["कपड़े","পোশাক"],
+  "Shoes":["जूते","জুতো"],
+  "Work":["काम","কাজ"],
+  "Morning":["सुबह","সকাল"],
+  "Evening":["शाम","সন্ধ্যা"],
+  "Night":["रात","রাত"],
+  "Today":["आज","আজ"],
+  "Tomorrow":["कल (आने वाला)","আগামীকাল"],
+  "Yesterday":["कल (बीता)","গতকাল"],
+  "Rain":["बारिश","বৃষ্টি"],
+  "Cold":["ठंड","ঠান্ডা"],
+  "Hot":["गर्मी","গরম"],
+  "Mountain / hill":["पहाड़","পাহাড়"],
+  "Come":["आइए","আসুন"],
+  "Go":["जाइए","যান"],
+  "Eat":["खाइए","খান"],
+  "Drink":["पीजिए","পান করুন"],
+  "Sit":["बैठिए","বসুন"],
+  "Stand":["खड़े होइए","দাঁড়ান"],
+  "Sleep":["सोइए","ঘুমান"],
+  "Speak":["बोलिए","বলুন"],
+  "Listen":["सुनिए","শুনুন"],
+  "See":["देखिए","দেখুন"],
+  "Give":["दीजिए","দিন"],
+  "Take":["लीजिए","নিন"],
+  "Buy":["खरीदिए","কিনুন"],
+  "Sell":["बेचिए","বিক্রি করুন"],
+  "Thank you":["धन्यवाद","ধন্যবাদ"],
+  "How are you":["आप कैसे हैं","আপনি কেমন আছেন"],
+  "I am fine":["मैं ठीक हूँ","আমি ভালো আছি"],
+  "What is your name":["आपका नाम क्या है","আপনার নাম কী"],
+  "My name is …":["मेरा नाम … है","আমার নাম …"],
+  "Mother tongue":["मातृभाषा","মাতৃভাষা"],
+};
+function meaningOf(devWord, english){
+  if ((currentLang === "hi" || currentLang === "bn") && MEANING_I18N[devWord])
+    return MEANING_I18N[devWord][currentLang === "hi" ? 0 : 1];
+  return english;
+}
 function t(key, vars){
   var entry = STR[key];
   if (!entry) return key;
-  var s = currentLang === "en" ? entry.en : entry.ne;
-  if (currentLang === "ne-newa") s = toNewa(s);
+  var s;
+  if (currentLang === "ne-newa") s = toNewa(entry.ne);
+  else s = entry[currentLang] || entry.en;
   if (vars) Object.keys(vars).forEach(function(k){ s = s.split("{" + k + "}").join(vars[k]); });
   return s;
 }
 function localNum(n){
   if (currentLang === "en") return String(n);
-  var dev = String(n).replace(/\d/g, function(d){ return "०१२३४५६७८९"[Number(d)]; });
-  return currentLang === "ne-newa" ? toNewa(dev) : dev;
+  var digits = currentLang === "bn" ? "০১২৩৪৫৬৭৮৯" : "०१२३४५६७८९";
+  var out = String(n).replace(/\d/g, function(d){ return digits[Number(d)]; });
+  return currentLang === "ne-newa" ? toNewa(out) : out;
 }
 function noteText(l){
   if (!l.note) return "";
   if (currentLang === "en") return l.note;
+  if (currentLang === "hi") return NOTE_HI[l.note] || l.note;
+  if (currentLang === "bn") return NOTE_BN[l.note] || l.note;
   var ne = NOTE_NE[l.note] || l.note;
   return currentLang === "ne-newa" ? toNewa(ne) : ne;
 }
 function applyLanguage(mode){
   currentLang = mode;
   var root = document.documentElement;
-  root.lang = mode === "en" ? "en" : (mode === "ne" ? "ne" : "ne-Newa");
+  root.lang = mode === "ne-newa" ? "ne-Newa" : mode;
   root.setAttribute("data-lang-mode", mode);
   document.title = t("docTitle");
   document.querySelectorAll("[data-i18n]").forEach(function(el){
@@ -1379,6 +1679,18 @@ function applyLanguage(mode){
   document.getElementById("langSwitch").setAttribute("aria-label", t("sysLang"));
   document.getElementById("themeSwitch").setAttribute("aria-label", t("theme"));
   document.getElementById("letterSearch").placeholder = t("searchPh");
+  document.getElementById("letterSearch").setAttribute("aria-label", t("ariaSearchLetters"));
+  document.getElementById("indiaSearch").setAttribute("aria-label", t("ariaSearchIndia"));
+  document.getElementById("mainNav").setAttribute("aria-label", t("ariaSections"));
+  document.getElementById("scriptChoice").setAttribute("aria-label", t("ariaScriptChoice"));
+  document.getElementById("letterTabs").setAttribute("aria-label", t("ariaLetterGroups"));
+  document.getElementById("indiaCatTabs").setAttribute("aria-label", t("ariaIndiaCats"));
+  document.getElementById("indiaKindTabs").setAttribute("aria-label", t("ariaIndiaKind"));
+  document.getElementById("quizModes").setAttribute("aria-label", t("ariaQuizDir"));
+  document.getElementById("traceCanvas").setAttribute("aria-label", t("ariaTraceCanvas"));
+  document.getElementById("translitModes").setAttribute("aria-label", t("ariaTranslitMode"));
+  document.getElementById("convDir").setAttribute("aria-label", t("ariaConvDir"));
+  document.getElementById("translitBreakdown").setAttribute("aria-label", t("ariaWordByWord"));
   if (typeof refreshTranslitModeText === "function") refreshTranslitModeText();
   updatePredictions();
   document.getElementById("translitDev").setAttribute("data-placeholder", t("phOutDeva"));
@@ -1458,8 +1770,10 @@ function renderGrid(){
       var h = document.createElement("div");
       h.className = "group-title";
       var groupNe = l.group.split(" · ")[0];
-      h.textContent = currentLang === "en" ? l.group
-        : (currentLang === "ne-newa" ? toNewa(groupNe) : groupNe);
+      if (currentLang === "en") h.textContent = l.group;
+      else if (currentLang === "hi" || currentLang === "bn")
+        h.textContent = (GROUP_I18N[l.group] || [groupNe, groupNe])[currentLang === "hi" ? 0 : 1];
+      else h.textContent = currentLang === "ne-newa" ? toNewa(groupNe) : groupNe;
       grid.appendChild(h);
     }
     var b = document.createElement("button");
@@ -1487,8 +1801,9 @@ function selectLetter(l, scrollOnMobile, keepTrace){
     document.getElementById("detailExNewa").textContent = toNewa(l.ex);
     document.getElementById("detailExDev").textContent = l.ex;
     var exEn = document.getElementById("detailExEn");
-    exEn.textContent = currentLang === "en" ? l.en : "";
-    exEn.style.display = currentLang === "en" ? "" : "none";
+    var showMeaning = currentLang === "en" || currentLang === "hi" || currentLang === "bn";
+    exEn.textContent = showMeaning ? meaningOf(l.ex, l.en) : "";
+    exEn.style.display = showMeaning ? "" : "none";
   } else {
     exBox.style.display = "none";
   }
@@ -1541,7 +1856,9 @@ WORDS.forEach(function(w){
   b.innerHTML = '<span class="w-newa newa"></span><span class="w-dev"></span> · <span class="w-en"></span>';
   b.querySelector(".w-newa").textContent = toNewa(w[0]);
   b.querySelector(".w-dev").textContent = w[0];
-  b.querySelector(".w-en").textContent = currentLang === "en" ? w[1] : (currentLang === "ne-newa" ? toNewa(w[2]) : w[2]);
+  b.querySelector(".w-en").textContent =
+    (currentLang === "hi" || currentLang === "bn") ? meaningOf(w[0], w[1])
+    : (currentLang === "en" ? w[1] : (currentLang === "ne-newa" ? toNewa(w[2]) : w[2]));
   b.addEventListener("click", function(){
     setDirection(true);
     var input = document.getElementById("convInput");
@@ -1687,7 +2004,8 @@ function renderIndia(){
     if (indiaKind === "same" && kind !== "same") return;
     if (indiaKind === "confirmed" && !w[5]) return;
     if (q){
-      var hay = (w[1] + " " + w[2] + " " + w[3] + " " + w[4]).toLowerCase();
+      var glossAll = INDIA_GLOSS_I18N[w[1]] ? INDIA_GLOSS_I18N[w[1]].join(" ") : "";
+      var hay = (w[1] + " " + glossAll + " " + w[2] + " " + w[3] + " " + w[4]).toLowerCase();
       if (hay.indexOf(q) === -1) return;
     }
     shown++;
@@ -1712,7 +2030,14 @@ function renderIndia(){
       '<div class="india-newa-row"><small class="lab-newa"></small>' +
       '<span class="india-newa newa"></span></div>';
     card.querySelector(".india-num").textContent = num;
-    card.querySelector(".india-en").textContent = w[1];
+    var glossEl = card.querySelector(".india-en");
+    if ((currentLang === "hi" || currentLang === "bn") && INDIA_GLOSS_I18N[w[1]]){
+      glossEl.textContent = INDIA_GLOSS_I18N[w[1]][currentLang === "hi" ? 0 : 1];
+      glossEl.setAttribute("lang", currentLang);
+    } else {
+      glossEl.textContent = w[1];
+      glossEl.setAttribute("lang", "en");
+    }
     card.querySelectorAll(".badge")[0].textContent =
       t(kind === "place" ? "placeWord" : (kind === "same" ? "sameWord" : "diffWord"));
     card.querySelectorAll(".badge")[1].textContent = t(w[5] ? "confirmed" : "toConfirm");
@@ -1802,7 +2127,7 @@ function newQuiz(){
     } else {
       b.innerHTML = '<span class="newa"></span>';
       b.querySelector(".newa").textContent = l.n;
-      b.setAttribute("aria-label", "Newa letter option");
+      b.setAttribute("aria-label", t("ariaNewaOption"));
     }
     b.addEventListener("click", function(){ answerQuiz(b, l); });
     box.appendChild(b);
@@ -1811,7 +2136,7 @@ function newQuiz(){
 
 function showQuizFeedback(correct){
   var fb = document.getElementById("quizFeedback");
-  var ex = quizAnswer.ex ? t("asIn", {w:quizAnswer.ex, m:quizAnswer.en}) : "";
+  var ex = quizAnswer.ex ? t("asIn", {w:quizAnswer.ex, m:meaningOf(quizAnswer.ex, quizAnswer.en)}) : "";
   fb.textContent = t(correct ? "correct" : "notQuite",
     {d:quizAnswer.d, r:quizAnswer.r, ex:ex});
   fb.className = "quiz-feedback " + (correct ? "good" : "bad");
@@ -3971,9 +4296,12 @@ selectLetter(LETTERS[0], false);
 newQuiz();
 runTranslit();
 runConverter();
-/* start in Nepali if the device language is Nepali, otherwise English;
-   the system-language menu at the top can change it any time */
-applyLanguage((navigator.language || "").toLowerCase().indexOf("ne") === 0 ? "ne" : "en");
+/* start in the device language when it is Nepali, Hindi or Bangla,
+   otherwise English; the system-language menu at the top can change it */
+var deviceLang = (navigator.language || "").toLowerCase();
+applyLanguage(deviceLang.indexOf("ne") === 0 ? "ne"
+  : deviceLang.indexOf("hi") === 0 ? "hi"
+  : deviceLang.indexOf("bn") === 0 ? "bn" : "en");
 </script>
 </body>
 </html>
