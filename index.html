@@ -13,7 +13,7 @@
 <meta name="format-detection" content="telephone=no" />
 <link rel="icon" href="data:," />
 <title>Learn Newa Letters — Nepali in Newa Script</title>
-<meta name="description" content="Learn to read Nepali in Newa (Prachalit) script: vowels, consonants, vowel signs, numbers, everyday words, a quiz, tracing practice, a Devanagari–Newa converter, unlimited online English-to-Nepali translation and Roman Nepali transliteration into Devanagari and Newa script, with word suggestions while you type." />
+<meta name="description" content="Learn to read Nepali in Newa (Prachalit) script: vowels, consonants, vowel signs, numbers, everyday words, a quiz, tracing practice, a Devanagari–Newa converter, unlimited online English-to-Nepali translation and Roman Nepali transliteration into Devanagari and Newa script, with word suggestions while you type, plus Nepali (India): how Indian Nepali differs from Nepal's Nepali, word by word." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -565,6 +565,52 @@
     section{scroll-margin-top:82px}
     .detail{scroll-margin-top:82px}
   }
+
+  /* ---------- Nepali (India): Indian Nepali vs Nepal's Nepali ---------- */
+  .india-goal{background:var(--gold-soft);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:20px}
+  .india-goal p{margin:0;font-size:1.02rem}
+  .india-goal .progress-box{margin-top:14px}
+  .india-tools{margin-bottom:12px}
+  .india-tools .search{width:100%;min-height:50px}
+  .india-filters{margin-bottom:10px}
+  .india-count{color:var(--muted);font-weight:600;margin:4px 0 16px}
+  .india-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+  .india-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}
+  .india-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .india-num{color:var(--muted);font-size:.88rem;font-weight:700}
+  .india-en{font-family:"Baloo 2","Noto Sans Devanagari",sans-serif;font-weight:800;font-size:1.12rem;margin-right:auto}
+  .badge{border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:700;line-height:1.5;white-space:nowrap}
+  .badge-ok{background:var(--good-soft);color:var(--good)}
+  .badge-wait{background:var(--gold-soft);color:var(--ink)}
+  .badge-diff{background:var(--crimson-soft);color:var(--crimson)}
+  .badge-same{background:var(--navy-soft);color:var(--navy)}
+  .badge-place{background:var(--surface-2);color:var(--muted)}
+  .india-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .india-col{background:var(--surface-2);border-radius:14px;padding:10px 12px;min-width:0}
+  .india-col-india{background:var(--crimson-soft)}
+  .india-col small{display:block;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin-bottom:2px}
+  .india-word{font-family:"Nepali Jha Always","Noto Sans Devanagari",sans-serif;font-weight:700;font-size:1.32rem;line-height:1.45;overflow-wrap:anywhere}
+  .india-col-india .india-word{font-size:1.5rem}
+  .india-roman{display:block;color:var(--muted);font-size:.95rem;font-weight:600;overflow-wrap:anywhere}
+  .india-newa-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .india-newa-row small{color:var(--muted);font-size:.85rem;font-weight:700}
+  .india-newa{font-size:1.65rem;line-height:1.45;color:var(--navy);overflow-wrap:anywhere}
+  .india-none{color:var(--muted);padding:24px 0}
+  .india-note{color:var(--muted);margin:20px 0 0;font-size:1rem}
+  @media (max-width:700px){
+    /* nav now has 7 links = 3 rows on phones; keep anchored sections clear of it */
+    section{scroll-margin-top:176px}
+    .detail{scroll-margin-top:176px}
+    .india-grid{grid-template-columns:1fr}
+    .india-goal{padding:16px}
+    .india-card{padding:14px}
+    .india-col-india .india-word{font-size:1.42rem}
+    .india-word{font-size:1.24rem}
+  }
+  @media (max-width:380px){
+    .india-cols{gap:8px}
+    .india-col{padding:9px 10px}
+  }
 </style>
 </head>
 <body>
@@ -648,6 +694,7 @@
   <div class="wrap nav-inner">
     <a href="#learn" data-i18n-html="navLetters">Letters <span class="newa">𑐀𑐎</span></a>
     <a href="#words" data-i18n="navWords">Everyday words</a>
+    <a href="#nepali-india" data-i18n="navIndia">Nepali (India)</a>
     <a href="#practice" data-i18n-html="navPractice">Quiz &amp; tracing</a>
     <a href="#transliterate" data-i18n="navTranslit">English → Nepali</a>
     <a href="#converter" data-i18n="navConverter">Converter</a>
@@ -707,6 +754,42 @@
       <p data-i18n="wordsIntro">Nepali words you already know, in Newa script. Tap a word to open it in the converter and see it change.</p>
     </div>
     <div class="words" id="wordGrid"></div>
+  </section>
+
+  <!-- ================= NEPALI (INDIA) ================= -->
+  <section id="nepali-india">
+    <div class="section-head">
+      <h2 data-i18n="indiaTitle">Nepali (India)</h2>
+      <p data-i18n="indiaIntro">Same language, two homes. Nepali grew up in India too — in Darjeeling, Kalimpong (कालेबुङ), Siliguri (सिलगढी), Sikkim and Assam — and on 20 August 1992 it was recognised in the Constitution of India. Living in a different home, some words stayed the same and some became different. This section shows both, side by side.</p>
+    </div>
+    <div class="india-goal">
+      <p data-i18n="indiaGoal">Goal: at least 1,000 words. This is the first 100, corrected batch by batch by Pratyaksha. ✓ = confirmed by Pratyaksha. ? = still to be confirmed — a guess, not final. Internet lists get Indian Nepali wrong (door is दैलो, not दरवाजा; path stays बाटो; tea stays चिया), so every word here waits for Pratyaksha's correction.</p>
+      <div class="progress-box">
+        <div class="progress-label"><span id="indiaProgressText">100 of 1,000 words · first batch</span><span>10%</span></div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:10%"></div></div>
+      </div>
+    </div>
+    <div class="india-tools">
+      <input class="search" id="indiaSearch" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Search — try “door”, “dailo” or “दैलो”" aria-label="Search Indian Nepali words" />
+    </div>
+    <div class="tabs india-filters" role="group" aria-label="Word categories">
+      <button class="tab" data-india-cat="all" aria-pressed="true" data-i18n="catAll">All</button>
+      <button class="tab" data-india-cat="home" aria-pressed="false" data-i18n="catHome">Home</button>
+      <button class="tab" data-india-cat="food" aria-pressed="false" data-i18n="catFood">Food</button>
+      <button class="tab" data-india-cat="family" aria-pressed="false" data-i18n="catFamily">Family</button>
+      <button class="tab" data-india-cat="daily" aria-pressed="false" data-i18n="catDaily">Daily life</button>
+      <button class="tab" data-india-cat="verbs" aria-pressed="false" data-i18n="catVerbs">Verbs &amp; common</button>
+      <button class="tab" data-india-cat="place" aria-pressed="false" data-i18n="catPlace">Place names</button>
+    </div>
+    <div class="tabs india-filters" role="group" aria-label="Same or different">
+      <button class="tab" data-india-kind="all" aria-pressed="true" data-i18n="filterAll">All words</button>
+      <button class="tab" data-india-kind="different" aria-pressed="false" data-i18n="filterDiff">Different only</button>
+      <button class="tab" data-india-kind="same" aria-pressed="false" data-i18n="filterSame">Same only</button>
+      <button class="tab" data-india-kind="confirmed" aria-pressed="false" data-i18n="filterConfirmed">✓ Confirmed only</button>
+    </div>
+    <p class="india-count" id="indiaCount" aria-live="polite"></p>
+    <div class="india-grid" id="indiaGrid"></div>
+    <p class="india-note" data-i18n="indiaNote">This list grows batch by batch — first 100 words now, at least 1,000 the goal. Words with ? are not final until Pratyaksha confirms them.</p>
   </section>
 
   <!-- ================= PRACTICE ================= -->
@@ -1050,6 +1133,35 @@ var STR = {
   navTranslit:{en:"English → Nepali",ne:"अङ्ग्रेजी → नेपाली"},
   navConverter:{en:"Converter",ne:"रूपान्तरक"},
   navAbout:{en:"About the script",ne:"लिपिबारे"},
+  navIndia:{en:"Nepali (India)",ne:"नेपाली (भारत)"},
+  indiaTitle:{en:"Nepali (India)",ne:"नेपाली (भारत)"},
+  indiaIntro:{en:"Same language, two homes. Nepali grew up in India too — in Darjeeling, Kalimpong (कालेबुङ), Siliguri (सिलगढी), Sikkim and Assam — and on 20 August 1992 it was recognised in the Constitution of India. Living in a different home, some words stayed the same and some became different. This section shows both, side by side.",ne:"उही भाषा, दुई घर। नेपाली भारतमा पनि हुर्कियो — दार्जिलिङ, कालेबुङ, सिलगढी, सिक्किम र आसाममा — र २० अगस्ट १९९२ मा यसले भारतको संविधानमा मान्यता पायो। फरक घरमा बस्दा केही शब्द उस्तै रहे, केही फरक भए। यस खण्डमा दुवै सँगसँगै देखाइएका छन्।"},
+  indiaGoal:{en:"Goal: at least 1,000 words. This is the first 100, corrected batch by batch by Pratyaksha. ✓ = confirmed by Pratyaksha. ? = still to be confirmed — a guess, not final. Internet lists get Indian Nepali wrong (door is दैलो, not दरवाजा; path stays बाटो; tea stays चिया), so every word here waits for Pratyaksha's correction.",ne:"लक्ष्य: कम्तीमा १,००० शब्द। यो पहिलो १०० शब्द हो, प्रत्यक्षाले समूह-समूहमा सच्याउँदै हुनुहुन्छ। ✓ = प्रत्यक्षाले पुष्टि गरेको। ? = पुष्टि हुन बाँकी — अनुमान मात्र, अन्तिम होइन। इन्टरनेटका सूचीले भारतीय नेपाली गलत लेख्छन् (ढोका दैलो हो, दरवाजा होइन; बाटो बाटो नै रहन्छ; चिया चिया नै रहन्छ), त्यसैले यहाँको हरेक शब्द प्रत्यक्षाको सच्याइको पर्खाइमा छ।"},
+  indiaProgress:{en:"{n} of 1,000 words · first batch",ne:"१,००० मध्ये {n} शब्द · पहिलो समूह"},
+  indiaSearchPh:{en:"Search — try “door”, “dailo” or “दैलो”",ne:"खोज्नुहोस् — “door”, “dailo” वा “दैलो”"},
+  catAll:{en:"All",ne:"सबै"},
+  catHome:{en:"Home",ne:"घर"},
+  catFood:{en:"Food",ne:"खाना"},
+  catFamily:{en:"Family",ne:"परिवार"},
+  catDaily:{en:"Daily life",ne:"दैनिक जीवन"},
+  catVerbs:{en:"Verbs & common",ne:"क्रिया र चल्ती शब्द"},
+  catPlace:{en:"Place names",ne:"ठाउँका नाम"},
+  filterAll:{en:"All words",ne:"सबै शब्द"},
+  filterDiff:{en:"Different only",ne:"फरक मात्र"},
+  filterSame:{en:"Same only",ne:"उही मात्र"},
+  filterConfirmed:{en:"✓ Confirmed only",ne:"✓ पुष्टि भएका मात्र"},
+  colNepal:{en:"Nepal's Nepali",ne:"नेपालको नेपाली"},
+  colIndia:{en:"Nepali (India)",ne:"नेपाली (भारत)"},
+  colNewa:{en:"In Newa script",ne:"नेवा लिपिमा"},
+  englishName:{en:"English name",ne:"अङ्ग्रेजी नाम"},
+  confirmed:{en:"✓ Confirmed",ne:"✓ पुष्टि भएको"},
+  toConfirm:{en:"? To be confirmed",ne:"? पुष्टि हुन बाँकी"},
+  sameWord:{en:"Same word",ne:"उही शब्द"},
+  diffWord:{en:"Different word",ne:"फरक शब्द"},
+  placeWord:{en:"Place name",ne:"ठाउँको नाम"},
+  indiaShowing:{en:"Showing {n} of {total} words",ne:"{total} मध्ये {n} शब्द देखाइएको छ"},
+  indiaNone:{en:"No word matches. Try another search or filter.",ne:"कुनै शब्द मिलेन। अर्को खोज वा छनोट चलाउनुहोस्।"},
+  indiaNote:{en:"This list grows batch by batch — first 100 words now, at least 1,000 the goal. Words with ? are not final until Pratyaksha confirms them.",ne:"यो सूची समूह-समूहमा बढ्दै जान्छ — अहिले पहिलो १०० शब्द, लक्ष्य कम्तीमा १,०००। ? भएका शब्द प्रत्यक्षाले पुष्टि नगरेसम्म अन्तिम होइनन्।"},
   learnTitle:{en:'Letters <span class="newa">𑐀𑐎𑑂𑐲𑐬</span>',ne:'अक्षरहरू <span class="newa">𑐀𑐎𑑂𑐲𑐬</span>'},
   learnIntro:{en:"Tap any letter to see it big, with an example word. When you know a letter well, mark it — watch your progress grow.",ne:"कुनै अक्षर छोएर त्यसलाई ठुलो रूपमा उदाहरण शब्दसहित हेर्नुहोस्। राम्ररी चिनेको अक्षरमा चिनो लगाउनुहोस् — तपाईंको प्रगति बढेको हेर्नुहोस्।"},
   tabVowel:{en:"स्वर · Vowels",ne:"स्वर"},
@@ -1198,6 +1310,7 @@ function applyLanguage(mode){
   document.getElementById("translitDev").setAttribute("data-placeholder", t("phOutDeva"));
   document.getElementById("translitNewa").setAttribute("data-placeholder", t("phOutNewa"));
   renderWords();
+  if (typeof INDIA_WORDS !== "undefined") renderIndia();
   selectLetter(selected, false, true);
   document.getElementById("quizAsk").textContent =
     t(quizMode === "newaToSound" ? "quizAskSound" : "quizAskLetter");
@@ -1365,6 +1478,212 @@ WORDS.forEach(function(w){
   wordGrid.appendChild(b);
 });
 }
+
+
+/* ============ Nepali (India): Indian Nepali vs Nepal's Nepali ============
+   First 100 words + place names, from Pratyaksha's correction list.
+   [category, English, Nepal's Nepali, Nepali (India), Roman, confirmed]
+   confirmed = 1 only where Pratyaksha confirmed/corrected the word;
+   0 = still a guess, shown as "? To be confirmed", never as final fact. */
+var INDIA_WORDS = [
+  ["home","Door","ढोका","दैलो","dailo",1],
+  ["home","Window","झ्याल","खिड्की","khidki",0],
+  ["home","House","घर","घर","ghar",0],
+  ["home","Room","कोठा","कोठा","kotha",0],
+  ["home","Kitchen","भान्सा","भान्सा","bhansa",0],
+  ["home","Roof","छाना","छाना","chhana",0],
+  ["home","Wall","भित्ता","भित्ता","bhitta",0],
+  ["home","Floor","भुइँ","भुइँ","bhui",0],
+  ["home","Bed","ओछ्यान","ओछ्यान","ochhyan",0],
+  ["home","Chair","कुर्सी","कुर्सी","kursi",0],
+  ["home","Table","टेबल","टेबल","tebal",0],
+  ["home","Key","साँचो","चाबी","chabi",0],
+  ["home","Lock","ताल्चा","ताला","tala",0],
+  ["home","Lamp / light","बत्ती","बत्ती","batti",0],
+  ["home","Fan","पङ्खा","पङ्खा","pangkha",0],
+  ["home","Stairs","भऱ्याङ","सिँढी","sidhi",0],
+  ["home","Courtyard","आँगन","आँगन","aangan",0],
+  ["home","Village","गाउँ","गाउँ","gaun",0],
+  ["home","Town","सहर","सहर","sahar",0],
+  ["home","Road / path","बाटो","बाटो","bato",1],
+  ["food","Tea","चिया","चिया","chiya",1],
+  ["food","Water","पानी","पानी","pani",0],
+  ["food","Cooked rice","भात","भात","bhat",0],
+  ["food","Lentils","दाल","दाल","dal",0],
+  ["food","Vegetable curry","तरकारी","सब्जी","sabji",0],
+  ["food","Potato","आलु","आलु","aalu",0],
+  ["food","Onion","प्याज","प्याज","pyaj",0],
+  ["food","Garlic","लसुन","लसुन","lasun",0],
+  ["food","Chilli","खुर्सानी","खुर्सानी","khursani",0],
+  ["food","Salt","नुन","नुन","nun",0],
+  ["food","Sugar","चिनी","चिनी","chini",0],
+  ["food","Milk","दूध","दूध","dudh",0],
+  ["food","Egg","अण्डा","अण्डा","anda",0],
+  ["food","Meat","मासु","मासु","masu",0],
+  ["food","Fish","माछा","माछा","machha",0],
+  ["food","Bread / roti","रोटी","रोटी","roti",0],
+  ["food","Pickle","अचार","अचार","achar",0],
+  ["food","Local alcohol","रक्सी","खट्टु","khattu",0],
+  ["food","Chayote (iskus)","इस्कुस","इस्कुस","iskus",0],
+  ["food","Pumpkin","फर्सी","फर्सी","farsi",0],
+  ["family","Mother","आमा","आमा","aama",0],
+  ["family","Father","बुबा","बाबा","baba",0],
+  ["family","Big brother","दाइ","दाजु","daju",0],
+  ["family","Small brother","भाइ","भाइ","bhai",0],
+  ["family","Big sister","दिदी","दिदी","didi",0],
+  ["family","Small sister","बहिनी","बहिनी","bahini",0],
+  ["family","Grandfather","हजुरबुबा","हजुरबा","hajurba",1],
+  ["family","Grandmother","हजुरआमा","हजुरआमा","hajurama",1],
+  ["family","Uncle (father's elder brother)","ठूलोबुबा","बडा","bada",1],
+  ["family","Aunt","ठूलीआमा","बडी","badi",1],
+  ["family","Son","छोरा","छोरा","chhora",0],
+  ["family","Daughter","छोरी","छोरी","chhori",0],
+  ["family","Husband","श्रीमान्","लोग्ने","logne",0],
+  ["family","Wife","श्रीमती","स्वास्नी","swasni",0],
+  ["family","Friend","साथी","साथी","sathi",0],
+  ["family","Guest","पाहुना","पाहुना","pahuna",0],
+  ["family","Child","बच्चा","नानी","nanni",1],
+  ["family","Old man","बूढो मान्छे","बूढो मान्छे","budho manchhe",0],
+  ["family","Old woman","बूढी मान्छे","बूढी मान्छे","budhi manchhe",0],
+  ["family","Neighbour","छिमेकी","छिमेकी","chhimeki",0],
+  ["daily","Market","बजार","बजार","bajar",0],
+  ["daily","Shop","पसल","दोकान","dokan",0],
+  ["daily","Money","पैसा","पैसा","paisa",0],
+  ["daily","School","विद्यालय","स्कुल","skul",0],
+  ["daily","Book","किताब","किताब","kitab",0],
+  ["daily","Pen","कलम","कलम","kalam",0],
+  ["daily","Bag","झोला","झोला","jhola",0],
+  ["daily","Clothes","लुगा","लुगा","luga",0],
+  ["daily","Shoes","जुत्ता","जुत्ता","jutta",0],
+  ["daily","Work","काम","काम","kam",0],
+  ["daily","Morning","बिहान","बिहान","bihan",0],
+  ["daily","Evening","साँझ","साँझ","saanjh",0],
+  ["daily","Night","राति","राति","rati",0],
+  ["daily","Today","आज","आजु","aaju",1],
+  ["daily","Tomorrow","भोलि","भोलि","bholi",0],
+  ["daily","Yesterday","हिजो","हिजो","hijo",0],
+  ["daily","Rain","पानी (वर्षा)","झरी / पानी पर्यो","jhari / pani paryo",1],
+  ["daily","Cold","जाडो","जाडो","jado",0],
+  ["daily","Hot","गर्मी","गर्मी","garmi",0],
+  ["daily","Mountain / hill","पहाड","पहाड","pahad",0],
+  ["verbs","Come","आउनुहोस्","आउनुहोस्","aaunuhos",0],
+  ["verbs","Go","जानुहोस्","जानुहोस्","jaanuhos",0],
+  ["verbs","Eat","खानुहोस्","खानुहोस्","khaanuhos",0],
+  ["verbs","Drink","पिउनुहोस्","पिउनुहोस्","piunuhos",0],
+  ["verbs","Sit","बस्नुहोस्","बस्नुहोस्","basnuhos",0],
+  ["verbs","Stand","उभिनुहोस्","उभिनुहोस्","ubhinuhos",0],
+  ["verbs","Sleep","सुत्नुहोस्","सुत्नुहोस्","sutnuhos",0],
+  ["verbs","Speak","बोल्नुहोस्","बोल्नुहोस्","bolnuhos",0],
+  ["verbs","Listen","सुन्नुहोस्","सुन्नुहोस्","sunnuhos",0],
+  ["verbs","See","हेर्नुहोस्","हेर्नुहोस्","hernuhos",0],
+  ["verbs","Give","दिनुहोस्","दिनुहोस्","dinuhos",0],
+  ["verbs","Take","लिनुहोस्","लिनुहोस्","linuhos",0],
+  ["verbs","Buy","किन्नुहोस्","किन्नुहोस्","kinnuhos",0],
+  ["verbs","Sell","बेच्नुहोस्","बेच्नुहोस्","bechnuhos",0],
+  ["verbs","Thank you","धन्यवाद","धन्यवाद","dhanyabad",0],
+  ["verbs","How are you","कस्तो छ","कस्तो हुनुहुन्छ","kasto hununcha",1],
+  ["verbs","I am fine","ठिक छ","म ठिकै छु","ma thikai chu",1],
+  ["verbs","What is your name","तपाईंको नाम के हो","तपाईंको नाम के हो","tapaaiko naam ke ho",0],
+  ["verbs","My name is …","मेरो नाम … हो","मेरो नाम … हो","mero naam … ho",0],
+  ["verbs","Mother tongue","मातृभाषा","मातृभाषा","matribhasha",0],
+  ["place","Kalimpong","","कालेबुङ","kalebung",1],
+  ["place","Siliguri","","सिलगढी","silgadi",1],
+  ["place","Kurseong","","खर्साङ","kharsang",1],
+  ["place","Darjeeling","","दार्जिलिङ","darjeeling",1],
+  ["place","Gangtok","","गान्तोक","gangtok",1]
+];
+var indiaCat = "all", indiaKind = "all";
+function indiaKindOf(w){
+  if (w[0] === "place") return "place";
+  return w[2] === w[3] ? "same" : "different";
+}
+function renderIndia(){
+  var gridEl = document.getElementById("indiaGrid");
+  if (!gridEl) return;
+  document.getElementById("indiaSearch").placeholder = t("indiaSearchPh");
+  document.getElementById("indiaProgressText").textContent =
+    t("indiaProgress", {n: localNum(100)});
+  var q = document.getElementById("indiaSearch").value.trim().toLowerCase();
+  var shown = 0;
+  gridEl.innerHTML = "";
+  INDIA_WORDS.forEach(function(w, i){
+    var kind = indiaKindOf(w);
+    if (indiaCat !== "all" && w[0] !== indiaCat) return;
+    if (indiaKind === "different" && kind !== "different") return;
+    if (indiaKind === "same" && kind !== "same") return;
+    if (indiaKind === "confirmed" && !w[5]) return;
+    if (q){
+      var hay = (w[1] + " " + w[2] + " " + w[3] + " " + w[4]).toLowerCase();
+      if (hay.indexOf(q) === -1) return;
+    }
+    shown++;
+    var card = document.createElement("article");
+    card.className = "india-card";
+    var num = w[0] === "place" ? "" : localNum(i + 1) + ".";
+    var kindBadge = kind === "place"
+      ? '<span class="badge badge-place"></span>'
+      : (kind === "same" ? '<span class="badge badge-same"></span>'
+                         : '<span class="badge badge-diff"></span>');
+    card.innerHTML =
+      '<div class="india-top"><span class="india-num"></span>' +
+      '<span class="india-en" lang="en"></span>' + kindBadge +
+      '<span class="badge ' + (w[5] ? "badge-ok" : "badge-wait") + '"></span></div>' +
+      '<div class="india-cols">' +
+        '<div class="india-col"><small class="lab-left"></small>' +
+        '<span class="india-word word-left"></span></div>' +
+        '<div class="india-col india-col-india"><small class="lab-india"></small>' +
+        '<span class="india-word word-india"></span>' +
+        '<span class="india-roman"></span></div>' +
+      '</div>' +
+      '<div class="india-newa-row"><small class="lab-newa"></small>' +
+      '<span class="india-newa newa"></span></div>';
+    card.querySelector(".india-num").textContent = num;
+    card.querySelector(".india-en").textContent = w[1];
+    card.querySelectorAll(".badge")[0].textContent =
+      t(kind === "place" ? "placeWord" : (kind === "same" ? "sameWord" : "diffWord"));
+    card.querySelectorAll(".badge")[1].textContent = t(w[5] ? "confirmed" : "toConfirm");
+    card.querySelector(".lab-left").textContent =
+      t(w[0] === "place" ? "englishName" : "colNepal");
+    var left = card.querySelector(".word-left");
+    left.textContent = w[0] === "place" ? w[1] : w[2];
+    if (w[0] === "place") left.setAttribute("lang", "en");
+    card.querySelector(".lab-india").textContent = t("colIndia");
+    card.querySelector(".word-india").textContent = w[3];
+    card.querySelector(".india-roman").textContent = w[4];
+    card.querySelector(".lab-newa").textContent = t("colNewa");
+    card.querySelector(".india-newa").textContent = toNewa(w[3]);
+    gridEl.appendChild(card);
+  });
+  document.getElementById("indiaCount").textContent =
+    t("indiaShowing", {n: localNum(shown), total: localNum(INDIA_WORDS.length)});
+  if (!shown){
+    var none = document.createElement("p");
+    none.className = "india-none";
+    none.textContent = t("indiaNone");
+    gridEl.appendChild(none);
+  }
+}
+document.querySelectorAll("[data-india-cat]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("[data-india-cat]").forEach(function(b){
+      b.setAttribute("aria-pressed", "false");
+    });
+    btn.setAttribute("aria-pressed", "true");
+    indiaCat = btn.getAttribute("data-india-cat");
+    renderIndia();
+  });
+});
+document.querySelectorAll("[data-india-kind]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll("[data-india-kind]").forEach(function(b){
+      b.setAttribute("aria-pressed", "false");
+    });
+    btn.setAttribute("aria-pressed", "true");
+    indiaKind = btn.getAttribute("data-india-kind");
+    renderIndia();
+  });
+});
+document.getElementById("indiaSearch").addEventListener("input", renderIndia);
 
 /* ============ quiz ============ */
 var quizPool = LETTERS.filter(function(l){ return l.cat === "vowel" || l.cat === "consonant"; });
