@@ -38,6 +38,7 @@
     --crimson-soft:#fdeef1; --navy-soft:#e9ecfa; --gold-soft:#fdf3df; --good:#177245; --good-soft:#e6f4ec;
     --on-crimson:#ffffff; --on-navy:#ffffff; --on-good:#ffffff;
     --shadow:0 10px 30px rgba(25,28,46,.08);
+    --logo-dev:#191c2e; --logo-newa:#7f1d2d; --logo-line:#c9971c;
     --radius:18px;
   }
   :root[data-theme="light"]{color-scheme:light}
@@ -50,6 +51,7 @@
       --crimson-soft:#3a1e2a; --navy-soft:#262c52; --gold-soft:#3a2f18; --good:#6fd598; --good-soft:#1d3529;
       --on-crimson:#2a0a12; --on-navy:#141833; --on-good:#0e2a1a;
       --shadow:0 10px 30px rgba(0,0,0,.35);
+      --logo-dev:#f7ecd2; --logo-newa:#f2b64b; --logo-line:#d9a62e;
     }
   }
   :root[data-theme="dark"]{
@@ -59,6 +61,7 @@
     --crimson-soft:#3a1e2a; --navy-soft:#262c52; --gold-soft:#3a2f18; --good:#6fd598; --good-soft:#1d3529;
     --on-crimson:#2a0a12; --on-navy:#141833; --on-good:#0e2a1a;
     --shadow:0 10px 30px rgba(0,0,0,.35);
+      --logo-dev:#f7ecd2; --logo-newa:#f2b64b; --logo-line:#d9a62e;
   }
   *{box-sizing:border-box}
   html{
@@ -144,13 +147,33 @@
   html[data-lang-mode="ne-newa"] body{line-height:1.7}
   html[data-lang-mode="ne-newa"] h1,html[data-lang-mode="ne-newa"] h2,html[data-lang-mode="ne-newa"] h3{line-height:1.45}
 
+  /* ---------- site logo: ने (Devanagari) + 𑐥𑐵𑐮𑐷 (Newa) = नेपाली ---------- */
+  .logo-bar{text-align:center;padding:18px 20px 0}
+  .site-logo{display:inline-block}
+  .logo-word{
+    position:relative;display:inline-flex;align-items:baseline;
+    line-height:1.15;padding:0 4px 10px;
+  }
+  .logo-word::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    border-radius:999px;background:var(--logo-line);
+  }
+  .logo-dev{
+    font-family:"Nepali Jha Always","Noto Sans Devanagari",sans-serif;
+    font-size:1.85rem;font-weight:700;color:var(--logo-dev);
+  }
+  .logo-newa{
+    font-family:"Noto Sans Newa",sans-serif;
+    font-size:2.15rem;color:var(--logo-newa);
+  }
+
   /* ---------- hero ---------- */
   .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
   .hero-glyphs{
     position:absolute;inset:auto -10px -34px auto;font-size:230px;line-height:1;
     color:var(--navy);opacity:.07;pointer-events:none;white-space:nowrap;user-select:none;
   }
-  .hero-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding-top:52px;padding-bottom:46px}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding-top:34px;padding-bottom:46px}
   .hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:800;letter-spacing:-.01em}
   .hero h1 .accent{color:var(--crimson)}
   .hero .lede{font-size:1.18rem;color:var(--muted);max-width:34rem;margin:16px 0 8px}
@@ -378,7 +401,7 @@
   @media (max-width:860px){
     section{scroll-margin-top:124px}
     .detail{scroll-margin-top:124px}
-    .hero-inner{grid-template-columns:1fr;padding-top:38px;padding-bottom:34px;gap:26px}
+    .hero-inner{grid-template-columns:1fr;padding-top:26px;padding-bottom:34px;gap:26px}
     .learn-grid{grid-template-columns:1fr}
     .detail{position:static;order:-1}
     .detail .big-glyph{font-size:5.4rem}
@@ -403,7 +426,7 @@
     .section-head{margin-bottom:18px}
     .section-head p{font-size:1rem}
 
-    .hero-inner{padding-top:30px;padding-bottom:28px;gap:22px}
+    .hero-inner{padding-top:22px;padding-bottom:28px;gap:22px}
     .hero h1{font-size:clamp(2.15rem,10.5vw,2.9rem)}
     .hero .lede{font-size:1.06rem;margin-top:12px}
     .script-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 20px}
@@ -521,6 +544,12 @@
         </button>
       </div>
     </div>
+  </div>
+</div>
+
+<div class="logo-bar">
+  <div class="site-logo" role="img" aria-label="नेपाली">
+    <span class="logo-word" aria-hidden="true"><span class="logo-dev" lang="ne">ने</span><span class="logo-newa" lang="ne-Newa">𑐥𑐵𑐮𑐷</span></span>
   </div>
 </div>
 
