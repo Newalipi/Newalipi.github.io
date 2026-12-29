@@ -128,35 +128,36 @@
   .lang-btn-newa{font-family:"Noto Sans Newa",sans-serif}
   .lang-btn-hi{font-family:"Noto Sans Devanagari",sans-serif}
   .lang-btn-bn{font-family:"Noto Sans Bengali",sans-serif}
-  /* mobile: two compact rows — small label at the left, switch beside it,
-     both switches aligned; the whole menu is about 110px tall */
+  /* mobile: small menu — language choices in two short rows, then Theme
+     and Haptic side by side on one shared row, so the whole top menu
+     stays short; every choice keeps a 40px tap height */
   @media (max-width:700px){
     .langbar-inner{
-      flex-direction:column;flex-wrap:nowrap;gap:6px;
-      padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:8px;
+      display:grid;grid-template-columns:1.55fr 1fr;gap:5px 8px;
+      padding-top:max(6px,env(safe-area-inset-top,0px));padding-bottom:6px;
     }
     .setting{
-      width:100%;display:grid;grid-template-columns:62px minmax(0,1fr);
-      align-items:center;gap:8px;
+      width:100%;min-width:0;display:grid;grid-template-columns:1fr;
+      align-items:center;gap:2px;
     }
+    .setting-lang{grid-column:1/-1}
     .setting-theme{margin-left:0}
     .setting-haptic{margin-left:0}
-    .setting-haptic .seg-btn{padding:6px 4px}
-    .langbar-label{text-align:left;min-width:0}
-    .langbar-label b{font-size:.78rem;line-height:1.15;color:var(--muted)}
+    .setting-haptic .seg-btn{padding:4px 3px}
+    .langbar-label{text-align:left;min-width:0;line-height:1.1}
+    .langbar-label b{font-size:.72rem;line-height:1.1;color:var(--muted)}
     .seg-switch{width:100%;min-width:0}
     .seg-btn{
-      flex:1 1 0;min-width:0;min-height:44px;padding:6px 4px;
-      font-size:.85rem;line-height:1.2;white-space:nowrap;gap:4px;
+      flex:1 1 0;min-width:0;min-height:40px;padding:4px 3px;
+      font-size:.8rem;line-height:1.15;white-space:nowrap;gap:3px;
     }
-    .seg-btn svg{width:15px;height:15px}
+    .seg-btn svg{width:13px;height:13px}
     /* five language choices: label on its own line, choices wrap into
        two neat rows — English / नेपाली / Newa script, then हिन्दी / বাংলা */
-    .setting-lang{grid-template-columns:1fr;gap:4px}
-    #langSwitch{flex-wrap:wrap;border-radius:18px}
+    #langSwitch{flex-wrap:wrap;border-radius:14px}
     #langSwitch .lang-btn{flex:1 1 22%}
     /* the Newa-script choice is the longest text, so it gets the widest share */
-    #langSwitch .lang-btn[data-lang="ne-newa"]{flex:1.7 1 36%;font-size:.8rem}
+    #langSwitch .lang-btn[data-lang="ne-newa"]{flex:1.7 1 36%;font-size:.76rem}
     #langSwitch .lang-btn[data-lang="hi"],#langSwitch .lang-btn[data-lang="bn"]{
       flex:1 1 40%;border-top:1px solid var(--line);
     }
@@ -441,7 +442,32 @@
   .chip{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:6px 16px;font-weight:600}
   .chip:hover{border-color:var(--marigold)}
   .conv-foot{display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}
-  .copy-note{color:var(--good);font-weight:600}
+  .copy-note{color:var(--good);font-weight:700}
+  .copy-note.copy-note-error{color:var(--crimson)}
+  /* clear indication after copying a translation/conversion: the tapped
+     button itself turns green (or red) and changes its words for a couple
+     of seconds, the copied output box is outlined, and a toast pops up
+     right beside the button — easy to see on a small phone */
+  .btn.copy-success{background:var(--good);border-color:var(--good);color:var(--on-good)}
+  .btn.copy-error{background:var(--crimson);border-color:var(--crimson);color:var(--on-crimson)}
+  .conv-out{transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+  .conv-out.copy-flash{border-color:var(--good);background:var(--good-soft);box-shadow:0 0 0 2px var(--good) inset}
+  .copy-toast{
+    position:fixed;z-index:200;width:max-content;max-width:min(92vw,430px);pointer-events:none;
+    padding:12px 18px;border-radius:16px;text-align:center;
+    font-weight:800;font-size:1.02rem;line-height:1.4;overflow-wrap:break-word;
+    background:var(--good);color:var(--on-good);box-shadow:var(--shadow);
+    opacity:0;transform:translateY(6px) scale(.97);
+    /* no opacity fade: the indication is solid the instant you tap */
+    transition:transform .15s ease;
+  }
+  .copy-toast.copy-toast-error{background:var(--crimson);color:var(--on-crimson)}
+  .copy-toast.show{opacity:1;transform:translateY(0) scale(1)}
+  .copy-toast[hidden]{display:none}
+  @media (prefers-reduced-motion:reduce){
+    .copy-toast{transition:none;transform:none}
+    .conv-out{transition:none}
+  }
 
   /* ---------- translation + transliteration (English / Roman Nepali -> Nepali) ---------- */
   .translit-modes{
@@ -545,13 +571,17 @@
       padding-left:max(16px,env(safe-area-inset-left,0px));
       padding-right:max(16px,env(safe-area-inset-right,0px));
     }
-    /* language + theme switches: thumb-sized choices, compact height */
-    .seg-btn{min-height:44px;line-height:1.2}
-    /* compact two-row menu that stays pinned while scrolling */
-    .nav-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:8px;padding-bottom:8px}
-    .nav a{justify-content:center;text-align:center;padding:8px 4px;font-size:.92rem;line-height:1.3}
-    section{scroll-margin-top:142px;padding-top:36px}
-    .detail{scroll-margin-top:142px}
+    /* language + theme switches: small menu, still 40px tap height */
+    .seg-btn{min-height:40px;line-height:1.15}
+    /* small menu that stays pinned while scrolling: 7 links in two
+       short rows of four, instead of three tall rows */
+    .nav-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding-top:6px;padding-bottom:6px}
+    .nav a{
+      justify-content:center;text-align:center;min-height:40px;min-width:0;
+      padding:5px 3px;font-size:.8rem;line-height:1.15;overflow-wrap:break-word;
+    }
+    section{scroll-margin-top:112px;padding-top:36px}
+    .detail{scroll-margin-top:112px}
     .section-head{margin-bottom:18px}
     .section-head p{font-size:1rem}
 
@@ -615,14 +645,15 @@
   /* smallest iPhones (SE / mini, ~320–375px wide) */
   @media (max-width:380px){
     body{font-size:16.5px}
-    .setting{grid-template-columns:54px minmax(0,1fr);gap:6px}
-    .langbar-label b{font-size:.72rem}
-    .seg-btn{font-size:.8rem;padding:6px 2px}
-    .seg-btn svg{width:14px;height:14px}
-    .setting-lang{grid-template-columns:1fr}
-    #langSwitch .lang-btn{font-size:.78rem}
-    #langSwitch .lang-btn[data-lang="ne-newa"]{font-size:.68rem}
-    .nav a{font-size:.86rem}
+    .langbar-inner{grid-template-columns:1.5fr 1fr;gap:4px 6px}
+    .langbar-label b{font-size:.68rem}
+    .seg-btn{font-size:.74rem;padding:4px 2px}
+    /* theme icons go, so System/Light/Dark words keep their room */
+    .seg-btn svg{display:none}
+    #langSwitch .lang-btn{font-size:.74rem}
+    #langSwitch .lang-btn[data-lang="ne-newa"]{font-size:.64rem}
+    .nav-inner{gap:4px;padding-top:5px;padding-bottom:5px}
+    .nav a{font-size:.74rem;padding:4px 2px}
     .letters{grid-template-columns:repeat(auto-fill,minmax(66px,1fr))}
     .letter-card .glyph{font-size:1.95rem}
     .letter-card .dev{font-size:.98rem}
@@ -640,10 +671,10 @@
     .hero-card .big{font-size:3rem}
     .cta-row{display:flex;flex-direction:row;flex-wrap:wrap}
     .cta-row .btn{flex:1 1 auto;min-height:48px}
-    .nav-inner{display:flex;flex-wrap:nowrap}
-    .nav a{flex:1 1 0}
-    section{scroll-margin-top:82px}
-    .detail{scroll-margin-top:82px}
+    .nav-inner{display:flex;flex-wrap:nowrap;gap:5px;padding-top:6px;padding-bottom:6px}
+    .nav a{flex:1 1 0;min-height:40px;padding:5px 6px;font-size:.85rem}
+    section{scroll-margin-top:64px}
+    .detail{scroll-margin-top:64px}
   }
 
   /* ---------- Nepali (India): Indian Nepali vs Nepal's Nepali ---------- */
@@ -678,9 +709,10 @@
   .india-none{color:var(--muted);padding:24px 0}
   .india-note{color:var(--muted);margin:20px 0 0;font-size:1rem}
   @media (max-width:700px){
-    /* nav now has 7 links = 3 rows on phones; keep anchored sections clear of it */
-    section{scroll-margin-top:176px}
-    .detail{scroll-margin-top:176px}
+    /* small mobile menu: 7 nav links in two short rows; keep anchored
+       sections clear of the pinned menu */
+    section{scroll-margin-top:112px}
+    .detail{scroll-margin-top:112px}
     .india-grid{grid-template-columns:1fr}
     /* flag stays snug so the hero buttons keep their one-row pairing */
     .cta-row .btn-india{gap:5px}
@@ -1091,6 +1123,9 @@
   </div>
 </footer>
 
+<!-- copy indication toast: pops up beside the tapped Copy button -->
+<div class="copy-toast" id="copyToast" role="status" aria-live="polite" hidden></div>
+
 <script>
 "use strict";
 /* ============ data ============
@@ -1361,8 +1396,12 @@ var STR = {
   notQuite:{en:"Not quite. It is {d} · {r}{ex}.",ne:"मिलेन। यो {d} · {r} हो{ex}।",hi:"नहीं मिला। यह {d} · {r} है{ex}।",bn:"মেলেনি। এটি {d} · {r}{ex}।"},
   asIn:{en:" — as in {w} ({m})",ne:" — जस्तै {w}",hi:" — जैसे {w} ({m})",bn:" — যেমন {w} ({m})"},
   copied:{en:"✓ Copied!",ne:"✓ कपी भयो!",hi:"✓ कॉपी हो गया!",bn:"✓ কপি হয়েছে!"},
+  copiedPaste:{en:"✓ Copied — now paste anywhere",ne:"✓ कपी भयो — अब जहाँसुकै पेस्ट गर्नुहोस्",hi:"✓ कॉपी हो गया — अब कहीं भी पेस्ट करें",bn:"✓ কপি হয়েছে — এখন যেকোনো জায়গায় পেস্ট করুন"},
+  nothingToCopy:{en:"Nothing to copy",ne:"कपी गर्ने केही छैन",hi:"कॉपी करने के लिए कुछ नहीं",bn:"কপি করার কিছু নেই"},
+  nothingToCopyMsg:{en:"Nothing to copy — write something first.",ne:"कपी गर्ने केही छैन — पहिला केही लेख्नुहोस्।",hi:"कॉपी करने के लिए कुछ नहीं — पहले कुछ लिखें।",bn:"কপি করার কিছু নেই — আগে কিছু লিখুন।"},
+  copyFailed:{en:"✕ Copy failed",ne:"✕ कपी भएन",hi:"✕ कॉपी नहीं हुआ",bn:"✕ কপি হয়নি"},
   writeFirst:{en:"Write something first.",ne:"पहिला केही लेख्नुहोस्।",hi:"पहले कुछ लिखें।",bn:"আগে কিছু লিখুন।"},
-  copyFail:{en:"Copy did not work here — select the result and copy it.",ne:"यहाँ कपी भएन — नतिजा छानेर कपी गर्नुहोस्।",hi:"यहाँ कॉपी नहीं हुआ — परिणाम चुनकर कॉपी करें।",bn:"এখানে কপি হয়নি — ফলাফল বেছে নিয়ে কপি করুন।"},
+  copyFail:{en:"Copy failed — select the text and copy it manually.",ne:"कपी भएन — अक्षर छानेर आफैँ कपी गर्नुहोस्।",hi:"कॉपी नहीं हुआ — अक्षर चुनकर खुद कॉपी करें।",bn:"কপি হয়নি — লেখা বেছে নিয়ে নিজে কপি করুন।"},
   phWriteDeva:{en:"यहाँ लेख्नुहोस्…",ne:"यहाँ लेख्नुहोस्…",hi:"यहाँ लिखें…",bn:"এখানে লিখুন…"},
   phOutNewa:{en:"Newa script will appear here…",ne:"नेवा लिपि यहाँ देखिन्छ…",hi:"नेवा लिपि यहाँ दिखेगी…",bn:"নেওয়া লিপি এখানে দেখা যাবে…"},
   phOutDeva:{en:"Devanagari will appear here…",ne:"देवनागरी यहाँ देखिन्छ…",hi:"देवनागरी यहाँ दिखेगी…",bn:"দেবনাগরী এখানে দেখা যাবে…"},
@@ -3732,7 +3771,9 @@ function runTranslit(userAction){
   var dev = convertTranslitInput(input);
   document.getElementById("translitDev").textContent = dev;
   document.getElementById("translitNewa").textContent = toNewa(dev);
-  document.getElementById("translitCopyNote").textContent = "";
+  var translitNoteEl = document.getElementById("translitCopyNote");
+  translitNoteEl.textContent = "";
+  translitNoteEl.classList.remove("copy-note-error");
   var box = document.getElementById("translitBreakdown");
   box.innerHTML = "";
   var phrases = phrasesForMode();
@@ -4275,15 +4316,86 @@ document.querySelectorAll(".chip[data-translit-example]").forEach(function(chip)
     runTranslit(true);
   });
 });
+/* ============ copy indication ============
+   Tapping any Copy button (Devanagari output, Newa output, converter
+   result) must be unmistakable, especially on a phone: the button turns
+   green and reads "✓ Copied!" for about 2 seconds, the copied box is
+   outlined, a toast beside the button says "Copied — now paste
+   anywhere", and the phone gives the success buzz. Empty output or a
+   failed copy turns the button red with its own message instead. */
+var copyToastTimer = null;
+function showCopyToast(btn, message, ok){
+  var toast = document.getElementById("copyToast");
+  if (!toast) return;
+  clearTimeout(copyToastTimer);
+  toast.textContent = message;
+  toast.className = "copy-toast" + (ok ? "" : " copy-toast-error");
+  toast.hidden = false;
+  /* place it right beside the tapped button, kept inside the screen */
+  var rect = btn.getBoundingClientRect();
+  var width = toast.offsetWidth, height = toast.offsetHeight;
+  var left = rect.left + rect.width / 2 - width / 2;
+  left = Math.max(8, Math.min(left, window.innerWidth - width - 8));
+  var top = rect.bottom + 10;
+  if (top + height > window.innerHeight - 8) top = rect.top - height - 10;
+  top = Math.max(8, Math.min(top, window.innerHeight - height - 8));
+  toast.style.left = left + "px";
+  toast.style.top = top + "px";
+  void toast.offsetWidth; /* restart the pop-in */
+  toast.classList.add("show");
+  copyToastTimer = setTimeout(function(){
+    toast.classList.remove("show");
+    copyToastTimer = setTimeout(function(){ toast.hidden = true; }, 220);
+  }, 2400);
+}
+function setCopyButtonState(btn, state){
+  /* state: "success" | "empty" | "failed" */
+  clearTimeout(btn._copyTimer);
+  btn.classList.remove("copy-success", "copy-error");
+  btn.classList.add(state === "success" ? "copy-success" : "copy-error");
+  btn.textContent = t(state === "success" ? "copied"
+    : state === "empty" ? "nothingToCopy" : "copyFailed");
+  btn._copyTimer = setTimeout(function(){
+    btn.classList.remove("copy-success", "copy-error");
+    btn.textContent = t(btn.getAttribute("data-i18n"));
+  }, 2200);
+}
+function copyFeedback(btn, note, targetEl, state){
+  var ok = state === "success";
+  var message = t(ok ? "copiedPaste" : state === "empty" ? "nothingToCopyMsg" : "copyFail");
+  setCopyButtonState(btn, state);
+  showCopyToast(btn, message, ok);
+  if (note){
+    note.textContent = message + " ";
+    note.classList.toggle("copy-note-error", !ok);
+  }
+  if (ok && targetEl){
+    targetEl.classList.add("copy-flash");
+    clearTimeout(targetEl._copyFlashTimer);
+    targetEl._copyFlashTimer = setTimeout(function(){
+      targetEl.classList.remove("copy-flash");
+    }, 1600);
+  }
+  if (ok) hapticSuccess(); else hapticWrong();
+}
+function copyTextWithFeedback(btn, text, note, targetEl){
+  if (!text || !text.trim()){
+    copyFeedback(btn, note, targetEl, "empty");
+    return;
+  }
+  function done(){ copyFeedback(btn, note, targetEl, "success"); }
+  function failed(){ copyFeedback(btn, note, targetEl, "failed"); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){
+      fallbackCopy(text, done, failed);
+    });
+  } else fallbackCopy(text, done, failed);
+}
 document.querySelectorAll("[data-copy-target]").forEach(function(btn){
   btn.addEventListener("click", function(){
-    var text = document.getElementById(btn.getAttribute("data-copy-target")).textContent;
-    var note = document.getElementById("translitCopyNote");
-    if (!text){ note.textContent = t("writeFirst") + " "; hapticWrong(); return; }
-    function done(){ note.textContent = t("copied") + " "; hapticSuccess(); }
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done, note); });
-    } else fallbackCopy(text, done, note);
+    var targetEl = document.getElementById(btn.getAttribute("data-copy-target"));
+    copyTextWithFeedback(btn, targetEl.textContent,
+      document.getElementById("translitCopyNote"), targetEl);
   });
 });
 
@@ -4307,7 +4419,9 @@ function runConverter(){
   var input = document.getElementById("convInput").value;
   var out = convert(input, toNewaDir ? DEV_TO_NEWA : NEWA_TO_DEV);
   document.getElementById("convOutput").textContent = out;
-  document.getElementById("copyNote").textContent = "";
+  var copyNoteEl = document.getElementById("copyNote");
+  copyNoteEl.textContent = "";
+  copyNoteEl.classList.remove("copy-note-error");
 }
 document.getElementById("convInput").addEventListener("input", runConverter);
 document.getElementById("dirToNewa").addEventListener("click", function(){
@@ -4332,23 +4446,20 @@ document.querySelectorAll(".chip[data-example]").forEach(function(chip){
   });
 });
 document.getElementById("copyBtn").addEventListener("click", function(){
-  var text = document.getElementById("convOutput").textContent;
-  var note = document.getElementById("copyNote");
-  if (!text){ note.textContent = t("writeFirst"); hapticWrong(); return; }
-  function done(){ note.textContent = t("copied"); hapticSuccess(); }
-  if (navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
-  } else fallbackCopy(text, done);
+  var targetEl = document.getElementById("convOutput");
+  copyTextWithFeedback(this, targetEl.textContent,
+    document.getElementById("copyNote"), targetEl);
 });
-function fallbackCopy(text, done, noteEl){
+function fallbackCopy(text, done, failed){
   var ta = document.createElement("textarea");
   ta.value = text; ta.readOnly = true;
   ta.style.position = "fixed"; ta.style.opacity = "0"; ta.style.fontSize = "16px";
   document.body.appendChild(ta); ta.select();
   try { ta.setSelectionRange(0, text.length); } catch(e){}
-  try { document.execCommand("copy"); done(); }
-  catch(e){ (noteEl || document.getElementById("copyNote")).textContent = t("copyFail") + " "; hapticWrong(); }
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
   document.body.removeChild(ta);
+  if (ok) done(); else failed();
 }
 
 /* ============ init ============ */
