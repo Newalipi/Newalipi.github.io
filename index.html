@@ -13,7 +13,7 @@
 <meta name="format-detection" content="telephone=no" />
 <link rel="icon" href="data:," />
 <title>Learn Newa Letters — Nepali in Newa Script</title>
-<meta name="description" content="Learn to read Nepali in Newa (Prachalit) script: vowels, consonants, vowel signs, numbers, everyday words, a quiz, tracing practice, a Devanagari–Newa converter, and English-letter (Roman Nepali) transliteration into Devanagari and Newa script, with word suggestions and next-word prediction while you type." />
+<meta name="description" content="Learn to read Nepali in Newa (Prachalit) script: vowels, consonants, vowel signs, numbers, everyday words, a quiz, tracing practice, a Devanagari–Newa converter, English-to-Nepali translation and Roman Nepali transliteration into Devanagari and Newa script, with word suggestions while you type." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -360,7 +360,20 @@
   .conv-foot{display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}
   .copy-note{color:var(--good);font-weight:600}
 
-  /* ---------- transliteration (English letters -> Nepali) ---------- */
+  /* ---------- translation + transliteration (English / Roman Nepali -> Nepali) ---------- */
+  .translit-modes{
+    display:flex;border:1px solid var(--line);border-radius:999px;
+    overflow:hidden;background:var(--bg);margin-bottom:18px;
+  }
+  .mode-btn{
+    flex:1 1 0;min-width:0;border:0;background:transparent;padding:11px 10px;
+    font-weight:800;font-size:1rem;line-height:1.3;
+    transition:background .15s ease,color .15s ease;
+  }
+  .mode-btn + .mode-btn{border-left:1px solid var(--line)}
+  .mode-btn:hover{color:var(--crimson)}
+  .mode-btn[aria-pressed="true"]{background:var(--crimson);color:var(--on-crimson)}
+  .conv-examples[hidden]{display:none}
   .translit-label{font-weight:700;display:block;margin-bottom:8px}
   .translit-input{
     width:100%;min-height:96px;border:1px solid var(--line);border-radius:16px;padding:16px;
@@ -588,7 +601,7 @@
       </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="#learn" data-i18n="ctaStart">Start with the letters</a>
-        <a class="btn btn-ghost" href="#transliterate" data-i18n="ctaTranslit">Type in English → Nepali</a>
+        <a class="btn btn-ghost" href="#transliterate" data-i18n="ctaTranslit">English → Nepali</a>
         <a class="btn btn-ghost" href="#converter" data-i18n="ctaConverter">Try the converter</a>
       </div>
     </div>
@@ -611,7 +624,7 @@
     <a href="#learn" data-i18n-html="navLetters">Letters <span class="newa">𑐀𑐎</span></a>
     <a href="#words" data-i18n="navWords">Everyday words</a>
     <a href="#practice" data-i18n-html="navPractice">Quiz &amp; tracing</a>
-    <a href="#transliterate" data-i18n="navTranslit">Type in English</a>
+    <a href="#transliterate" data-i18n="navTranslit">English → Nepali</a>
     <a href="#converter" data-i18n="navConverter">Converter</a>
     <a href="#about" data-i18n="navAbout">About the script</a>
   </div>
@@ -711,18 +724,22 @@
     </div>
   </section>
 
-  <!-- ================= TRANSLITERATION ================= -->
+  <!-- ================= ENGLISH TRANSLATION + ROMAN TRANSLITERATION ================= -->
   <section id="transliterate">
     <div class="section-head">
-      <h2 data-i18n-html="translitTitle">Type in English, read in Nepali <span class="newa">𑐮𑐾𑐏𑑂𑐣𑐸𑐴𑑀𑐳𑑂</span></h2>
-      <p data-i18n-html="translitIntro">No Nepali keyboard? Type Nepali words in English letters — <strong>namaste, mero naam, kasto chha</strong> —
-        and read them in <strong>Devanagari and Newa script, both at once</strong>.
-        Some common English words work too: hello, thank you, water, friend.</p>
+      <h2 data-i18n-html="translitTitle">English → Nepali <span class="newa">𑐣𑐾𑐥𑐵𑐮</span></h2>
+      <p data-i18n-html="translitIntro">Type English words or sentences — <strong>water, friend, good morning, I love my mother tongue</strong> —
+        and read the Nepali translation in <strong>Devanagari and Newa script, both at once</strong>.
+        Word suggestions appear while you type. Roman Nepali (<strong>namaste, mero naam</strong>) also works — tap its button below.</p>
     </div>
     <div class="converter">
-      <label class="translit-label" for="translitInput" data-i18n="translitLabel">English letters · Roman Nepali</label>
+      <div class="translit-modes" role="group" aria-label="Translation mode">
+        <button class="mode-btn" id="modeEnglish" data-translit-mode="english" aria-pressed="true" data-i18n="modeEnglish">English → Nepali</button>
+        <button class="mode-btn" id="modeRoman" data-translit-mode="roman" aria-pressed="false" data-i18n="modeRoman">Roman Nepali → Nepali</button>
+      </div>
+      <label class="translit-label" for="translitInput" id="translitInputLabel">English</label>
       <textarea class="translit-input" id="translitInput" rows="3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="predictHint"
-        placeholder="namaste, tapailai kasto chha?">namaste, mero matribhasha nepali ho.</textarea>
+        placeholder="water, friend, good morning…">Good morning, my friend. I love my mother tongue.</textarea>
       <div class="predict">
         <div class="predict-head">
           <span class="predict-label" id="predictLabel">Word suggestions — tap the correct word</span>
@@ -730,9 +747,18 @@
         </div>
         <div class="predict-chips" id="predictChips" role="group" aria-labelledby="predictLabel"></div>
       </div>
-      <p class="translit-guide" data-i18n-html="translitGuide">Long sound: <b>aa</b> आ · <b>ee</b> ई · <b>oo</b> ऊ
-        &nbsp;·&nbsp; <b>chh</b> छ · <b>jh</b> झ · <b>sh</b> श · <b>ai</b> ऐ · <b>au</b> औ · <b>~</b> ँ</p>
-      <div class="conv-examples">
+      <p class="translit-guide" id="translitGuide">Try: <b>water</b> पानी · <b>friend</b> साथी · <b>good morning</b> शुभ प्रभात · <b>mother</b> आमा · <b>language</b> भाषा</p>
+      <div class="conv-examples" id="englishExamples">
+        <span data-i18n="tryLabel">Try:</span>
+        <button class="chip" data-translit-example="water, friend, mother, language">water, friend, mother, language</button>
+        <button class="chip" data-translit-example="good morning, thank you very much">good morning, thank you very much</button>
+        <button class="chip" data-translit-example="I love my mother tongue">I love my mother tongue</button>
+        <button class="chip" data-translit-example="where is my home?">where is my home?</button>
+        <button class="chip" data-translit-example="mother, father, sister, brother">mother, father, sister, brother</button>
+        <button class="chip" data-translit-example="I am learning Newa script">I am learning Newa script</button>
+        <button class="chip" data-translit-example="please give me water">please give me water</button>
+      </div>
+      <div class="conv-examples" id="romanExamples" hidden>
         <span data-i18n="tryLabel">Try:</span>
         <button class="chip" data-translit-example="namaste, tapailai kasto chha?">namaste, tapailai kasto chha?</button>
         <button class="chip" data-translit-example="ma newa lipi sikdai chhu">ma newa lipi sikdai chhu</button>
@@ -760,7 +786,7 @@
       </div>
       <div class="breakdown-words" id="translitBreakdown" aria-label="Word by word"></div>
       <p class="translit-note"><span class="copy-note" id="translitCopyNote" aria-live="polite"></span>
-        <span data-i18n-html="translitNote">Spelling follows common Roman Nepali. If a word looks short, try a long sound — <strong>pani</strong> पानी, <strong>saathi</strong> साथी.</span></p>
+        <span id="translitNote">Common English words and sentences are translated. A word not in the dictionary is written by its sound, like a name.</span></p>
     </div>
   </section>
 
@@ -979,13 +1005,13 @@ var STR = {
   scriptDeva:{en:"Nepali — Devanagari",ne:"नेपाली — देवनागरी"},
   scriptNewa:{en:"Nepali — Newa script",ne:"नेपाली — नेवा लिपि"},
   ctaStart:{en:"Start with the letters",ne:"अक्षरबाट सुरु गर्नुहोस्"},
-  ctaTranslit:{en:"Type in English → Nepali",ne:"अङ्ग्रेजीमा लेखेर नेपाली पढ्नुहोस्"},
+  ctaTranslit:{en:"English → Nepali",ne:"अङ्ग्रेजी → नेपाली"},
   ctaConverter:{en:"Try the converter",ne:"रूपान्तरक चलाउनुहोस्"},
   heroCardText:{en:"Every Devanagari letter has a Newa partner. Learn the partners, and you can read Nepali in Newa script.",ne:"हरेक देवनागरी अक्षरको एउटा नेवा साथी छ। साथीहरू चिन्नुहोस्, अनि तपाईं नेपाली नेवा लिपिमा पढ्न सक्नुहुन्छ।"},
   navLetters:{en:'Letters <span class="newa">𑐀𑐎</span>',ne:'अक्षरहरू <span class="newa">𑐀𑐎</span>'},
   navWords:{en:"Everyday words",ne:"दैनिक शब्दहरू"},
   navPractice:{en:"Quiz &amp; tracing",ne:"प्रश्नोत्तरी र लेखाइ"},
-  navTranslit:{en:"Type in English",ne:"अङ्ग्रेजीमा लेख्नुहोस्"},
+  navTranslit:{en:"English → Nepali",ne:"अङ्ग्रेजी → नेपाली"},
   navConverter:{en:"Converter",ne:"रूपान्तरक"},
   navAbout:{en:"About the script",ne:"लिपिबारे"},
   learnTitle:{en:'Letters <span class="newa">𑐀𑐎𑑂𑐲𑐬</span>',ne:'अक्षरहरू <span class="newa">𑐀𑐎𑑂𑐲𑐬</span>'},
@@ -1011,8 +1037,13 @@ var STR = {
   traceSub:{en:"Draw over the faint letter with your finger or mouse. Now tracing:",ne:"फिका अक्षरमाथि औँला वा माउसले लेख्नुहोस्। अहिले अभ्यास:"},
   traceClear:{en:"Clear",ne:"मेट्नुहोस्"},
   traceRandom:{en:"Another letter",ne:"अर्को अक्षर"},
-  translitTitle:{en:'Type in English, read in Nepali <span class="newa">𑐮𑐾𑐏𑑂𑐣𑐸𑐴𑑀𑐳𑑂</span>',ne:'अङ्ग्रेजीमा लेख्नुहोस्, नेपालीमा पढ्नुहोस् <span class="newa">𑐮𑐾𑐏𑑂𑐣𑐸𑐴𑑀𑐳𑑂</span>'},
-  translitIntro:{en:'No Nepali keyboard? Type Nepali words in English letters — <strong>namaste, mero naam, kasto chha</strong> — and read them in <strong>Devanagari and Newa script, both at once</strong>. Word suggestions appear while you type: tap the correct word, and the next word is predicted for you. Some common English words work too: hello, thank you, water, friend.',ne:'नेपाली किबोर्ड छैन? नेपाली शब्द अङ्ग्रेजी अक्षरमा लेख्नुहोस् — <strong>namaste, mero naam, kasto chha</strong> — र <strong>देवनागरी र नेवा लिपि दुवैमा एकैसाथ</strong> पढ्नुहोस्। लेख्दै गर्दा शब्द सुझाव देखिन्छ: सही शब्द छुनुहोस्, अर्को शब्दको अनुमान पनि देखिन्छ। केही चल्ती अङ्ग्रेजी शब्द पनि चल्छन्: hello, thank you, water, friend.'},
+  translitTitle:{en:'English → Nepali <span class="newa">𑐣𑐾𑐥𑐵𑐮</span>',ne:'अङ्ग्रेजी → नेपाली <span class="newa">𑐣𑐾𑐥𑐵𑐮</span>'},
+  translitIntro:{en:'Type English words or sentences — <strong>water, friend, good morning, I love my mother tongue</strong> — and read the Nepali translation in <strong>Devanagari and Newa script, both at once</strong>. Word suggestions appear while you type: tap the correct word, and the next word is predicted for you. Roman Nepali (<strong>namaste, mero naam</strong>) also works — tap its button below.',ne:'अङ्ग्रेजी शब्द वा वाक्य लेख्नुहोस् — <strong>water, friend, good morning, I love my mother tongue</strong> — र नेपाली अनुवाद <strong>देवनागरी र नेवा लिपि दुवैमा एकैसाथ</strong> पढ्नुहोस्। लेख्दै गर्दा शब्द सुझाव देखिन्छ: सही शब्द छुनुहोस्, अर्को शब्दको अनुमान पनि देखिन्छ। रोमन नेपाली (<strong>namaste, mero naam</strong>) पनि चल्छ — तल त्यसको बटन छुनुहोस्।'},
+  modeEnglish:{en:"English → Nepali",ne:"अङ्ग्रेजी → नेपाली"},
+  modeRoman:{en:"Roman Nepali → Nepali",ne:"रोमन नेपाली → नेपाली"},
+  translitLabelEn:{en:"English",ne:"अङ्ग्रेजी"},
+  translitGuideEn:{en:'Try: <b>water</b> पानी · <b>friend</b> साथी · <b>good morning</b> शुभ प्रभात · <b>mother</b> आमा · <b>language</b> भाषा',ne:'चलाउनुहोस्: <b>water</b> पानी · <b>friend</b> साथी · <b>good morning</b> शुभ प्रभात · <b>mother</b> आमा · <b>language</b> भाषा'},
+  translitNoteEn:{en:'Common English words and sentences are translated. A word not in the dictionary is written by its sound, like a name.',ne:'चल्ती अङ्ग्रेजी शब्द र वाक्य अनुवाद हुन्छन्। शब्दकोशमा नभएको शब्द नामजस्तै आवाजअनुसार लेखिन्छ।'},
   predictComplete:{en:"Word suggestions — tap the correct word",ne:"शब्द सुझाव — सही शब्द छुनुहोस्"},
   predictNext:{en:"Predicted next word — tap to add",ne:"अर्को शब्दको अनुमान — थप्न छुनुहोस्"},
   predictHint:{en:"Tap a word to use it · ↓ key for keyboard",ne:"शब्द छोएर प्रयोग गर्नुहोस् · किबोर्डमा ↓ कुञ्जी"},
@@ -1120,6 +1151,7 @@ function applyLanguage(mode){
   document.getElementById("langSwitch").setAttribute("aria-label", t("sysLang"));
   document.getElementById("themeSwitch").setAttribute("aria-label", t("theme"));
   document.getElementById("letterSearch").placeholder = t("searchPh");
+  if (typeof refreshTranslitModeText === "function") refreshTranslitModeText();
   updatePredictions();
   document.getElementById("translitDev").setAttribute("data-placeholder", t("phOutDeva"));
   document.getElementById("translitNewa").setAttribute("data-placeholder", t("phOutNewa"));
@@ -1485,7 +1517,7 @@ var ROMAN_PHRASES = {
   "kaam garnu":"काम गर्नु",
   "thank you very much":"धेरै धेरै धन्यवाद",
   "thank you":"धन्यवाद",
-  "good morning":"शुभ बिहान",
+  "good morning":"शुभ प्रभात",
   "good afternoon":"शुभ दिउँसो",
   "good evening":"शुभ साँझ",
   "good night":"शुभ राति",
@@ -1909,6 +1941,562 @@ var ROMAN_DICT = {
   dinubhayo:"दिनुभयो", linubhayo:"लिनुभयो"
 };
 
+/* ============ English -> Nepali translation ============
+   A dictionary of common English words and whole sentences.
+   The Devanagari result is then shown in Newa script with toNewa(),
+   so every translation appears in both scripts at once. */
+var ENGLISH_PHRASES = {
+  /* greetings and polite words */
+  "good morning":"शुभ प्रभात", "good afternoon":"शुभ दिउँसो",
+  "good evening":"शुभ साँझ", "good night":"शुभ रात्रि",
+  "good day":"शुभ दिन", "have a good day":"दिन शुभ होस्",
+  "thank you very much":"धेरै धेरै धन्यवाद", "thank you":"धन्यवाद",
+  "thanks a lot":"धेरै धन्यवाद", "many thanks":"धेरै धन्यवाद",
+  "you are welcome":"स्वागत छ", "you're welcome":"स्वागत छ",
+  "welcome to nepal":"नेपालमा स्वागत छ",
+  "how are you":"तपाईंलाई कस्तो छ", "how do you do":"तपाईंलाई कस्तो छ",
+  "are you well":"सञ्चै हुनुहुन्छ", "i am fine":"म सञ्चै छु",
+  "i'm fine":"म सञ्चै छु", "i am well":"म सञ्चै छु",
+  "nice to meet you":"तपाईंलाई भेटेर खुसी लाग्यो",
+  "pleased to meet you":"तपाईंलाई भेटेर खुसी लाग्यो",
+  "see you again":"फेरि भेटौंला", "see you tomorrow":"भोलि भेटौंला",
+  "see you soon":"चाँडै भेटौंला", "goodbye":"बिदा", "good bye":"बिदा",
+  "happy birthday":"जन्मदिनको शुभकामना",
+  "happy new year":"नयाँ वर्षको शुभकामना",
+  "best wishes":"शुभकामना", "good luck":"शुभकामना",
+  "congratulations":"बधाई छ", "well done":"धेरै राम्रो",
+  "excuse me":"क्षमा गर्नुहोस्", "forgive me":"मलाई माफ गर्नुहोस्",
+  "i am sorry":"मलाई माफ गर्नुहोस्", "i'm sorry":"मलाई माफ गर्नुहोस्",
+  "please sit down":"कृपया बस्नुहोस्", "please come in":"कृपया भित्र आउनुहोस्",
+  "please wait":"कृपया पर्खनुहोस्", "wait a moment":"एक छिन पर्खनुहोस्",
+  "please help me":"कृपया मलाई मद्दत गर्नुहोस्",
+  "can you help me":"के तपाईं मलाई मद्दत गर्न सक्नुहुन्छ",
+  "could you help me":"के तपाईं मलाई मद्दत गर्न सक्नुहुन्छ",
+  "please give me water":"कृपया मलाई पानी दिनुहोस्",
+  "give me water":"मलाई पानी दिनुहोस्",
+  "do not worry":"चिन्ता नगर्नुहोस्", "don't worry":"चिन्ता नगर्नुहोस्",
+  "be careful":"सावधान हुनुहोस्", "take care":"ख्याल गर्नुहोस्",
+  "have a safe journey":"यात्रा शुभ होस्", "safe journey":"यात्रा शुभ होस्",
+
+  /* introducing yourself and family */
+  "what is your name":"तपाईंको नाम के हो",
+  "what's your name":"तपाईंको नाम के हो",
+  "where are you from":"तपाईं कहाँबाट आउनुभएको हो",
+  "where do you live":"तपाईं कहाँ बस्नुहुन्छ",
+  "how old are you":"तपाईं कति वर्षको हुनुहुन्छ",
+  "what do you do":"तपाईं के गर्नुहुन्छ",
+  "i am a student":"म विद्यार्थी हुँ", "i am a teacher":"म शिक्षक हुँ",
+  "this is my mother":"उहाँ मेरी आमा हुनुहुन्छ",
+  "this is my father":"उहाँ मेरो बुबा हुनुहुन्छ",
+  "this is my friend":"उहाँ मेरो साथी हुनुहुन्छ",
+  "you are my friend":"तपाईं मेरो साथी हुनुहुन्छ",
+  "we are friends":"हामी साथी हौं",
+  "my mother":"मेरी आमा", "my father":"मेरो बुबा",
+  "my elder sister":"मेरी दिदी", "my younger sister":"मेरी बहिनी",
+  "my elder brother":"मेरो दाइ", "my younger brother":"मेरो भाइ",
+  "my sister":"मेरी दिदीबहिनी", "my brother":"मेरो दाजुभाइ",
+  "my daughter":"मेरी छोरी", "my son":"मेरो छोरा",
+  "my wife":"मेरी पत्नी", "my husband":"मेरो पति",
+  "my grandmother":"मेरी हजुरआमा", "my grandfather":"मेरो हजुरबा",
+  "my friend":"मेरो साथी", "my family":"मेरो परिवार",
+  "my home":"मेरो घर", "my house":"मेरो घर", "my village":"मेरो गाउँ",
+  "my town":"मेरो सहर", "my city":"मेरो सहर", "my country":"मेरो देश",
+  "my language":"मेरो भाषा", "my mother tongue":"मेरो मातृभाषा",
+  "my name":"मेरो नाम", "my school":"मेरो विद्यालय",
+  "my book":"मेरो किताब", "my teacher":"मेरो शिक्षक",
+  "your mother":"तपाईंकी आमा", "your father":"तपाईंको बुबा",
+  "your name":"तपाईंको नाम", "your home":"तपाईंको घर",
+  "your village":"तपाईंको गाउँ", "your country":"तपाईंको देश",
+  "your language":"तपाईंको भाषा", "your friend":"तपाईंको साथी",
+  "our language":"हाम्रो भाषा", "our mother tongue":"हाम्रो मातृभाषा",
+  "our country":"हाम्रो देश", "our village":"हाम्रो गाउँ",
+  "our home":"हाम्रो घर", "our school":"हाम्रो विद्यालय",
+  "elder sister":"दिदी", "younger sister":"बहिनी",
+  "elder brother":"दाइ", "younger brother":"भाइ",
+  "mother tongue":"मातृभाषा", "newa script":"नेवा लिपि",
+  "nepali language":"नेपाली भाषा", "english language":"अङ्ग्रेजी भाषा",
+
+  /* feelings, language and identity */
+  "i love you":"म तिमीलाई माया गर्छु",
+  "i love my mother tongue":"म मेरो मातृभाषालाई माया गर्छु",
+  "i love my country":"म मेरो देशलाई माया गर्छु",
+  "i love nepal":"म नेपाललाई माया गर्छु",
+  "i miss you":"म तिमीलाई सम्झन्छु",
+  "i am happy":"म खुसी छु", "i'm happy":"म खुसी छु",
+  "i am sad":"म दुःखी छु", "i am tired":"मलाई थकाइ लाग्यो",
+  "i am hungry":"मलाई भोक लाग्यो", "i'm hungry":"मलाई भोक लाग्यो",
+  "i am thirsty":"मलाई तिर्खा लाग्यो", "i'm thirsty":"मलाई तिर्खा लाग्यो",
+  "i am sick":"म बिरामी छु", "i am busy":"म व्यस्त छु",
+  "save the mother tongue":"मातृभाषा बचाऔं",
+  "save our mother tongue":"हाम्रो मातृभाषा बचाऔं",
+  "save my mother tongue":"मेरो मातृभाषा बचाऔं",
+  "nepali is my mother tongue":"नेपाली मेरो मातृभाषा हो",
+  "our language is our identity":"हाम्रो भाषा हाम्रो पहिचान हो",
+  "newa script is our heritage":"नेवा लिपि हाम्रो सम्पदा हो",
+  "i speak nepali":"म नेपाली बोल्छु",
+  "i am learning nepali":"म नेपाली सिक्दै छु",
+  "i am learning newa script":"म नेवा लिपि सिक्दै छु",
+  "i want to learn nepali":"म नेपाली सिक्न चाहन्छु",
+  "i want to learn newa script":"म नेवा लिपि सिक्न चाहन्छु",
+  "do you speak nepali":"के तपाईं नेपाली बोल्नुहुन्छ",
+  "do you speak english":"के तपाईं अङ्ग्रेजी बोल्नुहुन्छ",
+  "i do not understand":"मैले बुझिन", "i don't understand":"मैले बुझिन",
+  "i understand":"म बुझ्छु", "speak slowly":"बिस्तारै बोल्नुहोस्",
+  "please speak slowly":"कृपया बिस्तारै बोल्नुहोस्",
+  "say it again":"फेरि भन्नुहोस्", "please repeat":"कृपया फेरि भन्नुहोस्",
+  "what does this mean":"यसको अर्थ के हो",
+  "how do you say this":"यसलाई कसरी भनिन्छ",
+  "i do not know":"मलाई थाहा छैन", "i don't know":"मलाई थाहा छैन",
+  "i know":"मलाई थाहा छ",
+
+  /* everyday questions and needs */
+  "what is this":"यो के हो", "what is that":"त्यो के हो",
+  "who is this":"उहाँ को हुनुहुन्छ", "where is this":"यो कहाँ छ",
+  "where is the toilet":"शौचालय कहाँ छ",
+  "where is the bathroom":"शौचालय कहाँ छ",
+  "where is the market":"बजार कहाँ छ",
+  "where is the school":"विद्यालय कहाँ छ",
+  "where is the hospital":"अस्पताल कहाँ छ",
+  "where is my home":"मेरो घर कहाँ छ",
+  "how much is this":"यसको मूल्य कति हो",
+  "how much does it cost":"यसको मूल्य कति हो",
+  "what time is it":"अहिले कति बज्यो",
+  "what day is today":"आज कुन दिन हो",
+  "what is the date today":"आज कति गते हो",
+  "i need water":"मलाई पानी चाहियो",
+  "i need help":"मलाई मद्दत चाहियो",
+  "i want water":"मलाई पानी चाहियो",
+  "i want tea":"मलाई चिया चाहियो",
+  "have you eaten":"खाना खानुभयो",
+  "i am eating":"म खाना खाँदै छु",
+  "i am going home":"म घर जाँदै छु",
+  "i am going to school":"म विद्यालय जाँदै छु",
+  "come here":"यहाँ आउनुहोस्", "go there":"त्यहाँ जानुहोस्",
+  "come with me":"मसँग आउनुहोस्",
+  "show me the way":"मलाई बाटो देखाउनुहोस्",
+  "the weather is good today":"आज मौसम राम्रो छ",
+  "it is raining":"झरी परिरहेको छ", "it is cold today":"आज चिसो छ",
+  "it is hot today":"आज गर्मी छ",
+
+  /* quantity and time phrases */
+  "how much":"कति", "how many":"कति", "how long":"कति लामो",
+  "how far":"कति टाढा", "how old":"कति वर्षको",
+  "a little":"अलि", "a lot":"धेरै", "very much":"धेरै",
+  "every day":"हरेक दिन", "last night":"हिजो राति",
+  "this morning":"आज बिहान", "this evening":"आज साँझ",
+  "next week":"आउँदो हप्ता", "last week":"गएको हप्ता",
+  "next year":"आउँदो वर्ष", "last year":"गएको वर्ष",
+  "in the morning":"बिहान", "in the evening":"साँझ",
+  "at night":"राति", "right now":"अहिले नै"
+};
+var ENGLISH_DICT = {
+  /* small words, pronouns and question words */
+  hello:"नमस्ते", hi:"नमस्ते", hey:"नमस्ते", please:"कृपया",
+  thanks:"धन्यवाद", thank:"धन्यवाद दिनु", sorry:"माफ गर्नुहोस्",
+  welcome:"स्वागत", goodbye:"बिदा", bye:"बिदा", yes:"हो", no:"होइन",
+  not:"होइन", ok:"ठीक छ", okay:"ठीक छ", alright:"ठीक छ",
+  i:"म", me:"मलाई", my:"मेरो", mine:"मेरो", myself:"आफैं",
+  you:"तपाईं", your:"तपाईंको", yours:"तपाईंको", yourself:"आफैं",
+  he:"ऊ", him:"उसलाई", his:"उसको", she:"उनी", her:"उनको", hers:"उनको",
+  they:"उनीहरू", them:"उनीहरूलाई", their:"उनीहरूको", theirs:"उनीहरूको",
+  we:"हामी", us:"हामीलाई", our:"हाम्रो", ours:"हाम्रो",
+  this:"यो", that:"त्यो", these:"यी", those:"ती", it:"यो", its:"यसको",
+  what:"के", where:"कहाँ", when:"कहिले", how:"कसरी", why:"किन",
+  who:"को", whom:"कसलाई", whose:"कसको", which:"कुन",
+  someone:"कोही", somebody:"कोही", everyone:"सबैजना", everybody:"सबैजना",
+  nobody:"कोही छैन", something:"केही", everything:"सबै कुरा",
+  nothing:"केही छैन", anyone:"कोही", anything:"केही",
+  is:"हो", are:"छन्", am:"हुँ", was:"थियो", were:"थिए",
+  be:"हुनु", been:"भएको", being:"हुँदै", will:"हुनेछ", would:"हुन्थ्यो",
+  can:"सक्नु", could:"सक्थ्यो", should:"गर्नुपर्छ", must:"गर्नैपर्छ",
+  might:"सक्छ", shall:"हुनेछ",
+  "don't":"नगर्नुहोस्", "doesn't":"गर्दैन", "didn't":"गरेन",
+  "can't":"सक्दिन", "cannot":"सक्दिन", "won't":"गर्ने छैन",
+  "i'm":"म", "you're":"तपाईं", "it's":"यो", "that's":"त्यो",
+  "what's":"के", "let's":"हामी", "i've":"मैले", "i'll":"म",
+  and:"र", or:"वा", but:"तर", because:"किनभने", so:"त्यसैले",
+  if:"यदि", then:"त्यसपछि", also:"पनि", too:"पनि", only:"मात्र",
+  very:"धेरै", more:"बढी", less:"कम", most:"सबैभन्दा बढी",
+  all:"सबै", every:"हरेक", each:"प्रत्येक", many:"धेरै", much:"धेरै",
+  few:"थोरै", some:"केही", any:"कुनै", enough:"पर्याप्त",
+  the:"", a:"एउटा", an:"एउटा", of:"को", to:"तिर", for:"लागि",
+  from:"बाट", with:"सँग", without:"बिना", about:"बारेमा",
+  between:"बीचमा", before:"पहिला", after:"पछि", near:"नजिक",
+  far:"टाढा", inside:"भित्र", outside:"बाहिर", above:"माथि",
+  below:"मुनि", under:"मुनि", over:"माथि", up:"माथि", down:"तल",
+  here:"यहाँ", there:"त्यहाँ", now:"अहिले", today:"आज",
+  tomorrow:"भोलि", yesterday:"हिजो", always:"सधैं", never:"कहिल्यै होइन",
+  sometimes:"कहिलेकाहीँ", often:"प्रायः", again:"फेरि",
+  together:"सँगै", alone:"एक्लै", soon:"चाँडै", later:"पछि",
+  early:"चाँडो", late:"ढिलो", already:"पहिल्यै", still:"अझै",
+  just:"भर्खर", really:"साँच्चै", maybe:"सायद", perhaps:"सायद",
+
+  /* family and people */
+  mother:"आमा", father:"बुबा", mom:"आमा", dad:"बुबा", mummy:"आमा",
+  parent:"अभिभावक", parents:"आमाबुबा", son:"छोरा", daughter:"छोरी",
+  brother:"दाजुभाइ", sister:"दिदीबहिनी", husband:"पति", wife:"पत्नी",
+  spouse:"जीवनसाथी", grandfather:"हजुरबा", grandmother:"हजुरआमा",
+  grandpa:"हजुरबा", grandma:"हजुरआमा", uncle:"काका", aunt:"काकी",
+  cousin:"दाजुभाइ दिदीबहिनी", nephew:"भतिजा", niece:"भतिजी",
+  friend:"साथी", neighbour:"छिमेकी", neighbor:"छिमेकी",
+  guest:"पाहुना", baby:"शिशु", child:"बच्चा", children:"बच्चाहरू",
+  boy:"केटा", girl:"केटी", man:"मान्छे", woman:"महिला", men:"पुरुषहरू",
+  women:"महिलाहरू", people:"मानिसहरू", person:"मान्छे", human:"मानिस",
+  family:"परिवार", relative:"आफन्त", ancestor:"पुर्खा",
+  generation:"पुस्ता", marriage:"बिहे", wedding:"बिहे",
+  bride:"दुलही", groom:"दुलाहा", teacher:"शिक्षक",
+  student:"विद्यार्थी", doctor:"डाक्टर", nurse:"नर्स",
+  farmer:"किसान", worker:"मजदुर", driver:"चालक",
+  shopkeeper:"पसले", writer:"लेखक", poet:"कवि", singer:"गायक",
+  artist:"कलाकार", leader:"नेता", king:"राजा", queen:"रानी",
+  soldier:"सिपाही", police:"प्रहरी", lawyer:"वकिल",
+  engineer:"इन्जिनियर", journalist:"पत्रकार", player:"खेलाडी",
+  tailor:"दर्जी", carpenter:"सिकर्मी",
+  god:"ईश्वर", goddess:"देवी", monk:"भिक्षु", priest:"पुजारी",
+
+  /* body and health */
+  body:"शरीर", head:"टाउको", hair:"कपाल", face:"अनुहार",
+  eye:"आँखा", ear:"कान", nose:"नाक", mouth:"मुख", lip:"ओठ",
+  tooth:"दाँत", teeth:"दाँत", tongue:"जिब्रो", neck:"घाँटी",
+  shoulder:"काँध", hand:"हात", finger:"औँला", arm:"पाखुरा",
+  chest:"छाती", heart:"मुटु", stomach:"पेट", back:"ढाड",
+  leg:"खुट्टा", foot:"पाइतला", feet:"पाइतला", knee:"घुँडा",
+  blood:"रगत", bone:"हड्डी", skin:"छाला", brain:"दिमाग",
+  health:"स्वास्थ्य", sick:"बिरामी", illness:"रोग", disease:"रोग",
+  fever:"ज्वरो", cold:"चिसो", cough:"खोकी", pain:"दुखाइ",
+  medicine:"औषधि", hospital:"अस्पताल", treatment:"उपचार",
+  hungry:"भोकाएको", thirsty:"तिर्खाएको", tired:"थाकेको",
+
+  /* food and drink */
+  water:"पानी", food:"खाना", rice:"भात", cooked:"पकाएको",
+  lentil:"दाल", lentils:"दाल", vegetable:"तरकारी", vegetables:"तरकारी",
+  curry:"तरकारी", pickle:"अचार", tea:"चिया", coffee:"कफी",
+  milk:"दूध", curd:"दही", yogurt:"दही", butter:"नौनी",
+  ghee:"घिउ", oil:"तेल", salt:"नुन", sugar:"चिनी",
+  meat:"मासु", egg:"अण्डा", fish:"माछा", chicken:"कुखुरा",
+  bread:"रोटी", roti:"रोटी", momo:"मोमो", noodle:"चाउमिन",
+  noodles:"चाउमिन", soup:"झोल", sweets:"मिठाई",
+  fruit:"फलफूल", fruits:"फलफूल", apple:"स्याउ", banana:"केरा",
+  mango:"आँप", orange:"सुन्तला", grape:"अङ्गुर", grapes:"अङ्गुर",
+  lemon:"कागती", pineapple:"भुइँकटहर", papaya:"मेवा",
+  potato:"आलु", onion:"प्याज", garlic:"लसुन", ginger:"अदुवा",
+  chilli:"खुर्सानी", chili:"खुर्सानी", tomato:"गोलभेँडा",
+  cauliflower:"काउली", cabbage:"बन्दा", carrot:"गाजर",
+  cucumber:"काँक्रो", pumpkin:"फर्सी", spinach:"साग",
+  wheat:"गहुँ", maize:"मकै", corn:"मकै", millet:"कोदो",
+  barley:"जौ", flour:"पिठो", spice:"मसला", breakfast:"बिहानको खाजा",
+  lunch:"दिउँसोको खाना", dinner:"बेलुकाको खाना", snack:"खाजा",
+  hunger:"भोक", thirst:"तिर्खा", taste:"स्वाद",
+
+  /* home and daily things */
+  home:"घर", house:"घर", room:"कोठा", door:"ढोका", window:"झ्याल",
+  roof:"छत", wall:"भित्ता", floor:"भुइँ", kitchen:"भान्छा",
+  bathroom:"स्नानघर", toilet:"शौचालय", bed:"ओछ्यान",
+  blanket:"कम्बल", pillow:"सिरानी", mattress:"डसना",
+  table:"टेबल", chair:"कुर्सी", sofa:"सोफा", cupboard:"दराज",
+  key:"चाबी", lock:"ताल्चा", lamp:"बत्ती", light:"उज्यालो",
+  fan:"पङ्खा", electricity:"बिजुली", fire:"आगो", smoke:"धुवाँ",
+  clothes:"लुगा", cloth:"कपडा", shirt:"सर्ट", trousers:"पाइन्ट",
+  pants:"पाइन्ट", sari:"साडी", dress:"लुगा", cap:"टोपी",
+  hat:"टोपी", shoe:"जुत्ता", shoes:"जुत्ता", sandal:"चप्पल",
+  sock:"मोजा", socks:"मोजा", glove:"पञ्जा", scarf:"सल",
+  bag:"झोला", umbrella:"छाता", glasses:"चस्मा", watch:"घडी",
+  clock:"घडी", phone:"फोन", mobile:"मोबाइल", computer:"कम्प्युटर",
+  television:"टेलिभिजन", radio:"रेडियो", camera:"क्यामेरा",
+  internet:"इन्टरनेट", website:"वेबसाइट", email:"इमेल",
+  message:"सन्देश", video:"भिडियो", news:"समाचार",
+  newspaper:"अखबार", magazine:"पत्रिका",
+  money:"पैसा", price:"मूल्य", ticket:"टिकट",
+  photo:"फोटो", picture:"तस्बिर", gift:"उपहार", thing:"कुरा",
+  things:"कुराहरू", plate:"थाल", glass:"गिलास", cup:"कप",
+  spoon:"चम्चा", knife:"चक्कु", pot:"भाँडा", basket:"टोकरी",
+  soap:"साबुन", towel:"तौलिया", mirror:"ऐना", comb:"काँगियो",
+  needle:"सियो", thread:"धागो", rope:"डोरी", wood:"काठ",
+  stone:"ढुङ्गा", iron:"फलाम", gold:"सुन", silver:"चाँदी",
+  copper:"तामा", plastic:"प्लास्टिक", paper:"कागज",
+
+  /* school, language and learning */
+  school:"विद्यालय", college:"कलेज", university:"विश्वविद्यालय",
+  class:"कक्षा", classroom:"कक्षाकोठा", book:"किताब",
+  notebook:"कापी", copy:"कापी", pen:"कलम", pencil:"सिसाकलम",
+  exam:"परीक्षा", question:"प्रश्न", answer:"उत्तर",
+  lesson:"पाठ", homework:"गृहकार्य", study:"अध्ययन",
+  education:"शिक्षा", knowledge:"ज्ञान", wisdom:"बुद्धि",
+  language:"भाषा", motherland:"मातृभूमि", word:"शब्द",
+  words:"शब्दहरू", sentence:"वाक्य", letter:"अक्षर",
+  alphabet:"वर्णमाला", script:"लिपि", grammar:"व्याकरण",
+  spelling:"हिज्जे", meaning:"अर्थ", story:"कथा", poem:"कविता",
+  poetry:"कविता", song:"गीत", music:"सङ्गीत",
+  art:"कला", literature:"साहित्य", culture:"संस्कृति",
+  tradition:"परम्परा", history:"इतिहास", geography:"भूगोल",
+  science:"विज्ञान", mathematics:"गणित", maths:"गणित",
+  english:"अङ्ग्रेजी", nepali:"नेपाली", newa:"नेवा",
+  devanagari:"देवनागरी", library:"पुस्तकालय", dictionary:"शब्दकोश",
+  name:"नाम", address:"ठेगाना", number:"सङ्ख्या", age:"उमेर",
+
+  /* nature, animals and places */
+  nature:"प्रकृति", mountain:"पहाड", himalaya:"हिमालय",
+  hill:"डाँडा", river:"नदी", stream:"खोला", lake:"ताल",
+  sea:"समुद्र", ocean:"महासागर", island:"टापु", valley:"उपत्यका",
+  waterfall:"झरना", cave:"गुफा", forest:"वन", jungle:"जङ्गल",
+  tree:"रुख", flower:"फूल", leaf:"पात", grass:"घाँस",
+  garden:"बगैँचा", seed:"बीउ", plant:"बिरुवा", root:"जरा",
+  branch:"हाँगा", soil:"माटो", sand:"बालुवा", sky:"आकाश",
+  cloud:"बादल", rain:"वर्षा", snow:"हिउँ", wind:"हावा",
+  storm:"आँधी", thunder:"गर्जन", lightning:"चट्याङ",
+  rainbow:"इन्द्रेणी", sun:"घाम", moon:"जून", star:"तारा",
+  earth:"पृथ्वी", air:"हावा", weather:"मौसम", season:"ऋतु",
+  spring:"वसन्त", summer:"ग्रीष्म", autumn:"शरद्", winter:"हिउँद",
+  monsoon:"मनसुन", animal:"जनावर", bird:"चरा", dog:"कुकुर",
+  cat:"बिरालो", cow:"गाई", buffalo:"भैंसी", goat:"बाख्रा",
+  sheep:"भेडा", horse:"घोडा", pig:"सुँगुर", duck:"हाँस",
+  elephant:"हात्ती", tiger:"बाघ", monkey:"बाँदर", bear:"भालु",
+  deer:"हरिण", snake:"सर्प", butterfly:"पुतली", bee:"मौरी",
+  ant:"कमिला", mouse:"मुसा", rabbit:"खरायो", fox:"स्याल",
+  village:"गाउँ", town:"नगर", city:"सहर", capital:"राजधानी",
+  country:"देश", world:"संसार", district:"जिल्ला",
+  province:"प्रदेश", state:"राज्य", street:"गल्ली", road:"बाटो",
+  bridge:"पुल", market:"बजार", shop:"पसल", office:"कार्यालय",
+  bank:"बैंक", hotel:"होटल", restaurant:"भोजनालय",
+  temple:"मन्दिर", monastery:"गुम्बा", mosque:"मस्जिद",
+  church:"गिर्जाघर", park:"उद्यान", museum:"सङ्ग्रहालय",
+  station:"स्टेशन", airport:"विमानस्थल", farm:"खेत",
+  field:"खेत", nepal:"नेपाल", kathmandu:"काठमाडौं",
+  pokhara:"पोखरा", darjeeling:"दार्जिलिङ", kalimpong:"कालेबुङ",
+  siliguri:"सिलगढी", gangtok:"गान्तोक", kurseong:"खर्साङ",
+  mirik:"मिरिक", sikkim:"सिक्किम", india:"भारत", bhutan:"भुटान",
+  china:"चीन", tibet:"तिब्बत", america:"अमेरिका", england:"इङ्गल्याण्ड",
+  london:"लन्डन", delhi:"दिल्ली", kolkata:"कोलकाता",
+  assam:"असम", dooars:"डुवर्स", jaigaon:"जयगाउँ",
+  dehradun:"देहरादुन", uttarakhand:"उत्तराखण्ड",
+  bus:"बस", train:"ट्रेन", car:"गाडी", bicycle:"साइकल",
+  motorbike:"मोटरसाइकल", aeroplane:"जहाज", airplane:"जहाज",
+  plane:"जहाज", boat:"डुङ्गा", journey:"यात्रा", travel:"यात्रा",
+  traveller:"यात्री", traveler:"यात्री", tourist:"पर्यटक",
+
+  /* time, numbers, colours and days */
+  time:"समय", day:"दिन", night:"राति", morning:"बिहान",
+  afternoon:"दिउँसो", evening:"साँझ", week:"हप्ता", month:"महिना",
+  year:"वर्ष", hour:"घण्टा", minute:"मिनेट",
+  moment:"छिन", date:"गते", birthday:"जन्मदिन",
+  sunday:"आइतबार", monday:"सोमबार", tuesday:"मङ्गलबार",
+  wednesday:"बुधबार", thursday:"बिहीबार", friday:"शुक्रबार",
+  saturday:"शनिबार", january:"जनवरी", february:"फेब्रुअरी",
+  march:"मार्च", april:"अप्रिल", may:"मे", june:"जुन",
+  july:"जुलाई", august:"अगस्ट", september:"सेप्टेम्बर",
+  october:"अक्टोबर", november:"नोभेम्बर", december:"डिसेम्बर",
+  zero:"शून्य", one:"एक", two:"दुई", three:"तीन", four:"चार",
+  five:"पाँच", six:"छ", seven:"सात", eight:"आठ", nine:"नौ",
+  ten:"दश", eleven:"एघार", twelve:"बाह्र", thirteen:"तेह्र",
+  fourteen:"चौध", fifteen:"पन्ध्र", sixteen:"सोह्र",
+  seventeen:"सत्र", eighteen:"अठार", nineteen:"उन्नाइस",
+  twenty:"बीस", thirty:"तीस", forty:"चालीस", fifty:"पचास",
+  sixty:"साठी", seventy:"सत्तरी", eighty:"असी", ninety:"नब्बे",
+  hundred:"सय", thousand:"हजार", lakh:"लाख", million:"दस लाख",
+  first:"पहिलो", second:"दोस्रो", third:"तेस्रो", last:"अन्तिम",
+  next:"अर्को", colour:"रङ", color:"रङ", red:"रातो",
+  blue:"निलो", green:"हरियो", yellow:"पहेँलो", black:"कालो",
+  white:"सेतो", pink:"गुलाबी", purple:"बैजनी", brown:"खैरो",
+  grey:"खरानी रङ", gray:"खरानी रङ",
+
+  /* describing words */
+  good:"राम्रो", bad:"नराम्रो", big:"ठुलो", small:"सानो",
+  long:"लामो", short:"छोटो", tall:"अग्लो", high:"उच्च",
+  low:"होचो", new:"नयाँ", old:"पुरानो", young:"जवान",
+  hot:"तातो", warm:"न्यानो", cool:"शीतल", happy:"खुसी",
+  sad:"दुःखी", angry:"रिसाएको", healthy:"स्वस्थ",
+  strong:"बलियो", weak:"कमजोर", beautiful:"सुन्दर",
+  pretty:"सुन्दर", ugly:"कुरूप", clean:"सफा", dirty:"फोहोर",
+  easy:"सजिलो", difficult:"गाह्रो", hard:"गाह्रो", soft:"नरम",
+  fast:"छिटो", slow:"ढिलो", rich:"धनी", poor:"गरिब",
+  busy:"व्यस्त", free:"स्वतन्त्र", full:"भरिएको", empty:"खाली",
+  heavy:"भारी", bright:"उज्यालो", dark:"अँध्यारो",
+  quiet:"शान्त", loud:"चर्को", sour:"अमिलो", bitter:"तीतो",
+  spicy:"पिरो", salty:"नुनिलो", tasty:"मिठो", delicious:"मिठो",
+  fresh:"ताजा", dry:"सुख्खा", wet:"भिजेको", safe:"सुरक्षित",
+  dangerous:"खतरनाक", important:"महत्त्वपूर्ण", famous:"प्रसिद्ध",
+  kind:"दयालु", honest:"इमानदार", brave:"बहादुर", wise:"ज्ञानी",
+  clever:"चलाक", careful:"सावधान", ready:"तयार", sure:"पक्का",
+  true:"साँचो", false:"झुटो", right:"ठीक", left:"बायाँ",
+  same:"उही", different:"फरक", other:"अर्को", dear:"प्रिय",
+  sweet:"मिठो", lovely:"प्यारो", wonderful:"अद्भुत",
+  great:"महान्", best:"सबैभन्दा राम्रो", better:"झन् राम्रो",
+  cheap:"सस्तो", expensive:"महँगो",
+
+  /* feelings, society and ideas */
+  love:"माया", affection:"माया", happiness:"खुसी",
+  sorrow:"दुःख", peace:"शान्ति", anger:"रिस", fear:"डर",
+  shame:"लाज", trust:"विश्वास", hope:"आशा", dream:"सपना", luck:"भाग्य",
+  memory:"सम्झना", life:"जीवन", death:"मृत्यु", birth:"जन्म",
+  society:"समाज", government:"सरकार", law:"कानुन",
+  rights:"अधिकार", freedom:"स्वतन्त्रता",
+  justice:"न्याय", truth:"सत्य", lie:"झुट", religion:"धर्म",
+  festival:"चाड", holiday:"बिदा", celebration:"उत्सव",
+  identity:"पहिचान", heritage:"सम्पदा", pride:"गौरव",
+  respect:"सम्मान", honour:"सम्मान", honor:"सम्मान",
+  help:"मद्दत", service:"सेवा", support:"सहयोग",
+  work:"काम", job:"जागिर", business:"व्यापार",
+  game:"खेल", football:"फुटबल", cricket:"क्रिकेट",
+  idea:"विचार", thought:"सोच", mind:"मन", soul:"आत्मा",
+  future:"भविष्य", past:"विगत", present:"वर्तमान",
+  change:"परिवर्तन", development:"विकास", progress:"प्रगति",
+  success:"सफलता", failure:"असफलता", victory:"जित",
+  defeat:"हार", effort:"प्रयास", experience:"अनुभव",
+  kindness:"दया", unity:"एकता", equality:"समानता",
+  constitution:"संविधान", democracy:"लोकतन्त्र",
+  republic:"गणतन्त्र", election:"निर्वाचन", vote:"मत",
+  flag:"झण्डा", national:"राष्ट्रिय", local:"स्थानीय",
+
+  /* verbs: base forms */
+  do:"गर्नु", go:"जानु", come:"आउनु", eat:"खानु", drink:"पिउनु",
+  sleep:"सुत्नु", wake:"उठ्नु", walk:"हिँड्नु", run:"दौडनु",
+  sit:"बस्नु", stand:"उभिनु", speak:"बोल्नु", say:"भन्नु",
+  tell:"भन्नु", listen:"सुन्नु", hear:"सुन्नु", see:"देख्नु",
+  look:"हेर्नु", read:"पढ्नु", write:"लेख्नु",
+  learn:"सिक्नु", teach:"सिकाउनु",
+  play:"खेल्नु", sing:"गाउनु", dance:"नाच्नु", laugh:"हाँस्नु",
+  cry:"रुनु", smile:"मुस्कुराउनु", like:"मन पराउनु",
+  want:"चाहनु", need:"चाहिनु", give:"दिनु", take:"लिनु",
+  buy:"किन्नु", sell:"बेच्नु", make:"बनाउनु", build:"बनाउनु",
+  open:"खोल्नु", close:"बन्द गर्नु", start:"सुरु गर्नु",
+  stop:"रोक्नु", ask:"सोध्नु",
+  know:"जान्नु", understand:"बुझ्नु", remember:"सम्झनु",
+  forget:"बिर्सनु", think:"सोच्नु", feel:"महसुस गर्नु",
+  live:"बस्नु", die:"मर्नु", wait:"पर्खनु", meet:"भेट्नु",
+  find:"फेला पार्नु", search:"खोज्नु", bring:"ल्याउनु",
+  send:"पठाउनु", call:"बोलाउनु", cook:"पकाउनु", wash:"धुनु",
+  wear:"लगाउनु", drive:"चलाउनु",
+  visit:"भ्रमण गर्नु", stay:"बस्नु", leave:"छोड्नु",
+  return:"फर्कनु", arrive:"आइपुग्नु", finish:"सिद्ध्याउनु",
+  try:"कोसिस गर्नु", use:"प्रयोग गर्नु", keep:"राख्नु",
+  put:"राख्नु", show:"देखाउनु", save:"बचाउनु",
+  protect:"जोगाउनु", pray:"प्रार्थना गर्नु", wish:"कामना गर्नु",
+  grow:"बढ्नु", fall:"खस्नु", fly:"उड्नु", swim:"पौडिनु",
+  climb:"चढ्नु", jump:"हामफाल्नु", win:"जित्नु", lose:"हार्नु",
+  fight:"लड्नु", choose:"छान्नु", decide:"निर्णय गर्नु",
+  agree:"सहमत हुनु", promise:"वाचा गर्नु", forgive:"माफ गर्नु",
+  borrow:"सापट लिनु", lend:"सापट दिनु", pay:"तिर्नु",
+  earn:"कमाउनु", spend:"खर्च गर्नु", count:"गन्नु",
+  draw:"कोर्नु", paint:"चित्र बनाउनु", cut:"काट्नु",
+  break:"भाँच्नु", fix:"मर्मत गर्नु", carry:"बोक्नु",
+  push:"धकेल्नु", pull:"तान्नु", catch:"समात्नु",
+  throw:"फ्याँक्नु", touch:"छुनु", kiss:"चुम्बन गर्नु",
+  hug:"अँगालो हाल्नु", marry:"बिहे गर्नु", have:"हुनु",
+  get:"पाउनु", become:"हुनु", happen:"हुनु", begin:"सुरु हुनु",
+  end:"सकिनु", move:"सर्नु", turn:"फर्कनु", follow:"पछ्याउनु",
+  lead:"नेतृत्व गर्नु", join:"जोडिनु", share:"बाँड्नु",
+  receive:"पाउनु", accept:"स्वीकार गर्नु", refuse:"अस्वीकार गर्नु",
+  allow:"दिनु", prepare:"तयार गर्नु", practise:"अभ्यास गर्नु",
+  practice:"अभ्यास गर्नु", celebrate:"मनाउनु",
+
+  /* verb forms people type in sentences */
+  going:"जाँदै", coming:"आउँदै", eating:"खाँदै", drinking:"पिउँदै",
+  reading:"पढ्दै", writing:"लेख्दै", speaking:"बोल्दै",
+  learning:"सिक्दै", teaching:"सिकाउँदै", working:"काम गर्दै",
+  playing:"खेल्दै", singing:"गाउँदै", dancing:"नाच्दै",
+  sleeping:"सुत्दै", walking:"हिँड्दै", running:"दौडँदै",
+  sitting:"बस्दै", standing:"उभिँदै", looking:"हेर्दै",
+  listening:"सुन्दै", helping:"मद्दत गर्दै", studying:"पढ्दै",
+  living:"बस्दै", waiting:"पर्खँदै", smiling:"मुस्कुराउँदै",
+  laughing:"हाँस्दै", crying:"रुँदै", cooking:"पकाउँदै",
+  went:"गयो", came:"आयो", ate:"खायो", drank:"पियो",
+  saw:"देख्यो", said:"भन्यो", gave:"दियो", took:"लियो",
+  bought:"किन्यो", made:"बनायो", learned:"सिक्यो",
+  learnt:"सिक्यो", spoke:"बोल्यो", wrote:"लेख्यो",
+  slept:"सुत्यो", woke:"उठ्यो", ran:"दौड्यो", sat:"बस्यो",
+  stood:"उभियो", met:"भेट्यो", found:"भेट्यो",
+  brought:"ल्यायो", sent:"पठायो", taught:"सिकायो",
+  understood:"बुझ्यो", forgot:"बिर्स्यो",
+  remembered:"सम्झ्यो", loved:"माया गर्‍यो", liked:"मन परायो",
+  wanted:"चाह्यो", helped:"मद्दत गर्‍यो", worked:"काम गर्‍यो",
+  played:"खेल्यो", sang:"गायो", danced:"नाच्यो",
+  laughed:"हाँस्यो", cried:"रोयो", smiled:"मुस्कुरायो",
+  lived:"बस्यो", died:"मर्‍यो", grew:"बढ्यो", fell:"खस्यो",
+  won:"जित्यो", lost:"हार्‍यो", did:"गर्‍यो", had:"थियो",
+  got:"पायो", became:"भयो", began:"सुरु भयो",
+  goes:"जान्छ", comes:"आउँछ", eats:"खान्छ", drinks:"पिउँछ",
+  speaks:"बोल्छ", reads:"पढ्छ", writes:"लेख्छ",
+  learns:"सिक्छ", teaches:"सिकाउँछ", works:"काम गर्छ",
+  plays:"खेल्छ", sings:"गाउँछ", dances:"नाच्छ",
+  sleeps:"सुत्छ", walks:"हिँड्छ", runs:"दौडन्छ",
+  sits:"बस्छ", stands:"उभिन्छ", looks:"हेर्छ",
+  listens:"सुन्छ", helps:"मद्दत गर्छ", loves:"माया गर्छ",
+  likes:"मन पराउँछ", wants:"चाहन्छ", needs:"चाहिन्छ",
+  gives:"दिन्छ", takes:"लिन्छ", buys:"किन्छ", makes:"बनाउँछ",
+  knows:"जान्दछ", understands:"बुझ्छ", lives:"बस्छ",
+  does:"गर्छ", has:"छ", gets:"पाउँछ"
+};
+var ENGLISH_COMMON = [
+  "good morning","thank you","water","friend","mother","father","language",
+  "mother tongue","hello","please","good","morning","home","house","love",
+  "i","you","my","your","we","what","where","when","how","why","who",
+  "name","family","school","book","food","tea","village","country",
+  "nepal","nepali","newa","script","sister","brother","child","people",
+  "today","tomorrow","yesterday","day","night","time","year","happy",
+  "beautiful","big","small","new","old","hot","cold","welcome","sorry",
+  "good afternoon","good evening","good night","how are you","i love you",
+  "my mother","my father","my friend","my home","my village","my country",
+  "my language","my mother tongue","where is","what is","please give me",
+  "eat","drink","go","come","speak","learn","read","write","see","hear",
+  "give","take","help","want","need","like","know","understand","remember",
+  "mountain","river","tree","flower","sun","moon","star","road","market",
+  "money","work","teacher","student","doctor","hospital","temple",
+  "red","blue","green","yellow","black","white","one","two","three",
+  "four","five","six","seven","eight","nine","ten","darjeeling",
+  "kalimpong","siliguri","gangtok","kathmandu","india","sikkim"
+];
+var ENGLISH_COMMON_RANK = {};
+ENGLISH_COMMON.forEach(function(w, i){
+  if (ENGLISH_COMMON_RANK[w] === undefined) ENGLISH_COMMON_RANK[w] = i;
+});
+/* likely next English word; an object gives the whole phrase meaning,
+   so "good" + "morning" is suggested as शुभ प्रभात, not just बिहान */
+var ENGLISH_NEXT = {
+  good:[{roman:"morning",dev:"शुभ प्रभात"},{roman:"afternoon",dev:"शुभ दिउँसो"},
+        {roman:"evening",dev:"शुभ साँझ"},{roman:"night",dev:"शुभ रात्रि"},
+        "luck","day","friend"],
+  thank:[{roman:"you",dev:"धन्यवाद"}],
+  mother:[{roman:"tongue",dev:"मातृभाषा"},"father","sister","brother"],
+  my:["mother","father","friend","home","village","country","language",
+      "mother tongue","name","school","family"],
+  your:["name","mother","father","home","village","country","language","friend"],
+  our:["language","mother tongue","country","village","home","school"],
+  i:["love","am","want","need","speak","live","like","know","miss"],
+  you:["are","speak","live","love","know"],
+  we:["are","love","speak","live","want"],
+  how:["are","much","many","old","far"],
+  where:["is","are","do"],
+  what:["is","are","do","time"],
+  who:["is","are"],
+  please:["give","help","sit","wait","come","speak"],
+  happy:["birthday","new","family"],
+  newa:[{roman:"script",dev:"नेवा लिपि"},"language"],
+  nepali:["language","song","book","people"],
+  english:["language","book","song"],
+  save:["the","our","my"],
+  "new":["year","book","house","school","friend"],
+  love:["you","my","nepal"],
+  want:["water","tea","food","to"],
+  need:["water","help","food","money"],
+  give:["me","water","food"],
+  speak:["nepali","english","slowly"],
+  learning:["nepali","english","newa"],
+  go:["home","to","there"],
+  going:["home","to"],
+  come:["here","home","with"],
+  see:["you","the","my"],
+  "is":["my","your","good","here","there"],
+  are:["you","my","good","here"],
+  am:["fine","happy","a","learning","going"],
+  the:["mother","school","market","hospital","way","weather"],
+  a:["student","teacher","book","friend","house"],
+  water:["please","is","and"],
+  friend:["is","and","please"],
+  language:["is","and","please"]
+};
+var ENGLISH_STARTERS = ["hello","good","thank","please","i","my","where","how"];
+var ENGLISH_FALLBACK = ["is","and","please","today","friend","water"];
+
 /* sound tokens, longest first: [roman, devanagari, matra-or-null] */
 var ROMAN_TOKENS = [
   ["ksh","क्ष",null],["chh","छ",null],["rri","ऋ","ृ"],
@@ -1987,21 +2575,185 @@ function romanToDev(text){
   });
 }
 
+/* English translation: whole phrases first, then common sentence
+   patterns (I love …, where is …, my name is …), then word by word.
+   A word that is not in the dictionary is written by its sound,
+   so names still come out in both scripts. */
+var translitMode = "english"; /* "english" | "roman" */
+function escapeRegExp(s){
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+function replacePhrases(text, phrases){
+  var out = text;
+  Object.keys(phrases)
+    .sort(function(a, b){ return b.length - a.length; })
+    .forEach(function(phrase){
+      var re = new RegExp("\\b" + escapeRegExp(phrase).replace(/ /g, "\\s+") + "\\b", "gi");
+      out = out.replace(re, phrases[phrase]);
+    });
+  return out;
+}
+function englishWord(word){
+  var lower = word.toLowerCase();
+  if (ENGLISH_DICT[lower] !== undefined) return ENGLISH_DICT[lower];
+  if (/'s$/.test(lower)){
+    var base = lower.replace(/'s$/, "");
+    if (ENGLISH_DICT[base] !== undefined) return ENGLISH_DICT[base] + "को";
+  }
+  var singular = null;
+  if (/ies$/.test(lower)) singular = lower.replace(/ies$/, "y");
+  else if (/(s|x|z|ch|sh)es$/.test(lower)) singular = lower.replace(/es$/, "");
+  else if (/s$/.test(lower) && !/(ss|us|is)$/.test(lower)) singular = lower.replace(/s$/, "");
+  if (singular && ENGLISH_DICT[singular] !== undefined){
+    return ENGLISH_DICT[singular] + "हरू";
+  }
+  var verbBase = null;
+  if (/ing$/.test(lower)){
+    var stem = lower.replace(/ing$/, "");
+    verbBase = ENGLISH_DICT[stem] !== undefined ? stem
+      : (ENGLISH_DICT[stem + "e"] !== undefined ? stem + "e" : null);
+  } else if (/ed$/.test(lower)){
+    var stemEd = lower.replace(/ed$/, "");
+    verbBase = ENGLISH_DICT[stemEd] !== undefined ? stemEd
+      : (ENGLISH_DICT[stemEd + "e"] !== undefined ? stemEd + "e" : null);
+  }
+  if (verbBase) return ENGLISH_DICT[verbBase];
+  return transliterateWord(word);
+}
+function englishWordsToDev(text){
+  var out = replacePhrases(text, ENGLISH_PHRASES);
+  return out.replace(/[A-Za-z]+(?:'[A-Za-z]+)?/g, function(w){
+    return englishWord(w);
+  }).replace(/[^\S\n]{2,}/g, " ").trim();
+}
+function translateCapture(cap){
+  var cleaned = cap.trim().replace(/^the\s+/i, "");
+  return englishWordsToDev(cleaned);
+}
+function appendSuffix(dev, suffix){
+  return dev.replace(/\s+$/, "") + suffix;
+}
+var ENGLISH_ADJECTIVES = {
+  happy:1, sad:1, tired:1, hungry:1, thirsty:1, sick:1, busy:1,
+  good:1, bad:1, big:1, small:1, young:1, old:1, strong:1, weak:1,
+  beautiful:1, kind:1, brave:1, wise:1, clever:1, ready:1, sure:1,
+  angry:1, healthy:1, rich:1, poor:1, free:1, safe:1, famous:1
+};
+function englishToDev(text){
+  var out = replacePhrases(text, ENGLISH_PHRASES);
+  var patterns = [
+    [/\bplease give me ([^.!?,;]+)/gi, function(m, cap){
+      return "कृपया मलाई " + translateCapture(cap) + " दिनुहोस्"; }],
+    [/\bgive me ([^.!?,;]+)/gi, function(m, cap){
+      return "मलाई " + translateCapture(cap) + " दिनुहोस्"; }],
+    [/\bmy name is ([^.!?,;]+)/gi, function(m, cap){
+      return "मेरो नाम " + translateCapture(cap) + " हो"; }],
+    [/मेरो नाम is ([^.!?,;]+)/gi, function(m, cap){
+      return "मेरो नाम " + translateCapture(cap) + " हो"; }],
+    [/\bi am from ([^.!?,;]+)/gi, function(m, cap){
+      return "म " + appendSuffix(translateCapture(cap), "बाट") + " हुँ"; }],
+    [/\bi live in ([^.!?,;]+)/gi, function(m, cap){
+      return "म " + appendSuffix(translateCapture(cap), "मा") + " बस्छु"; }],
+    [/\bi want to learn ([^.!?,;]+)/gi, function(m, cap){
+      return "म " + translateCapture(cap) + " सिक्न चाहन्छु"; }],
+    [/\bi want to go (?:to )?([^.!?,;]+)/gi, function(m, cap){
+      return "म " + translateCapture(cap) + " जान चाहन्छु"; }],
+    [/\bi love ([^.!?,;]+)/gi, function(m, cap){
+      return "म " + appendSuffix(translateCapture(cap), "लाई") + " माया गर्छु"; }],
+    [/\bi like ([^.!?,;]+)/gi, function(m, cap){
+      return "मलाई " + translateCapture(cap) + " मन पर्छ"; }],
+    [/\bi want ([^.!?,;]+)/gi, function(m, cap){
+      return "मलाई " + translateCapture(cap) + " चाहियो"; }],
+    [/\bi need ([^.!?,;]+)/gi, function(m, cap){
+      return "मलाई " + translateCapture(cap) + " चाहियो"; }],
+    [/\bi speak ([^.!?,;]+)/gi, function(m, cap){
+      return "म " + translateCapture(cap) + " बोल्छु"; }],
+    [/\bi am learning ([^.!?,;]+)/gi, function(m, cap){
+      return "म " + translateCapture(cap) + " सिक्दै छु"; }],
+    [/\bi learn ([^.!?,;]+)/gi, function(m, cap){
+      return "म " + translateCapture(cap) + " सिक्छु"; }],
+    [/\bi am going to ([^.!?,;]+)/gi, function(m, cap){
+      return "म " + translateCapture(cap) + " जाँदै छु"; }],
+    [/\bi go to ([^.!?,;]+)/gi, function(m, cap){
+      return "म " + translateCapture(cap) + " जान्छु"; }],
+    [/\bi have ([^.!?,;]+)/gi, function(m, cap){
+      return "मसँग " + translateCapture(cap) + " छ"; }],
+    [/\bdo you speak ([^.!?,;]+)/gi, function(m, cap){
+      return "के तपाईं " + translateCapture(cap) + " बोल्नुहुन्छ"; }],
+    [/\bdo you like ([^.!?,;]+)/gi, function(m, cap){
+      return "के तपाईंलाई " + translateCapture(cap) + " मन पर्छ"; }],
+    [/\bwhere is ([^.!?,;]+)/gi, function(m, cap){
+      return translateCapture(cap) + " कहाँ छ"; }],
+    [/\bwhere are ([^.!?,;]+)/gi, function(m, cap){
+      return translateCapture(cap) + " कहाँ छन्"; }],
+    [/\bwhat is ([^.!?,;]+)/gi, function(m, cap){
+      return translateCapture(cap) + " के हो"; }],
+    [/\bwho is ([^.!?,;]+)/gi, function(m, cap){
+      return translateCapture(cap) + " को हो"; }],
+    [/\bthis is ([^.!?,;]+)/gi, function(m, cap){
+      return "यो " + translateCapture(cap) + " हो"; }],
+    [/\bthat is ([^.!?,;]+)/gi, function(m, cap){
+      return "त्यो " + translateCapture(cap) + " हो"; }],
+    [/\bi am ([^.!?,;]+)/gi, function(m, cap){
+      var cleaned = cap.trim().replace(/^(a|an|the)\s+/i, "");
+      var first = (cleaned.toLowerCase().match(/[a-z']+/) || [""])[0];
+      var dev = englishWordsToDev(cleaned);
+      return "म " + dev + (ENGLISH_ADJECTIVES[first] ? " छु" : " हुँ"); }],
+    [/\byou are ([^.!?,;]+)/gi, function(m, cap){
+      return "तपाईं " + translateCapture(cap) + " हुनुहुन्छ"; }],
+    [/\bwe are ([^.!?,;]+)/gi, function(m, cap){
+      return "हामी " + translateCapture(cap) + " हौं"; }],
+    [/\bshe is ([^.!?,;]+)/gi, function(m, cap){
+      return "उनी " + translateCapture(cap) + " हुनुहुन्छ"; }],
+    [/\bhe is ([^.!?,;]+)/gi, function(m, cap){
+      return "ऊ " + translateCapture(cap) + " हो"; }],
+    [/\bthey are ([^.!?,;]+)/gi, function(m, cap){
+      return "उनीहरू " + translateCapture(cap) + " छन्"; }]
+  ];
+  patterns.forEach(function(pair){ out = out.replace(pair[0], pair[1]); });
+  out = out.replace(/[A-Za-z]+(?:'[A-Za-z]+)?|\d+|\./g, function(match, offset, whole){
+    if (/^\d+$/.test(match)) return romanDigitsToDev(match);
+    if (match === "."){
+      var before = whole[offset - 1], after = whole[offset + 1];
+      return (/\d/.test(before || "") && /\d/.test(after || "")) ? "." : "।";
+    }
+    return englishWord(match);
+  });
+  return out.replace(/[^\S\n]{2,}/g, " ")
+            .replace(/\s+([,;:!?।])/g, "$1")
+            .replace(/^[ \t]+|[ \t]+$/gm, "");
+}
+function phrasesForMode(){
+  return translitMode === "english" ? ENGLISH_PHRASES : ROMAN_PHRASES;
+}
+function dictForMode(){
+  return translitMode === "english" ? ENGLISH_DICT : ROMAN_DICT;
+}
+function convertTranslitInput(text){
+  return translitMode === "english" ? englishToDev(text) : romanToDev(text);
+}
+
 function runTranslit(){
   var input = document.getElementById("translitInput").value;
-  var dev = romanToDev(input);
+  var dev = convertTranslitInput(input);
   document.getElementById("translitDev").textContent = dev;
   document.getElementById("translitNewa").textContent = toNewa(dev);
   document.getElementById("translitCopyNote").textContent = "";
   var box = document.getElementById("translitBreakdown");
   box.innerHTML = "";
-  var phraseAlt = Object.keys(ROMAN_PHRASES)
-    .sort(function(a, b){ return b.length - a.length; }).join("|");
-  var words = input.match(new RegExp("(" + phraseAlt + "|[A-Za-z~]+|\\d+)", "gi")) || [];
+  var phrases = phrasesForMode();
+  var phraseAlt = Object.keys(phrases)
+    .sort(function(a, b){ return b.length - a.length; })
+    .map(escapeRegExp).join("|");
+  var wordPattern = translitMode === "english"
+    ? "[A-Za-z]+(?:'[A-Za-z]+)?" : "[A-Za-z~]+";
+  var words = input.match(new RegExp("(" + phraseAlt + "|" + wordPattern + "|\\d+)", "gi")) || [];
   words.slice(0, 30).forEach(function(w){
     var key = w.toLowerCase().replace(/\s+/g, " ");
-    var wDev = ROMAN_PHRASES[key] !== undefined ? ROMAN_PHRASES[key]
-      : (/^\d+$/.test(w) ? romanDigitsToDev(w) : transliterateWord(w));
+    var wDev = phrases[key] !== undefined ? phrases[key]
+      : (/^\d+$/.test(w) ? romanDigitsToDev(w)
+        : (translitMode === "english" ? englishWord(w) : transliterateWord(w)));
+    if (!wDev) return;
     var chip = document.createElement("div");
     chip.className = "bw";
     chip.innerHTML = '<span class="bw-rom"></span><span class="bw-dev"></span><span class="bw-newa newa"></span>';
@@ -2194,18 +2946,32 @@ var NEXT_WORDS = {
 var PREDICT_STARTERS = ["namaste","ma","mero","tapailai","dhanyabad","hajur","aaja","matribhasha"];
 var PREDICT_FALLBACK = ["chha","ho","ra","dherai","ramro","pani"];
 
-var PREDICT_POOL = [];
-Object.keys(ROMAN_DICT).forEach(function(roman, idx){
-  PREDICT_POOL.push({roman:roman, dev:ROMAN_DICT[roman], idx:idx});
-});
-Object.keys(ROMAN_PHRASES).forEach(function(roman, idx){
-  PREDICT_POOL.push({roman:roman, dev:ROMAN_PHRASES[roman], idx:1000 + idx});
-});
+function buildPredictPool(dict, phrases){
+  var pool = [];
+  Object.keys(dict).forEach(function(word, idx){
+    if (dict[word]) pool.push({roman:word, dev:dict[word], idx:idx});
+  });
+  Object.keys(phrases).forEach(function(phrase, idx){
+    pool.push({roman:phrase, dev:phrases[phrase], idx:1000 + idx});
+  });
+  return pool;
+}
+var PREDICT_POOL = buildPredictPool(ROMAN_DICT, ROMAN_PHRASES);
+var ENGLISH_POOL = buildPredictPool(ENGLISH_DICT, ENGLISH_PHRASES);
+function poolForMode(){
+  return translitMode === "english" ? ENGLISH_POOL : PREDICT_POOL;
+}
 
 function predictCommonScore(entry){
-  return COMMON_RANK[entry.roman] !== undefined
-    ? COMMON_RANK[entry.roman] * 2
+  var rank = translitMode === "english" ? ENGLISH_COMMON_RANK : COMMON_RANK;
+  return rank[entry.roman] !== undefined
+    ? rank[entry.roman] * 2
     : 400 + entry.idx;
+}
+function normalizeForMode(w){
+  return translitMode === "english"
+    ? w.toLowerCase().replace(/'/g, "")
+    : normalizeRoman(w);
 }
 /* fold spelling variants together: saathi = sathi, chha = cha, sh = s,
    nyano = niano, gangtok = gantok, silgadi = silgadhi … */
@@ -2234,18 +3000,36 @@ function editDistance(a, b){
   return row[b.length];
 }
 
-function completionSuggestions(partialRaw){
+function completionSuggestions(partialRaw, prevWord){
   var partial = partialRaw.toLowerCase();
-  var normPartial = normalizeRoman(partial);
+  var normPartial = normalizeForMode(partial);
+  var pool = poolForMode();
+  var dict = dictForMode();
+  var rank = translitMode === "english" ? ENGLISH_COMMON_RANK : COMMON_RANK;
   var scored = [], seenRoman = {};
-  PREDICT_POOL.forEach(function(entry){
+  /* finishing a phrase: "good mor…" -> morning = शुभ प्रभात,
+     "kasto ch…" -> chha = कस्तो छ */
+  if (prevWord){
+    var phrases = phrasesForMode();
+    Object.keys(phrases).forEach(function(phrase){
+      var prefix = prevWord + " ";
+      if (phrase.indexOf(prefix) === 0){
+        var rest = phrase.slice(prefix.length);
+        if (rest.indexOf(partial) === 0 && rest.split(" ").length <= 2){
+          scored.push({roman:rest, dev:phrases[phrase], score:-20000,
+                       exact:rest === partial});
+        }
+      }
+    });
+  }
+  pool.forEach(function(entry){
     var score = null;
     if (entry.roman === partial){
       score = -10000 + predictCommonScore(entry);
     } else if (entry.roman.indexOf(partial) === 0){
       score = predictCommonScore(entry) + (entry.roman.length - partial.length) * 12;
     } else if (normPartial.length >= 2 &&
-               normalizeRoman(entry.roman).indexOf(normPartial) === 0){
+               normalizeForMode(entry.roman).indexOf(normPartial) === 0){
       score = 250 + predictCommonScore(entry) + (entry.roman.length - partial.length) * 12;
     }
     if (score !== null){
@@ -2254,27 +3038,29 @@ function completionSuggestions(partialRaw){
       seenRoman[entry.roman] = true;
     }
   });
-  /* two correct words typed as one: kastochha -> kasto chha */
-  if (partial.length >= 5 && ROMAN_DICT[partial] === undefined){
+  /* two correct words typed as one: kastochha -> kasto chha,
+     mothertongue -> mother tongue */
+  if (partial.length >= 5 && dict[partial] === undefined){
     for (var i = 2; i <= partial.length - 2; i++){
       var first = partial.slice(0, i), second = partial.slice(i);
-      if (ROMAN_DICT[first] !== undefined && ROMAN_DICT[second] !== undefined){
+      if (dict[first] !== undefined && dict[second] !== undefined &&
+          dict[first] && dict[second]){
         scored.push({
           roman:first + " " + second,
-          dev:ROMAN_DICT[first] + " " + ROMAN_DICT[second],
-          score:600 + (COMMON_RANK[first] || 60) + (COMMON_RANK[second] || 60),
+          dev:dict[first] + " " + dict[second],
+          score:600 + (rank[first] || 60) + (rank[second] || 60),
           exact:false
         });
       }
     }
   }
-  /* close spelling correction: namastey -> namaste, danyabad -> dhanyabad,
-     pandhero -> padhero, kalebong -> kalebung */
+  /* close spelling correction: namastey -> namaste, watter -> water,
+     freind -> friend, kalebong -> kalebung */
   if (scored.length < 8 && partial.length >= 3){
     var maxDist = partial.length >= 5 ? 2 : 1;
-    PREDICT_POOL.forEach(function(entry){
+    pool.forEach(function(entry){
       if (entry.roman.indexOf(" ") !== -1 || seenRoman[entry.roman]) return;
-      var normEntry = normalizeRoman(entry.roman);
+      var normEntry = normalizeForMode(entry.roman);
       if (normEntry[0] !== normPartial[0]) return;
       var dist = editDistance(normPartial, normEntry);
       if (dist <= maxDist){
@@ -2293,10 +3079,11 @@ function completionSuggestions(partialRaw){
   });
   /* Safety net: a word that is not in the dictionary yet must still
      appear as a suggestion, exactly as typed, in both scripts —
-     so no Nepali word is ever missing from the suggestions. */
+     so no word is ever missing from the suggestions. */
   var hasExact = out.some(function(s){ return s.exact; });
   if (!hasExact && partial.length >= 2){
-    var typedDev = transliterateWord(partial);
+    var typedDev = translitMode === "english"
+      ? englishWord(partial) : transliterateWord(partial);
     var alreadyShown = out.some(function(s){ return s.dev === typedDev; });
     if (!alreadyShown && typedDev){
       var typed = {roman:partial, dev:typedDev, exact:false, typed:true};
@@ -2308,11 +3095,20 @@ function completionSuggestions(partialRaw){
 }
 
 function nextWordSuggestions(lastWord){
-  var list = !lastWord ? PREDICT_STARTERS
-    : (NEXT_WORDS[lastWord] || PREDICT_FALLBACK);
-  return list.slice(0, 6).map(function(roman){
-    return {roman:roman,
-            dev:ROMAN_DICT[roman] !== undefined ? ROMAN_DICT[roman] : transliterateWord(roman),
+  var dict = dictForMode();
+  var list;
+  if (translitMode === "english"){
+    list = !lastWord ? ENGLISH_STARTERS
+      : (ENGLISH_NEXT[lastWord] || ENGLISH_FALLBACK);
+  } else {
+    list = !lastWord ? PREDICT_STARTERS
+      : (NEXT_WORDS[lastWord] || PREDICT_FALLBACK);
+  }
+  return list.slice(0, 6).map(function(item){
+    if (typeof item !== "string") return {roman:item.roman, dev:item.dev, exact:false};
+    return {roman:item,
+            dev:dict[item] !== undefined && dict[item] ? dict[item]
+              : (translitMode === "english" ? englishWord(item) : transliterateWord(item)),
             exact:false};
   });
 }
@@ -2326,19 +3122,22 @@ function updatePredictions(){
   var pos = ta.selectionStart;
   if (pos === null || pos === undefined) pos = ta.value.length;
   var before = ta.value.slice(0, pos);
-  var partialMatch = before.match(/[A-Za-z~]+$/);
+  var partialMatch = before.match(/[A-Za-z~']+$/);
   var mode, suggestions, start = pos, end = pos;
   if (partialMatch){
     mode = "complete";
     start = pos - partialMatch[0].length;
-    while (end < ta.value.length && /[A-Za-z~]/.test(ta.value[end])) end++;
-    suggestions = completionSuggestions(partialMatch[0]);
+    while (end < ta.value.length && /[A-Za-z~']/.test(ta.value[end])) end++;
+    var prevText = before.slice(0, start).replace(/[\s,;:]+$/, "");
+    var prevWords = prevText.toLowerCase().match(/[a-z~']+/g);
+    var prevWord = prevWords ? prevWords[prevWords.length - 1] : null;
+    suggestions = completionSuggestions(partialMatch[0], prevWord);
   } else {
     mode = "next";
     var trimmed = before.replace(/\s+$/, "");
     var lastWord = null;
     if (trimmed && !/[.!?।]$/.test(trimmed)){
-      var words = trimmed.toLowerCase().match(/[a-z~]+/g);
+      var words = trimmed.toLowerCase().match(/[a-z~']+/g);
       if (words) lastWord = words[words.length - 1];
     }
     suggestions = nextWordSuggestions(lastWord);
@@ -2398,6 +3197,44 @@ function acceptSuggestion(entry){
   ta.setSelectionRange(newPos, newPos);
   runTranslit();
 }
+
+/* mode switch: English translation <-> Roman Nepali transliteration */
+var ENGLISH_EXAMPLE = "Good morning, my friend. I love my mother tongue.";
+var ROMAN_EXAMPLE = "namaste, mero matribhasha nepali ho.";
+function refreshTranslitModeText(){
+  var english = translitMode === "english";
+  document.querySelectorAll("[data-translit-mode]").forEach(function(btn){
+    btn.setAttribute("aria-pressed",
+      btn.getAttribute("data-translit-mode") === translitMode ? "true" : "false");
+  });
+  document.getElementById("translitInputLabel").textContent =
+    t(english ? "translitLabelEn" : "translitLabel");
+  document.getElementById("translitGuide").innerHTML =
+    t(english ? "translitGuideEn" : "translitGuide");
+  document.getElementById("translitNote").innerHTML =
+    t(english ? "translitNoteEn" : "translitNote");
+  document.getElementById("translitInput").placeholder = english
+    ? "water, friend, good morning…"
+    : "namaste, tapailai kasto chha?";
+  document.getElementById("englishExamples").hidden = !english;
+  document.getElementById("romanExamples").hidden = english;
+}
+function setTranslitMode(mode){
+  translitMode = mode;
+  var ta = document.getElementById("translitInput");
+  if (mode === "english" && (ta.value === ROMAN_EXAMPLE || !ta.value.trim())){
+    ta.value = ENGLISH_EXAMPLE;
+  } else if (mode === "roman" && (ta.value === ENGLISH_EXAMPLE || !ta.value.trim())){
+    ta.value = ROMAN_EXAMPLE;
+  }
+  refreshTranslitModeText();
+  runTranslit();
+}
+document.querySelectorAll("[data-translit-mode]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    setTranslitMode(btn.getAttribute("data-translit-mode"));
+  });
+});
 
 var translitInputEl = document.getElementById("translitInput");
 translitInputEl.addEventListener("input", runTranslit);
