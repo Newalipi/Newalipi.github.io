@@ -726,6 +726,101 @@
     .india-cols{gap:8px}
     .india-col{padding:9px 10px}
   }
+
+  /* ---------- proper length: collapsible section cards ----------
+     Every main section is one tidy card. Only one is open at a time
+     (Letters first), so the page starts short on a phone instead of
+     one endless scroll. Tapping a heading or a menu link opens it. */
+  main.wrap{padding-top:6px;padding-bottom:6px}
+  section.accordion-section{
+    padding:0;margin:14px 0;background:var(--surface);border:1px solid var(--line);
+    border-radius:20px;box-shadow:var(--shadow);overflow:clip;scroll-margin-top:72px;
+  }
+  .accordion-head{max-width:none;margin:0}
+  .accordion-head h2{font-size:clamp(1.45rem,3.4vw,2rem)}
+  .accordion-toggle{
+    width:100%;min-height:66px;display:flex;align-items:center;justify-content:space-between;
+    gap:14px;background:transparent;border:0;padding:16px 22px;text-align:left;
+    font:inherit;font-weight:800;line-height:1.25;color:var(--ink);
+  }
+  .accordion-toggle .newa{color:var(--crimson);font-weight:400}
+  .accordion-section.open .accordion-toggle{color:var(--crimson)}
+  .accordion-chevron{
+    flex:0 0 auto;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;background:var(--surface-2);
+    color:var(--ink);font-size:1.25rem;line-height:1;transition:transform .2s ease;
+  }
+  .accordion-section.open .accordion-chevron{transform:rotate(180deg);background:var(--crimson);border-color:var(--crimson);color:var(--on-crimson)}
+  .accordion-body{padding:2px 22px 24px}
+  .accordion-body[hidden]{display:none}
+  .section-intro{color:var(--muted);margin:0 0 20px;font-size:1.05rem;max-width:46rem}
+  .accordion-section .panel,.accordion-section .converter{box-shadow:none}
+  .show-more-row{display:flex;justify-content:center;margin-top:18px}
+  .show-more-row .btn{min-height:50px;justify-content:center}
+  /* everyday words: first rows only until "Show all words" */
+  .words:not(.expanded) .word-card:nth-child(n+13){display:none}
+  /* Bhanu Bhakta tribute: compact, contribution behind Read more */
+  .bhanu-wrap{padding-top:14px}
+  .bhanu-card{gap:20px;padding:18px 22px;border-radius:20px}
+  .bhanu-photo{width:112px;border-radius:14px}
+  .bhanu-text h2{font-size:clamp(1.45rem,3.4vw,1.9rem)}
+  .bhanu-title{margin-bottom:7px;padding:3px 12px;font-size:.86rem}
+  .bhanu-dates{margin-top:6px;font-size:.98rem}
+  .bhanu-more[hidden]{display:none}
+  .bhanu-more p.bhanu-body{margin-top:10px}
+  .bhanu-toggle{margin-top:12px;min-height:44px;padding:7px 18px}
+  .hero-inner{padding-top:26px;padding-bottom:34px}
+  footer{margin-top:36px;padding-top:22px}
+  @media (max-width:860px){
+    section.accordion-section{scroll-margin-top:112px}
+  }
+  @media (max-width:700px){
+    .logo-bar{padding:10px 16px 0}
+    .logo-dev{font-size:1.55rem}.logo-newa{font-size:1.82rem}
+    .logo-word{padding-bottom:7px}
+    .logo-credit{margin-top:6px;font-size:.82rem}
+    .bhanu-wrap{padding-top:12px}
+    .bhanu-card{flex-direction:row;align-items:flex-start;gap:14px;padding:14px;text-align:left;border-radius:18px}
+    .bhanu-photo{width:78px;margin:0;border-width:2px;border-radius:12px}
+    .bhanu-title{font-size:.74rem;padding:3px 9px;margin-bottom:5px;line-height:1.35}
+    .bhanu-text h2{font-size:1.32rem;line-height:1.25}
+    .bhanu-dev{display:inline;margin:0;font-size:.92em}
+    .bhanu-dates{font-size:.9rem;line-height:1.45}
+    .bhanu-text p.bhanu-body{font-size:.96rem}
+    .bhanu-toggle{margin-top:10px;min-height:44px;padding:7px 16px;font-size:.95rem}
+    .hero-inner{padding-top:18px;padding-bottom:22px;gap:16px}
+    .hero h1{font-size:2.05rem}
+    .hero .lede{font-size:1rem;margin-top:9px}
+    .script-choice{margin:13px 0 14px;gap:8px}
+    .script-choice div{padding:8px 10px}
+    .script-choice .word{font-size:1.35rem}
+    .cta-row{gap:8px}
+    .cta-row .btn{min-height:48px;font-size:1rem;padding:8px 10px}
+    .hero-card{padding:14px 12px;border-radius:18px}
+    .hero-card .from{font-size:1.18rem}
+    .hero-card .arrow{margin:1px 0;font-size:1.1rem}
+    .hero-card .big{font-size:2.65rem;line-height:1.2}
+    .breakdown{margin-top:8px;gap:7px}
+    .breakdown span{padding:4px 10px;font-size:.98rem}
+    .hero-card p{margin-top:10px;font-size:.92rem;line-height:1.45}
+    section.accordion-section{margin:10px 0;border-radius:17px;scroll-margin-top:106px}
+    .accordion-head h2{font-size:1.32rem}
+    .accordion-toggle{min-height:58px;padding:12px 15px;gap:10px}
+    .accordion-chevron{width:34px;height:34px}
+    .accordion-body{padding:0 14px 17px}
+    .section-intro{font-size:.98rem;margin-bottom:15px}
+    .words:not(.expanded) .word-card:nth-child(n+9){display:none}
+    .detail{padding:15px 13px}
+    .detail .big-glyph{font-size:3.7rem;line-height:1.2}
+    .detail .dev-big{font-size:1.5rem}
+    .detail .rom-big{font-size:1.05rem}
+    .example{margin:11px 0;padding:10px}
+    .example .ex-newa{font-size:1.5rem}
+    .detail-actions{flex-direction:row;flex-wrap:wrap}
+    .detail-actions .btn{flex:1 1 0;min-height:48px;padding:8px 10px;font-size:.96rem}
+    .learn-tools{gap:8px;margin-bottom:14px}
+    footer{margin-top:28px;padding-top:18px}
+  }
 </style>
 </head>
 <body>
@@ -797,8 +892,11 @@
       <p class="bhanu-title" data-i18n="bhanuTitle">Adikavi (आदिकवि) — first poet of Nepali</p>
       <h2 id="bhanuName" data-i18n-html="bhanuName">Bhanubhakta Acharya <span class="bhanu-dev">भानुभक्त आचार्य</span></h2>
       <p class="bhanu-dates" data-i18n="bhanuDates">Born 13 July 1814 (29 Ashadh 1871 BS), Chundi Ramgha, Tanahun · Died 1868 (1925 BS), Setighat, Tanahun</p>
-      <p class="bhanu-body" data-i18n="bhanuBody1">He first translated the Ramayana from Sanskrit into simple Nepali verse — the Bhanubhakta Ramayana. People who did not know Sanskrit could now hear and read the great story in their own mother tongue.</p>
-      <p class="bhanu-body" data-i18n="bhanuBody2">His writing gave Nepali a shared literary form and dignity. Every year, Bhanu Jayanti on his birthday is celebrated in Nepal, Darjeeling, Sikkim and Nepali communities everywhere.</p>
+      <div class="bhanu-more" id="bhanuMore" hidden>
+        <p class="bhanu-body" data-i18n="bhanuBody1">He first translated the Ramayana from Sanskrit into simple Nepali verse — the Bhanubhakta Ramayana. People who did not know Sanskrit could now hear and read the great story in their own mother tongue.</p>
+        <p class="bhanu-body" data-i18n="bhanuBody2">His writing gave Nepali a shared literary form and dignity. Every year, Bhanu Jayanti on his birthday is celebrated in Nepal, Darjeeling, Sikkim and Nepali communities everywhere.</p>
+      </div>
+      <button class="btn btn-ghost bhanu-toggle" id="bhanuToggle" aria-expanded="false" aria-controls="bhanuMore">Read more</button>
     </div>
   </article>
 </div>
@@ -850,11 +948,12 @@
 <main class="wrap">
 
   <!-- ================= LETTERS ================= -->
-  <section id="learn">
-    <div class="section-head">
-      <h2 data-i18n-html="learnTitle">Letters <span class="newa">𑐀𑐎𑑂𑐲𑐬</span></h2>
-      <p data-i18n="learnIntro">Tap any letter to see it big, with an example word. When you know a letter well, mark it — watch your progress grow.</p>
+  <section id="learn" class="accordion-section open">
+    <div class="section-head accordion-head">
+      <h2><button class="accordion-toggle" aria-expanded="true" aria-controls="learn-body"><span data-i18n-html="learnTitle">Letters <span class="newa">𑐀𑐎𑑂𑐲𑐬</span></span><span class="accordion-chevron" aria-hidden="true">⌄</span></button></h2>
     </div>
+    <div class="accordion-body" id="learn-body">
+      <p class="section-intro" data-i18n="learnIntro">Tap any letter to see it big, with an example word. When you know a letter well, mark it — watch your progress grow.</p>
 
     <div class="tabs" id="letterTabs" role="group" aria-label="Letter groups">
       <button class="tab" data-cat="vowel" aria-pressed="true" data-i18n="tabVowel">स्वर · Vowels</button>
@@ -890,59 +989,28 @@
         </div>
       </aside>
     </div>
+    </div>
   </section>
 
   <!-- ================= WORDS ================= -->
-  <section id="words">
-    <div class="section-head">
-      <h2 data-i18n-html="wordsTitle">Everyday words <span class="newa">𑐱𑐧𑑂𑐡</span></h2>
-      <p data-i18n="wordsIntro">Nepali words you already know, in Newa script. Tap a word to open it in the converter and see it change.</p>
+  <section id="words" class="accordion-section">
+    <div class="section-head accordion-head">
+      <h2><button class="accordion-toggle" aria-expanded="false" aria-controls="words-body"><span data-i18n-html="wordsTitle">Everyday words <span class="newa">𑐱𑐧𑑂𑐡</span></span><span class="accordion-chevron" aria-hidden="true">⌄</span></button></h2>
     </div>
+    <div class="accordion-body" id="words-body" hidden>
+      <p class="section-intro" data-i18n="wordsIntro">Nepali words you already know, in Newa script. Tap a word to open it in the converter and see it change.</p>
     <div class="words" id="wordGrid"></div>
-  </section>
-
-  <!-- ================= NEPALI (INDIA) ================= -->
-  <section id="nepali-india">
-    <div class="section-head">
-      <h2><span class="flag-in" aria-hidden="true">🇮🇳</span><span data-i18n="indiaTitle">Nepali (India)</span></h2>
-      <p data-i18n="indiaIntro">Same language, two homes. Nepali grew up in India too — in Darjeeling, Kalimpong (कालेबुङ), Siliguri (सिलगढी), Sikkim and Assam — and on 20 August 1992 it was recognised in the Constitution of India. Living in a different home, some words stayed the same and some became different. This section shows both, side by side.</p>
+    <div class="show-more-row"><button class="btn btn-ghost" id="wordsToggle" aria-expanded="false" aria-controls="wordGrid">Show all words</button></div>
     </div>
-    <div class="india-goal">
-      <p data-i18n="indiaGoal">Goal: at least 1,000 words. This is the first 100, corrected batch by batch by Pratyaksha. ✓ = confirmed by Pratyaksha. ? = still to be confirmed — a guess, not final. Internet lists get Indian Nepali wrong (door is दैलो, not दरवाजा; path stays बाटो; tea stays चिया), so every word here waits for Pratyaksha's correction.</p>
-      <div class="progress-box">
-        <div class="progress-label"><span id="indiaProgressText">100 of 1,000 words · first batch</span><span>10%</span></div>
-        <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:10%"></div></div>
-      </div>
-    </div>
-    <div class="india-tools">
-      <input class="search" id="indiaSearch" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Search — try “door”, “dailo” or “दैलो”" aria-label="Search Indian Nepali words" />
-    </div>
-    <div class="tabs india-filters" id="indiaCatTabs" role="group" aria-label="Word categories">
-      <button class="tab" data-india-cat="all" aria-pressed="true" data-i18n="catAll">All</button>
-      <button class="tab" data-india-cat="home" aria-pressed="false" data-i18n="catHome">Home</button>
-      <button class="tab" data-india-cat="food" aria-pressed="false" data-i18n="catFood">Food</button>
-      <button class="tab" data-india-cat="family" aria-pressed="false" data-i18n="catFamily">Family</button>
-      <button class="tab" data-india-cat="daily" aria-pressed="false" data-i18n="catDaily">Daily life</button>
-      <button class="tab" data-india-cat="verbs" aria-pressed="false" data-i18n="catVerbs">Verbs &amp; common</button>
-      <button class="tab" data-india-cat="place" aria-pressed="false" data-i18n="catPlace">Place names</button>
-    </div>
-    <div class="tabs india-filters" id="indiaKindTabs" role="group" aria-label="Same or different">
-      <button class="tab" data-india-kind="all" aria-pressed="true" data-i18n="filterAll">All words</button>
-      <button class="tab" data-india-kind="different" aria-pressed="false" data-i18n="filterDiff">Different only</button>
-      <button class="tab" data-india-kind="same" aria-pressed="false" data-i18n="filterSame">Same only</button>
-      <button class="tab" data-india-kind="confirmed" aria-pressed="false" data-i18n="filterConfirmed">✓ Confirmed only</button>
-    </div>
-    <p class="india-count" id="indiaCount" aria-live="polite"></p>
-    <div class="india-grid" id="indiaGrid"></div>
-    <p class="india-note" data-i18n="indiaNote">This list grows batch by batch — first 100 words now, at least 1,000 the goal. Words with ? are not final until Pratyaksha confirms them.</p>
   </section>
 
   <!-- ================= PRACTICE ================= -->
-  <section id="practice">
-    <div class="section-head">
-      <h2 data-i18n-html="practiceTitle">Practice <span class="newa">𑐀𑐨𑑂𑐫𑐵𑐳</span></h2>
-      <p data-i18n="practiceIntro">A quick quiz to test your eyes, and tracing to teach your hand.</p>
+  <section id="practice" class="accordion-section">
+    <div class="section-head accordion-head">
+      <h2><button class="accordion-toggle" aria-expanded="false" aria-controls="practice-body"><span data-i18n-html="practiceTitle">Practice <span class="newa">𑐀𑐨𑑂𑐫𑐵𑐳</span></span><span class="accordion-chevron" aria-hidden="true">⌄</span></button></h2>
     </div>
+    <div class="accordion-body" id="practice-body" hidden>
+      <p class="section-intro" data-i18n="practiceIntro">A quick quiz to test your eyes, and tracing to teach your hand.</p>
     <div class="two-col">
       <div class="panel">
         <h3 data-i18n="quizTitle">Letter quiz</h3>
@@ -975,17 +1043,19 @@
         </div>
       </div>
     </div>
+    </div>
   </section>
 
   <!-- ================= ENGLISH TRANSLATION + ROMAN TRANSLITERATION ================= -->
-  <section id="transliterate">
-    <div class="section-head">
-      <h2 data-i18n-html="translitTitle">English → Nepali <span class="newa">𑐣𑐾𑐥𑐵𑐮</span></h2>
-      <p data-i18n-html="translitIntro">Type English words or sentences — <strong>water, friend, good morning, I love my mother tongue</strong> —
+  <section id="transliterate" class="accordion-section">
+    <div class="section-head accordion-head">
+      <h2><button class="accordion-toggle" aria-expanded="false" aria-controls="transliterate-body"><span data-i18n-html="translitTitle">English → Nepali <span class="newa">𑐣𑐾𑐥𑐵𑐮</span></span><span class="accordion-chevron" aria-hidden="true">⌄</span></button></h2>
+    </div>
+    <div class="accordion-body" id="transliterate-body" hidden>
+      <p class="section-intro" data-i18n-html="translitIntro">Type English words or sentences — <strong>water, friend, good morning, I love my mother tongue</strong> —
         and read the Nepali translation in <strong>Devanagari and Newa script, both at once</strong>.
         <strong>Any English word or sentence works — online translation is unlimited</strong>, and the built-in dictionary answers instantly.
         Word suggestions appear while you type. Roman Nepali (<strong>namaste, mero naam</strong>) also works — tap its button below.</p>
-    </div>
     <div class="converter">
       <div class="translit-modes" id="translitModes" role="group" aria-label="Translation mode">
         <button class="mode-btn" id="modeEnglish" data-translit-mode="english" aria-pressed="true" data-i18n="modeEnglish">English → Nepali</button>
@@ -1046,14 +1116,16 @@
       <p class="translit-note"><span class="copy-note" id="translitCopyNote" aria-live="polite"></span>
         <span id="translitNote">Any English word or sentence can be translated online — unlimited words. The built-in dictionary answers instantly while the online translation loads, and keeps working without internet.</span></p>
     </div>
+    </div>
   </section>
 
   <!-- ================= CONVERTER ================= -->
-  <section id="converter">
-    <div class="section-head">
-      <h2 data-i18n-html="convTitle">Converter <span class="newa">𑐧𑐡𑐮𑑂𑐣𑐸𑐴𑑀𑐳𑑂</span></h2>
-      <p data-i18n="convIntro">Type Nepali in Devanagari and read it in Newa script — or the other way round. Your name, your village, a whole poem: try anything.</p>
+  <section id="converter" class="accordion-section">
+    <div class="section-head accordion-head">
+      <h2><button class="accordion-toggle" aria-expanded="false" aria-controls="converter-body"><span data-i18n-html="convTitle">Converter <span class="newa">𑐧𑐡𑐮𑑂𑐣𑐸𑐴𑑀𑐳𑑂</span></span><span class="accordion-chevron" aria-hidden="true">⌄</span></button></h2>
     </div>
+    <div class="accordion-body" id="converter-body" hidden>
+      <p class="section-intro" data-i18n="convIntro">Type Nepali in Devanagari and read it in Newa script — or the other way round. Your name, your village, a whole poem: try anything.</p>
     <div class="converter">
       <div class="conv-dir" id="convDir" role="group" aria-label="Conversion direction">
         <button class="tab" id="dirToNewa" aria-pressed="true" data-i18n-html="dirToNewa">Devanagari → <span class="newa">𑐣𑐾𑐥𑐵𑐮</span> Newa</button>
@@ -1082,14 +1154,55 @@
         <span class="copy-note" id="copyNote" aria-live="polite"></span>
       </div>
     </div>
+    </div>
+  </section>
+
+  <!-- ================= NEPALI (INDIA) ================= -->
+  <section id="nepali-india" class="accordion-section">
+    <div class="section-head accordion-head">
+      <h2><button class="accordion-toggle" aria-expanded="false" aria-controls="nepali-india-body"><span><span class="flag-in" aria-hidden="true">🇮🇳</span><span data-i18n="indiaTitle">Nepali (India)</span></span><span class="accordion-chevron" aria-hidden="true">⌄</span></button></h2>
+    </div>
+    <div class="accordion-body" id="nepali-india-body" hidden>
+      <p class="section-intro" data-i18n="indiaIntro">Same language, two homes. Nepali grew up in India too — in Darjeeling, Kalimpong (कालेबुङ), Siliguri (सिलगढी), Sikkim and Assam — and on 20 August 1992 it was recognised in the Constitution of India. Living in a different home, some words stayed the same and some became different. This section shows both, side by side.</p>
+    <div class="india-goal">
+      <p data-i18n="indiaGoal">Goal: at least 1,000 words. This is the first 100, corrected batch by batch by Pratyaksha. ✓ = confirmed by Pratyaksha. ? = still to be confirmed — a guess, not final. Internet lists get Indian Nepali wrong (door is दैलो, not दरवाजा; path stays बाटो; tea stays चिया), so every word here waits for Pratyaksha's correction.</p>
+      <div class="progress-box">
+        <div class="progress-label"><span id="indiaProgressText">100 of 1,000 words · first batch</span><span>10%</span></div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:10%"></div></div>
+      </div>
+    </div>
+    <div class="india-tools">
+      <input class="search" id="indiaSearch" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Search — try “door”, “dailo” or “दैलो”" aria-label="Search Indian Nepali words" />
+    </div>
+    <div class="tabs india-filters" id="indiaCatTabs" role="group" aria-label="Word categories">
+      <button class="tab" data-india-cat="all" aria-pressed="true" data-i18n="catAll">All</button>
+      <button class="tab" data-india-cat="home" aria-pressed="false" data-i18n="catHome">Home</button>
+      <button class="tab" data-india-cat="food" aria-pressed="false" data-i18n="catFood">Food</button>
+      <button class="tab" data-india-cat="family" aria-pressed="false" data-i18n="catFamily">Family</button>
+      <button class="tab" data-india-cat="daily" aria-pressed="false" data-i18n="catDaily">Daily life</button>
+      <button class="tab" data-india-cat="verbs" aria-pressed="false" data-i18n="catVerbs">Verbs &amp; common</button>
+      <button class="tab" data-india-cat="place" aria-pressed="false" data-i18n="catPlace">Place names</button>
+    </div>
+    <div class="tabs india-filters" id="indiaKindTabs" role="group" aria-label="Same or different">
+      <button class="tab" data-india-kind="all" aria-pressed="true" data-i18n="filterAll">All words</button>
+      <button class="tab" data-india-kind="different" aria-pressed="false" data-i18n="filterDiff">Different only</button>
+      <button class="tab" data-india-kind="same" aria-pressed="false" data-i18n="filterSame">Same only</button>
+      <button class="tab" data-india-kind="confirmed" aria-pressed="false" data-i18n="filterConfirmed">✓ Confirmed only</button>
+    </div>
+    <p class="india-count" id="indiaCount" aria-live="polite"></p>
+    <div class="india-grid" id="indiaGrid"></div>
+    <div class="show-more-row"><button class="btn btn-primary" id="indiaShowMore" hidden>Show more words</button></div>
+    <p class="india-note" data-i18n="indiaNote">This list grows batch by batch — first 100 words now, at least 1,000 the goal. Words with ? are not final until Pratyaksha confirms them.</p>
+    </div>
   </section>
 
   <!-- ================= ABOUT ================= -->
-  <section id="about">
-    <div class="section-head">
-      <h2 data-i18n="aboutTitle">About the script</h2>
-      <p data-i18n="aboutIntro">Newa script is also called Prachalit. It is the traditional script of the Newar people of the Kathmandu Valley, used for centuries in manuscripts, inscriptions and books.</p>
+  <section id="about" class="accordion-section">
+    <div class="section-head accordion-head">
+      <h2><button class="accordion-toggle" aria-expanded="false" aria-controls="about-body"><span data-i18n="aboutTitle">About the script</span><span class="accordion-chevron" aria-hidden="true">⌄</span></button></h2>
     </div>
+    <div class="accordion-body" id="about-body" hidden>
+      <p class="section-intro" data-i18n="aboutIntro">Newa script is also called Prachalit. It is the traditional script of the Newar people of the Kathmandu Valley, used for centuries in manuscripts, inscriptions and books.</p>
     <div class="about">
       <article>
         <div class="big newa">𑐀𑐎𑑂𑐲𑐬</div>
@@ -1106,6 +1219,7 @@
         <h3 data-i18n="about3Title">In Unicode since 2014</h3>
         <p data-i18n="about3Body">Newa joined Unicode in 2014 (Unicode 7.0) (block U+11400–U+1147F), so phones and computers can show it with a font like Noto Sans Newa — the free font used on this page.</p>
       </article>
+    </div>
     </div>
   </section>
 </main>
@@ -1417,6 +1531,10 @@ var STR = {
   ariaTranslitMode:{en:"Translation mode",ne:"अनुवाद तरिका",hi:"अनुवाद का प्रकार",bn:"অনুবাদের ধরন"},
   ariaConvDir:{en:"Conversion direction",ne:"रूपान्तरण दिशा",hi:"रूपांतरण की दिशा",bn:"রূপান্তরের দিক"},
   ariaWordByWord:{en:"Word by word",ne:"शब्द-शब्द",hi:"शब्द-दर-शब्द",bn:"শব্দে শব্দে"},
+  readMore:{en:"Read more",ne:"थप पढ्नुहोस्",hi:"और पढ़ें",bn:"আরও পড়ুন"},
+  showLess:{en:"Show less",ne:"कम देखाउनुहोस्",hi:"कम दिखाएँ",bn:"কম দেখান"},
+  showAllWords:{en:"Show all words",ne:"सबै शब्द देखाउनुहोस्",hi:"सभी शब्द दिखाएँ",bn:"সব শব্দ দেখান"},
+  showMoreWords:{en:"Show more words · {n} left",ne:"थप शब्द देखाउनुहोस् · {n} बाँकी",hi:"और शब्द दिखाएँ · {n} बचे हैं",bn:"আরও শব্দ দেখান · {n}টি বাকি"},
   ariaNewaOption:{en:"Newa letter option",ne:"नेवा अक्षर विकल्प",hi:"नेवा अक्षर विकल्प",bn:"নেওয়া অক্ষরের বিকল্প"},
 };
 var NOTE_NE = {
@@ -1755,6 +1873,7 @@ function applyLanguage(mode){
   document.getElementById("translitNewa").setAttribute("data-placeholder", t("phOutNewa"));
   renderWords();
   if (typeof INDIA_WORDS !== "undefined") renderIndia();
+  if (typeof updateToggleLabels === "function") updateToggleLabels();
   selectLetter(selected, false, true);
   document.getElementById("quizAsk").textContent =
     t(quizMode === "newaToSound" ? "quizAskSound" : "quizAskLetter");
@@ -1838,6 +1957,75 @@ document.addEventListener("click", function(e){
 });
 
 
+
+
+/* ============ collapsible sections: proper page length ============
+   One section open at a time. Menu and hero links open their section
+   and scroll to it; tapping an open heading closes it. Nothing is
+   removed — closed sections are one tap away. */
+var accordionSections = Array.prototype.slice.call(
+  document.querySelectorAll(".accordion-section"));
+function setSectionOpen(section, open){
+  section.classList.toggle("open", open);
+  var toggle = section.querySelector(".accordion-toggle");
+  var body = section.querySelector(".accordion-body");
+  if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  if (body) body.hidden = !open;
+}
+function openSection(id, scroll){
+  var target = document.getElementById(id);
+  if (!target || !target.classList.contains("accordion-section")) return false;
+  accordionSections.forEach(function(section){
+    setSectionOpen(section, section === target);
+  });
+  if (scroll){
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(function(){
+      target.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
+    });
+  }
+  return true;
+}
+accordionSections.forEach(function(section){
+  var toggle = section.querySelector(".accordion-toggle");
+  if (!toggle) return;
+  toggle.addEventListener("click", function(){
+    if (section.classList.contains("open")) setSectionOpen(section, false);
+    else openSection(section.id, false);
+  });
+});
+document.querySelectorAll('a[href^="#"]').forEach(function(link){
+  link.addEventListener("click", function(e){
+    var id = link.getAttribute("href").slice(1);
+    if (!openSection(id, true)) return;
+    e.preventDefault();
+    try { history.replaceState(null, "", "#" + id); } catch(err){}
+  });
+});
+/* a shared link ending in #converter, #nepali-india etc. opens that part */
+if (location.hash && location.hash.length > 1)
+  openSection(location.hash.slice(1), false);
+
+/* compact tribute + everyday-words toggles, labels in every language */
+var bhanuExpanded = false, wordsExpanded = false;
+function updateToggleLabels(){
+  document.getElementById("bhanuToggle").textContent =
+    t(bhanuExpanded ? "showLess" : "readMore");
+  document.getElementById("wordsToggle").textContent =
+    t(wordsExpanded ? "showLess" : "showAllWords");
+}
+document.getElementById("bhanuToggle").addEventListener("click", function(){
+  bhanuExpanded = !bhanuExpanded;
+  document.getElementById("bhanuMore").hidden = !bhanuExpanded;
+  this.setAttribute("aria-expanded", bhanuExpanded ? "true" : "false");
+  updateToggleLabels();
+});
+document.getElementById("wordsToggle").addEventListener("click", function(){
+  wordsExpanded = !wordsExpanded;
+  document.getElementById("wordGrid").classList.toggle("expanded", wordsExpanded);
+  this.setAttribute("aria-expanded", wordsExpanded ? "true" : "false");
+  updateToggleLabels();
+});
 
 /* ============ learn grid ============ */
 var currentCat = "vowel";
@@ -1962,7 +2150,7 @@ WORDS.forEach(function(w){
     var input = document.getElementById("convInput");
     input.value = w[0];
     runConverter();
-    document.getElementById("converter").scrollIntoView({behavior:"smooth"});
+    openSection("converter", true);
   });
   wordGrid.appendChild(b);
 });
@@ -2082,6 +2270,7 @@ var INDIA_WORDS = [
   ["place","Gangtok","","गान्तोक","gangtok",1]
 ];
 var indiaCat = "all", indiaKind = "all";
+var indiaVisibleLimit = 10; /* first 10, then Show more adds 20 */
 function indiaKindOf(w){
   if (w[0] === "place") return "place";
   return w[2] === w[3] ? "same" : "different";
@@ -2093,7 +2282,7 @@ function renderIndia(){
   document.getElementById("indiaProgressText").textContent =
     t("indiaProgress", {n: localNum(100)});
   var q = document.getElementById("indiaSearch").value.trim().toLowerCase();
-  var shown = 0;
+  var matched = [];
   gridEl.innerHTML = "";
   INDIA_WORDS.forEach(function(w, i){
     var kind = indiaKindOf(w);
@@ -2106,7 +2295,12 @@ function renderIndia(){
       var hay = (w[1] + " " + glossAll + " " + w[2] + " " + w[3] + " " + w[4]).toLowerCase();
       if (hay.indexOf(q) === -1) return;
     }
-    shown++;
+    matched.push({w:w, i:i});
+  });
+  var visible = matched.slice(0, indiaVisibleLimit);
+  var shown = visible.length;
+  visible.forEach(function(item){
+    var w = item.w, i = item.i, kind = indiaKindOf(w);
     var card = document.createElement("article");
     card.className = "india-card";
     var num = w[0] === "place" ? "" : localNum(i + 1) + ".";
@@ -2152,12 +2346,19 @@ function renderIndia(){
     gridEl.appendChild(card);
   });
   document.getElementById("indiaCount").textContent =
-    t("indiaShowing", {n: localNum(shown), total: localNum(INDIA_WORDS.length)});
+    t("indiaShowing", {n: localNum(shown), total: localNum(matched.length)});
   if (!shown){
     var none = document.createElement("p");
     none.className = "india-none";
     none.textContent = t("indiaNone");
     gridEl.appendChild(none);
+  }
+  var moreBtn = document.getElementById("indiaShowMore");
+  if (moreBtn){
+    if (shown < matched.length){
+      moreBtn.hidden = false;
+      moreBtn.textContent = t("showMoreWords", {n: localNum(matched.length - shown)});
+    } else moreBtn.hidden = true;
   }
 }
 document.querySelectorAll("[data-india-cat]").forEach(function(btn){
@@ -2167,6 +2368,7 @@ document.querySelectorAll("[data-india-cat]").forEach(function(btn){
     });
     btn.setAttribute("aria-pressed", "true");
     indiaCat = btn.getAttribute("data-india-cat");
+    indiaVisibleLimit = 10;
     renderIndia();
   });
 });
@@ -2177,10 +2379,18 @@ document.querySelectorAll("[data-india-kind]").forEach(function(btn){
     });
     btn.setAttribute("aria-pressed", "true");
     indiaKind = btn.getAttribute("data-india-kind");
+    indiaVisibleLimit = 10;
     renderIndia();
   });
 });
-document.getElementById("indiaSearch").addEventListener("input", renderIndia);
+document.getElementById("indiaSearch").addEventListener("input", function(){
+  indiaVisibleLimit = 10;
+  renderIndia();
+});
+document.getElementById("indiaShowMore").addEventListener("click", function(){
+  indiaVisibleLimit += 20;
+  renderIndia();
+});
 
 /* ============ quiz ============ */
 var quizPool = LETTERS.filter(function(l){ return l.cat === "vowel" || l.cat === "consonant"; });
@@ -2351,7 +2561,10 @@ document.getElementById("traceRandom").addEventListener("click", function(){
 });
 document.getElementById("traceBtn").addEventListener("click", function(){
   setTraceLetter(selected);
-  document.getElementById("tracePanel").scrollIntoView({behavior:"smooth", block:"center"});
+  openSection("practice", false);
+  setTimeout(function(){
+    document.getElementById("tracePanel").scrollIntoView({behavior:"smooth", block:"center"});
+  }, 60);
 });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawTrace);
 
