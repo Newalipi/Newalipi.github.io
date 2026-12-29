@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<script>
+  /* mobile menu mode from the first paint: the always-visible menu rows
+     give way to the small ☰ button in the top right corner (the main
+     script moves the menu controls into its panel) */
+  if (window.matchMedia && window.matchMedia("(max-width: 700px)").matches)
+    document.documentElement.classList.add("mobile-menu");
+</script>
 <meta name="color-scheme" id="colorSchemeMeta" content="light dark" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfc" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#10121f" />
@@ -821,9 +828,165 @@
     .learn-tools{gap:8px;margin-bottom:14px}
     footer{margin-top:28px;padding-top:18px}
   }
+
+  /* ---------- mobile proper length (≤700px) ----------
+     On a phone the first screen is a tidy index, not a long scroll:
+     compact menu, small logo + credit, compact tribute, short hero
+     with just "Try the converter" + "🇮🇳 Nepali (India)", then the
+     closed section headings and the footer. Every section starts
+     closed on mobile (see the accordion script); tapping a heading,
+     menu link or hero button opens only that section and scrolls
+     to it. Nothing is removed — the script-choice cards, hero card
+     and the other two hero buttons duplicate the section headings
+     right below, so on mobile they give way to the list. Desktop
+     is untouched. Tap targets stay ≥40px. */
+  @media (max-width:700px){
+    .wrap{
+      padding-left:max(14px,env(safe-area-inset-left,0px));
+      padding-right:max(14px,env(safe-area-inset-right,0px));
+    }
+    /* compact top menu: language two rows, Theme + Haptic one row */
+    .langbar-inner{gap:3px 8px;padding-top:max(5px,env(safe-area-inset-top,0px));padding-bottom:5px}
+    .setting{gap:1px}
+    .langbar-label b{font-size:.68rem}
+    .seg-btn{min-height:40px;font-size:.78rem;padding:3px 2px}
+    /* small logo + credit */
+    .logo-bar{padding:7px 14px 0}
+    .logo-dev{font-size:1.32rem}.logo-newa{font-size:1.55rem}
+    .logo-word{padding-bottom:5px}
+    .logo-credit{margin-top:4px;font-size:.78rem}
+    /* compact tribute: small photo, dates, Read more closed */
+    .bhanu-wrap{padding-top:8px}
+    .bhanu-card{gap:11px;padding:11px;border-radius:16px}
+    .bhanu-photo{width:62px;border-radius:10px}
+    .bhanu-title{font-size:.68rem;padding:2px 8px;margin-bottom:4px}
+    .bhanu-text h2{font-size:1.14rem;line-height:1.25}
+    .bhanu-dates{margin-top:4px;font-size:.82rem;line-height:1.4}
+    .bhanu-text p.bhanu-body{font-size:.92rem}
+    .bhanu-toggle{margin-top:7px;min-height:44px;padding:6px 14px;font-size:.9rem}
+    /* short hero: title, one lede, two buttons side by side */
+    .hero-inner{padding-top:12px;padding-bottom:14px;gap:10px}
+    .hero h1{font-size:1.7rem}
+    .hero .lede{font-size:.94rem;line-height:1.45;margin:6px 0 10px}
+    .script-choice,.hero-card{display:none}
+    .cta-row{gap:8px}
+    .cta-row .btn-primary,.cta-row .btn:nth-child(2){display:none}
+    .cta-row .btn{min-height:44px;font-size:.92rem;padding:7px 8px}
+    /* section menu: two short rows, pinned while scrolling */
+    .nav-inner{gap:4px;padding-top:5px;padding-bottom:5px}
+    .nav a{min-height:40px;font-size:.74rem;padding:4px 2px}
+    /* tidy list of closed section headings */
+    main.wrap{padding-top:2px;padding-bottom:2px}
+    section.accordion-section{margin:8px 0;border-radius:15px;scroll-margin-top:100px}
+    .accordion-head h2{font-size:1.18rem}
+    .accordion-toggle{min-height:52px;padding:9px 14px;gap:9px}
+    .accordion-chevron{width:30px;height:30px;font-size:1.1rem}
+    .accordion-body{padding:0 12px 15px}
+    /* compact footer */
+    footer{margin-top:20px;padding-top:15px;font-size:.88rem;
+      padding-bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .footer-brand{margin-bottom:10px}
+    .footer-location{margin-top:6px;font-size:.95rem}
+    footer p{margin:7px 0}
+  }
+  /* smallest phones (360px and under): a touch tighter still */
+  @media (max-width:380px){
+    .seg-btn{font-size:.72rem}
+    #langSwitch .lang-btn{font-size:.72rem}
+    #langSwitch .lang-btn[data-lang="ne-newa"]{font-size:.62rem}
+    .nav a{font-size:.7rem}
+    .hero h1{font-size:1.55rem}
+    .bhanu-photo{width:56px}
+    .bhanu-text h2{font-size:1.05rem}
+    .bhanu-dates{font-size:.78rem}
+    .accordion-head h2{font-size:1.1rem}
+  }
+
+  /* ---------- mobile ☰ menu in the top right corner ----------
+     On mobile the language/theme/haptic rows and the section menu
+     live inside one small panel behind a ☰ button fixed at the top
+     right, so the first screen starts with the logo, not menu rows.
+     The script moves the real controls into the panel (nothing is
+     duplicated) and moves them back on wider screens, where the
+     button and panel never show and the menus stay as they were. */
+  .menu-btn,.menu-panel{display:none}
+  @media (max-width:700px){
+    html.mobile-menu .langbar,html.mobile-menu .nav{display:none}
+    .menu-btn{
+      display:inline-flex;position:fixed;z-index:60;
+      top:max(10px,env(safe-area-inset-top,0px));
+      right:max(12px,env(safe-area-inset-right,0px));
+      width:44px;height:44px;min-height:44px;padding:0;
+      align-items:center;justify-content:center;
+      border:1px solid var(--line);border-radius:13px;
+      background:var(--surface);color:var(--ink);
+      box-shadow:var(--shadow);font-size:1.3rem;line-height:1;
+    }
+    .menu-btn[aria-expanded="true"]{
+      background:var(--crimson);border-color:var(--crimson);color:var(--on-crimson);
+    }
+    .menu-panel{
+      display:block;position:fixed;z-index:59;
+      top:calc(max(10px,env(safe-area-inset-top,0px)) + 52px);
+      right:max(12px,env(safe-area-inset-right,0px));
+      width:min(348px,calc(100vw - 24px));
+      max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain;
+      background:var(--surface);border:1px solid var(--line);border-radius:18px;
+      box-shadow:var(--shadow);padding:12px;
+    }
+    .menu-panel[hidden]{display:none}
+    .menu-panel-head{
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;
+    }
+    .menu-panel-head b{font-size:1rem}
+    .menu-close{
+      width:40px;height:40px;min-height:40px;padding:0;line-height:1;font-size:1rem;
+      border:1px solid var(--line);border-radius:11px;
+      background:var(--surface-2);color:var(--ink);
+    }
+    /* the moved-in controls, sized for the panel */
+    .menu-panel .langbar-inner{
+      max-width:none;padding:0;grid-template-columns:1.65fr 1fr;
+    }
+    .menu-panel .seg-btn svg{display:none}
+    .menu-panel .nav-inner{
+      display:grid;grid-template-columns:1fr 1fr;gap:6px;
+      padding:10px 0 0;margin-top:10px;border-top:1px solid var(--line);
+    }
+    .menu-panel .nav-inner a{
+      display:inline-flex;align-items:center;justify-content:center;gap:5px;
+      min-height:44px;min-width:0;padding:6px 8px;text-align:center;
+      border:1px solid var(--line);border-radius:999px;background:var(--bg);
+      color:var(--ink);text-decoration:none;font-weight:600;
+      font-size:.88rem;line-height:1.2;
+    }
+    .menu-panel .nav-inner a.nav-india{
+      background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson);
+    }
+    /* logo stays centred and clear of the ☰ button, even at 360px */
+    .logo-bar{padding-top:12px;padding-left:64px;padding-right:64px}
+    /* no pinned menu rows any more: sections scroll up under the ☰ */
+    section.accordion-section{scroll-margin-top:58px}
+    .detail{scroll-margin-top:58px}
+  }
 </style>
 </head>
 <body>
+
+<!-- mobile only: small ☰ menu in the top right corner; its panel holds
+     the system language, theme, haptic and section links (moved in by
+     the script on mobile, back to their usual rows on wider screens) -->
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Menu">
+  <span id="menuBtnIcon" aria-hidden="true">☰</span>
+</button>
+<div class="menu-panel" id="menuPanel" role="dialog" aria-label="Menu" hidden>
+  <div class="menu-panel-head">
+    <b data-i18n="menuTitle">Menu</b>
+    <button class="menu-close" id="menuClose" aria-label="Close">✕</button>
+  </div>
+  <div id="menuSettings"></div>
+  <div id="menuSections"></div>
+</div>
 
 <div class="langbar">
   <div class="wrap langbar-inner">
@@ -1380,6 +1543,8 @@ function toNewa(text){ return convert(text, DEV_TO_NEWA); }
 var currentLang = "en"; /* "en" | "ne" | "ne-newa" | "hi" | "bn" */
 var STR = {
   docTitle:{en:"Learn Newa Letters — Nepali in Newa Script",ne:"नेवा अक्षर सिक्नुहोस् — नेपाली नेवा लिपिमा",hi:"नेवा अक्षर सीखें — नेवा लिपि में नेपाली",bn:"নেওয়া অক্ষর শিখুন — নেওয়া লিপিতে নেপালি"},
+  menuTitle:{en:"Menu",ne:"मेनु",hi:"मेनू",bn:"মেনু"},
+  closeMenu:{en:"Close",ne:"बन्द गर्नुहोस्",hi:"बंद करें",bn:"বন্ধ করুন"},
   sysLang:{en:"System language",ne:"प्रणालीको भाषा",hi:"सिस्टम भाषा",bn:"সিস্টেমের ভাষা"},
   theme:{en:"Theme",ne:"थिम",hi:"थीम",bn:"থিম"},
   themeSystem:{en:"System",ne:"प्रणाली",hi:"सिस्टम",bn:"সিস্টেম"},
@@ -1874,6 +2039,7 @@ function applyLanguage(mode){
   renderWords();
   if (typeof INDIA_WORDS !== "undefined") renderIndia();
   if (typeof updateToggleLabels === "function") updateToggleLabels();
+  if (typeof updateMenuLabels === "function") updateMenuLabels();
   selectLetter(selected, false, true);
   document.getElementById("quizAsk").textContent =
     t(quizMode === "newaToSound" ? "quizAskSound" : "quizAskLetter");
@@ -1959,10 +2125,80 @@ document.addEventListener("click", function(e){
 
 
 
+/* ============ mobile ☰ menu (top right corner) ============
+   On mobile the language/theme/haptic controls and the section
+   links move into the ☰ panel — the same elements, so every
+   handler, label and pressed state keeps working — and the
+   always-visible menu rows disappear, shortening the first screen.
+   On wider screens they move back and the ☰ never shows. Tapping
+   ☰/✕, tapping outside, or Escape closes the panel; choosing a
+   section link closes it and opens that section; language, theme
+   and haptic choices keep it open so the change is visible.
+   Haptic tap comes from the delegated listener above. */
+var menuBtn = document.getElementById("menuBtn");
+var menuPanel = document.getElementById("menuPanel");
+var menuOpen = false;
+function updateMenuLabels(){
+  menuBtn.setAttribute("aria-label", t(menuOpen ? "closeMenu" : "menuTitle"));
+  menuPanel.setAttribute("aria-label", t("menuTitle"));
+  document.getElementById("menuClose").setAttribute("aria-label", t("closeMenu"));
+}
+function setMenuOpen(open, focusBtn){
+  menuOpen = open;
+  menuPanel.hidden = !open;
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  document.getElementById("menuBtnIcon").textContent = open ? "✕" : "☰";
+  updateMenuLabels();
+  if (!open && focusBtn) menuBtn.focus();
+}
+menuBtn.addEventListener("click", function(){ setMenuOpen(!menuOpen, false); });
+document.getElementById("menuClose").addEventListener("click", function(){
+  setMenuOpen(false, true);
+});
+document.addEventListener("click", function(e){
+  if (!menuOpen) return;
+  if (menuPanel.contains(e.target) || menuBtn.contains(e.target)) return;
+  setMenuOpen(false, false);
+});
+document.addEventListener("keydown", function(e){
+  if (menuOpen && e.key === "Escape") setMenuOpen(false, true);
+});
+/* section links inside the panel close it; the accordion link
+   handler below opens the chosen section and scrolls to it */
+document.querySelectorAll("#mainNav a[href^=\"#\"]").forEach(function(link){
+  link.addEventListener("click", function(){
+    if (menuOpen) setMenuOpen(false, false);
+  });
+});
+var menuMq = window.matchMedia("(max-width: 700px)");
+var langbarEl = document.querySelector(".langbar");
+var langbarInner = document.querySelector(".langbar-inner");
+var navEl = document.getElementById("mainNav");
+var navInner = document.querySelector(".nav-inner");
+function placeMenus(){
+  if (menuMq.matches){
+    document.documentElement.classList.add("mobile-menu");
+    document.getElementById("menuSettings").appendChild(langbarInner);
+    document.getElementById("menuSections").appendChild(navInner);
+  } else {
+    document.documentElement.classList.remove("mobile-menu");
+    if (menuOpen) setMenuOpen(false, false);
+    langbarEl.appendChild(langbarInner);
+    navEl.appendChild(navInner);
+  }
+}
+placeMenus();
+if (menuMq.addEventListener) menuMq.addEventListener("change", placeMenus);
+else if (menuMq.addListener) menuMq.addListener(placeMenus);
+
 /* ============ collapsible sections: proper page length ============
    One section open at a time. Menu and hero links open their section
    and scroll to it; tapping an open heading closes it. Nothing is
-   removed — closed sections are one tap away. */
+   removed — closed sections are one tap away. On mobile (≤700px)
+   every section starts closed, Letters included, so the first
+   screen is the tidy heading list; on wider screens Letters starts
+   open as before. A shared link ending in #converter etc. opens
+   that section on any screen. */
 var accordionSections = Array.prototype.slice.call(
   document.querySelectorAll(".accordion-section"));
 function setSectionOpen(section, open){
@@ -1991,7 +2227,10 @@ accordionSections.forEach(function(section){
   if (!toggle) return;
   toggle.addEventListener("click", function(){
     if (section.classList.contains("open")) setSectionOpen(section, false);
-    else openSection(section.id, false);
+    /* on mobile, opening a heading also scrolls it to the top,
+       clear of the pinned menu, like the menu/hero links do */
+    else openSection(section.id,
+      window.matchMedia("(max-width: 700px)").matches);
   });
 });
 document.querySelectorAll('a[href^="#"]').forEach(function(link){
@@ -2002,9 +2241,15 @@ document.querySelectorAll('a[href^="#"]').forEach(function(link){
     try { history.replaceState(null, "", "#" + id); } catch(err){}
   });
 });
-/* a shared link ending in #converter, #nepali-india etc. opens that part */
+/* a shared link ending in #converter, #nepali-india etc. opens that part;
+   otherwise mobile starts with every section closed (short first screen),
+   while wider screens keep Letters open */
 if (location.hash && location.hash.length > 1)
   openSection(location.hash.slice(1), false);
+else if (window.matchMedia("(max-width: 700px)").matches)
+  accordionSections.forEach(function(section){
+    setSectionOpen(section, false);
+  });
 
 /* compact tribute + everyday-words toggles, labels in every language */
 var bhanuExpanded = false, wordsExpanded = false;
