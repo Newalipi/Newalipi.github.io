@@ -1,12 +1,17 @@
-# Newa Lipi — Learn Newa Letters
+# Newa Lipi — English to Nepali & Nepal Lipi Translator
 
-नेपाली भाषा, नेवा लिपिमा। Nepali language in Newa (Prachalit) script.
+Created by Pratyaksha — Siliguri, Darjeeling, India.
+
+नेपाली भाषा, नेवा लिपिमा। Nepali language in Newa (Prachalit / Nepal Lipi) script.
 
 Live website: https://newalipi.github.io
 
-- Learn Newa letters with Devanagari partners and example words
-- Everyday words, letter quiz, tracing practice
-- Type in English, read in Nepali — Devanagari and Newa script, with word suggestions
-- System language: English / नेपाली देवनागरी झ / Nepali in Newa script
+Pratyaksha created Newa Lipi to teach Nepali in Newa script, help people translate English to Nepali and English to Nepal Lipi, and preserve Indian Nepali language.
 
-Open source. Fonts: Noto Sans Newa and Nepali Jha Always (Martel-derived), SIL Open Font License.
+- English to Nepali translation in Devanagari and Newa script
+- Roman Nepali transliteration with word suggestions
+- Learn Newa letters, everyday words, letter quiz, tracing practice
+- Nepali (India): how Indian Nepali differs from Nepal's Nepali
+- System language: English / नेपाली / Nepali in Newa script / हिन्दी / বাংলা
+
+Created by Pratyaksha. Open source. Fonts: Noto Sans Newa and Nepali Jha Always (Martel-derived), SIL Open Font License.

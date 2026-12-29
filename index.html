@@ -21,8 +21,11 @@
 <link rel="icon" href="data:," />
 <title>English to Nepali &amp; Nepal Lipi (Newa Script) Translator | Newa Lipi — Learn Newa Letters</title>
 <meta name="description" content="Free English to Nepali translator and English to Nepal Lipi (Newa/Prachalit script) converter: Roman Nepali transliteration into Devanagari and Newa script, Indian Nepali (India) words, and learn Newa letters with quiz and tracing practice. Created by Pratyaksha, Siliguri, Darjeeling." />
-<meta name="keywords" content="English to Nepali translator, English to Nepal Lipi, Nepal Lipi translator, Newa script, Prachalit script, Nepali in Newa script, Roman Nepali transliteration, Devanagari to Newa converter, Newa to Devanagari, learn Newa letters, Indian Nepali, Nepali India, learn Nepali online, Nepali translator free" />
+<meta name="keywords" content="Pratyaksha, Created by Pratyaksha, Newa Lipi by Pratyaksha, English to Nepali translator, English to Nepal Lipi, Nepal Lipi translator, Newa script, Prachalit script, Nepali in Newa script, Roman Nepali transliteration, Devanagari to Newa converter, Newa to Devanagari, learn Newa letters, Indian Nepali, Nepali India, learn Nepali online, Nepali translator free" />
 <meta name="author" content="Pratyaksha" />
+<meta name="creator" content="Pratyaksha" />
+<meta name="publisher" content="Pratyaksha" />
+<link rel="author" href="https://github.com/Newalipi" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <link rel="canonical" href="https://newalipi.github.io/" />
 <meta property="og:type" content="website" />
@@ -43,14 +46,58 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "Person",
+      "@id": "https://newalipi.github.io/#pratyaksha",
+      "name": "Pratyaksha",
+      "url": "https://newalipi.github.io/",
+      "sameAs": [
+        "https://github.com/Newalipi"
+      ],
+      "description": "Pratyaksha created Newa Lipi in Siliguri, Darjeeling to teach Nepali in Newa (Nepal Lipi) script and preserve Indian Nepali language.",
+      "knowsAbout": [
+        "Nepali language",
+        "Newa script",
+        "Nepal Lipi",
+        "Indian Nepali",
+        "Google Ads"
+      ],
+      "knowsLanguage": [
+        "en",
+        "ne",
+        "hi",
+        "bn"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Siliguri, Darjeeling",
+        "addressCountry": "IN"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://newalipi.github.io/#website"
+      }
+    },
+    {
       "@type": "WebSite",
       "@id": "https://newalipi.github.io/#website",
       "url": "https://newalipi.github.io/",
       "name": "Newa Lipi — Learn Newa Letters",
       "alternateName": "English to Nepali & Nepal Lipi (Newa Script) Translator",
-      "description": "Free English to Nepali translator and English to Nepal Lipi (Newa/Prachalit script) converter with Roman Nepali transliteration into Devanagari and Newa script, Indian Nepali (India) words, and Newa letter learning with quiz and tracing practice.",
-      "inLanguage": ["en", "ne", "hi", "bn"],
-      "author": { "@type": "Person", "name": "Pratyaksha" }
+      "description": "Free English to Nepali translator and English to Nepal Lipi (Newa/Prachalit script) converter with Roman Nepali transliteration into Devanagari and Newa script, Indian Nepali (India) words, and Newa letter learning with quiz and tracing practice. Created by Pratyaksha, Siliguri, Darjeeling.",
+      "inLanguage": [
+        "en",
+        "ne",
+        "hi",
+        "bn"
+      ],
+      "author": {
+        "@id": "https://newalipi.github.io/#pratyaksha"
+      },
+      "creator": {
+        "@id": "https://newalipi.github.io/#pratyaksha"
+      },
+      "publisher": {
+        "@id": "https://newalipi.github.io/#pratyaksha"
+      }
     },
     {
       "@type": "WebApplication",
@@ -61,9 +108,23 @@
       "operatingSystem": "Any (web browser)",
       "browserRequirements": "Requires JavaScript",
       "description": "Free English to Nepali translator and English to Nepal Lipi (Newa/Prachalit script) converter: Roman Nepali transliteration into Devanagari and Newa script, Indian Nepali (India) words, and learn Newa letters with quiz and tracing practice. Created by Pratyaksha, Siliguri, Darjeeling.",
-      "inLanguage": ["en", "ne", "hi", "bn"],
-      "author": { "@type": "Person", "name": "Pratyaksha" },
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+      "inLanguage": [
+        "en",
+        "ne",
+        "hi",
+        "bn"
+      ],
+      "author": {
+        "@id": "https://newalipi.github.io/#pratyaksha"
+      },
+      "creator": {
+        "@id": "https://newalipi.github.io/#pratyaksha"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      }
     }
   ]
 }
@@ -597,6 +658,14 @@
   .about h3{font-size:1.15rem;margin-bottom:8px}
   .about p{color:var(--muted);margin:0;font-size:.98rem}
   .about .big{font-size:2.2rem;color:var(--navy);line-height:1.4}
+  /* creator card at the top of About: "Created by Pratyaksha" always
+     stays in English; the bio line below it follows the system language */
+  .creator-card{background:var(--gold-soft);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 16px}
+  .creator-card h3{font-size:1.3rem;font-weight:800;margin:0 0 8px;font-family:"Baloo 2","Noto Sans Devanagari",system-ui,sans-serif}
+  .creator-card p{color:var(--muted);margin:0;font-size:1rem;max-width:44rem}
+  .creator-card a{color:var(--crimson);font-weight:700}
+  .footer-credit{margin:10px 0 0;font-size:1rem;color:var(--ink);font-family:"Noto Sans Devanagari","Baloo 2",system-ui,sans-serif}
+  .footer-credit strong{color:var(--logo-newa)}
 
   footer{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:.95rem}
   footer .newa{color:var(--navy);font-size:1.2rem}
@@ -1085,7 +1154,7 @@
 </div>
 
 <div class="logo-bar">
-  <div class="site-logo" role="img" aria-label="नेपाली">
+  <div class="site-logo" role="img" aria-label="नेपाली — Newa Lipi, created by Pratyaksha" title="Newa Lipi — created by Pratyaksha">
     <span class="logo-word" aria-hidden="true"><span class="logo-dev" lang="ne">ने</span><span class="logo-newa" lang="ne-Newa">𑐥𑐵𑐮𑐷</span></span>
   </div>
   <!-- credit stays in English in every system language -->
@@ -1413,6 +1482,11 @@
     </div>
     <div class="accordion-body" id="about-body" hidden>
       <p class="section-intro" data-i18n="aboutIntro">Newa script is also called Prachalit. It is the traditional script of the Newar people of the Kathmandu Valley, used for centuries in manuscripts, inscriptions and books.</p>
+    <article class="creator-card">
+      <h3 lang="en">Created by Pratyaksha</h3>
+      <p><span data-i18n="creatorBio">Pratyaksha created Newa Lipi in Siliguri, Darjeeling to teach Nepali in Newa (Nepal Lipi) script and preserve Indian Nepali language.</span>
+      <a href="https://github.com/Newalipi" rel="author noopener" target="_blank" lang="en">Pratyaksha on GitHub</a></p>
+    </article>
     <div class="about">
       <article>
         <div class="big newa">𑐀𑐎𑑂𑐲𑐬</div>
@@ -1437,10 +1511,11 @@
 <footer>
   <div class="wrap">
     <div class="footer-brand">
-      <div class="site-logo" role="img" aria-label="नेपाली">
+      <div class="site-logo" role="img" aria-label="नेपाली — Newa Lipi, created by Pratyaksha" title="Newa Lipi — created by Pratyaksha">
         <span class="logo-word" aria-hidden="true"><span class="logo-dev" lang="ne">ने</span><span class="logo-newa" lang="ne-Newa">𑐥𑐵𑐮𑐷</span></span>
       </div>
       <p class="footer-location" data-i18n="footerLocation">सिलगढी, दार्जिलिङ · Siliguri, Darjeeling</p>
+      <p class="footer-credit" lang="en">Created by <strong>Pratyaksha</strong> · Newa Lipi</p>
     </div>
     <p data-i18n-html="footer1"><span class="newa">𑐩𑐵𑐟𑐺𑐨𑐵𑐲𑐵 𑐧𑐔𑐵𑐍𑑄</span> · मातृभाषा बचाऔं — save the mother tongue.</p>
     <p data-i18n-html="footer2">Letters shown in Noto Sans Newa, a free open-source font (SIL Open Font License). Letter shapes follow the Unicode Newa block.</p>
@@ -1702,6 +1777,7 @@ var STR = {
   copyResult:{en:"Copy result",ne:"नतिजा कपी गर्नुहोस्",hi:"परिणाम कॉपी करें",bn:"ফলাফল কপি করুন"},
   aboutTitle:{en:"About the script",ne:"लिपिबारे",hi:"लिपि के बारे में",bn:"লিপি সম্পর্কে"},
   aboutIntro:{en:"Newa script is also called Prachalit. It is the traditional script of the Newar people of the Kathmandu Valley, used for centuries in manuscripts, inscriptions and books.",ne:"नेवा लिपिलाई प्रचलित पनि भनिन्छ। यो काठमाडौं उपत्यकाका नेवार समुदायको परम्परागत लिपि हो, शताब्दीयौँदेखि हस्तलिखित ग्रन्थ, शिलालेख र किताबमा प्रयोग भएको।",hi:"नेवा लिपि को प्रचलित भी कहते हैं। यह काठमांडू घाटी के नेवार समुदाय की पारंपरिक लिपि है, जो सदियों से हस्तलिखित ग्रंथों, शिलालेखों और किताबों में उपयोग होती आई है।",bn:"নেওয়া লিপিকে প্রচলিতও বলা হয়। এটি কাঠমান্ডু উপত্যকার নেওয়ার সম্প্রদায়ের ঐতিহ্যবাহী লিপি, শতাব্দীর পর শতাব্দী ধরে পাণ্ডুলিপি, শিলালিপি ও বইয়ে ব্যবহৃত হয়ে আসছে।"},
+  creatorBio:{en:"Pratyaksha created Newa Lipi in Siliguri, Darjeeling to teach Nepali in Newa (Nepal Lipi) script and preserve Indian Nepali language.",ne:"प्रत्यक्षाले सिलगढी, दार्जिलिङबाट नेवा (नेपाल लिपि) लिपिमा नेपाली सिकाउन र भारतीय नेपाली भाषा बचाउन नेवा लिपि वेबसाइट बनाउनुभएको हो।",hi:"प्रत्यक्षा ने सिलीगुड़ी, दार्जिलिंग से नेवा (नेपाल लिपि) लिपि में नेपाली सिखाने और भारतीय नेपाली भाषा बचाने के लिए नेवा लिपि वेबसाइट बनाई है।",bn:"প্রত্যক্ষা শিলিগুড়ি, দার্জিলিং থেকে নেওয়া (নেপাল লিপি) লিপিতে নেপালি শেখাতে ও ভারতীয় নেপালি ভাষা বাঁচাতে নেওয়া লিপি ওয়েবসাইট তৈরি করেছেন।"},
   about1Title:{en:"One sound, one letter",ne:"एउटा आवाज, एउटा अक्षर",hi:"एक ध्वनि, एक अक्षर",bn:"একটি ধ্বনি, একটি অক্ষর"},
   about1Body:{en:"Newa works like Devanagari: consonants carry a small “a”, vowel signs (मात्रा) change the sound, and the halanta 𑑂 joins letters together — क् + ष = क्ष.",ne:"नेवा देवनागरीझैँ चल्छ: व्यञ्जनमा सानो “अ” हुन्छ, मात्राले आवाज बदल्छ, र हलन्त 𑑂 ले अक्षर जोड्छ — क् + ष = क्ष।",hi:"नेवा देवनागरी की तरह चलती है: व्यंजनों में छोटा “अ” होता है, मात्रा ध्वनि बदलती है, और हलन्त 𑑂 अक्षरों को जोड़ता है — क् + ष = क्ष।",bn:"নেওয়া দেবনাগরীর মতোই চলে: ব্যঞ্জনে ছোট “অ” থাকে, মাত্রা (मात्रा) ধ্বনি বদলায়, আর হলন্ত 𑑂 অক্ষর জোড়ে — क् + ष = क्ष।"},
   about2Title:{en:"Nepali, two scripts",ne:"नेपाली, दुई लिपि",hi:"नेपाली, दो लिपियाँ",bn:"নেপালি, দুটি লিপি"},
