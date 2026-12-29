@@ -218,6 +218,8 @@
   }
   .btn-primary{background:var(--crimson);color:var(--on-crimson)}
   .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  /* Nepali (India) sits right beside "Try the converter" in the hero */
+  .btn-india{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson)}
   .btn:hover{transform:translateY(-1px)}
 
   .hero-card{
@@ -244,6 +246,8 @@
     border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:.98rem;
   }
   .nav a:hover{border-color:var(--crimson);color:var(--crimson)}
+  /* Nepali (India) sits right beside Converter in the menu */
+  .nav a.nav-india{background:var(--crimson-soft);border-color:var(--crimson);color:var(--crimson)}
 
   section{padding:52px 0 8px;scroll-margin-top:72px}
   .section-head{max-width:44rem;margin-bottom:24px}
@@ -486,8 +490,11 @@
     .script-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 20px}
     .script-choice div{padding:10px 12px;min-width:0}
     .script-choice .word{font-size:1.55rem}
-    .cta-row{flex-direction:column;gap:10px}
-    .cta-row .btn{justify-content:center;min-height:52px;font-size:1.05rem}
+    /* hero buttons: Start and English → Nepali full width, then
+       "Try the converter" and "Nepali (India)" side by side */
+    .cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .cta-row .btn{justify-content:center;text-align:center;min-height:52px;font-size:1.05rem;line-height:1.25;padding:10px 12px;min-width:0}
+    .cta-row .btn-primary,.cta-row .btn:nth-child(2){grid-column:1/-1}
     .hero-card{padding:20px 16px;border-radius:20px}
     .hero-card .big{font-size:clamp(2.9rem,15vw,4rem)}
     .breakdown span{padding:6px 12px}
@@ -558,7 +565,7 @@
     .hero h1{font-size:2.3rem}
     .hero-card{padding:16px}
     .hero-card .big{font-size:3rem}
-    .cta-row{flex-direction:row}
+    .cta-row{display:flex;flex-direction:row;flex-wrap:wrap}
     .cta-row .btn{flex:1 1 auto;min-height:48px}
     .nav-inner{display:flex;flex-wrap:nowrap}
     .nav a{flex:1 1 0}
@@ -674,6 +681,7 @@
         <a class="btn btn-primary" href="#learn" data-i18n="ctaStart">Start with the letters</a>
         <a class="btn btn-ghost" href="#transliterate" data-i18n="ctaTranslit">English → Nepali</a>
         <a class="btn btn-ghost" href="#converter" data-i18n="ctaConverter">Try the converter</a>
+        <a class="btn btn-ghost btn-india" href="#nepali-india" data-i18n="navIndia">Nepali (India)</a>
       </div>
     </div>
     <div class="hero-card">
@@ -694,10 +702,10 @@
   <div class="wrap nav-inner">
     <a href="#learn" data-i18n-html="navLetters">Letters <span class="newa">𑐀𑐎</span></a>
     <a href="#words" data-i18n="navWords">Everyday words</a>
-    <a href="#nepali-india" data-i18n="navIndia">Nepali (India)</a>
     <a href="#practice" data-i18n-html="navPractice">Quiz &amp; tracing</a>
     <a href="#transliterate" data-i18n="navTranslit">English → Nepali</a>
     <a href="#converter" data-i18n="navConverter">Converter</a>
+    <a class="nav-india" href="#nepali-india" data-i18n="navIndia">Nepali (India)</a>
     <a href="#about" data-i18n="navAbout">About the script</a>
   </div>
 </nav>
