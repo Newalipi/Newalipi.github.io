@@ -184,10 +184,12 @@
     font-family:"Noto Sans Newa",sans-serif;
     font-size:2.15rem;color:var(--logo-newa);
   }
-  /* creator credit: one small quiet line under the top logo */
+  /* creator credit: one small quiet line under the top logo;
+     always English, so its font is pinned against the page-language fonts */
   .logo-credit{
     margin:9px 0 0;font-size:.88rem;line-height:1.4;
     letter-spacing:.05em;color:var(--muted);
+    font-family:"Noto Sans Devanagari","Baloo 2",system-ui,-apple-system,sans-serif;
   }
   .logo-credit strong{color:var(--logo-newa);font-weight:700}
 
@@ -607,7 +609,8 @@
   <div class="site-logo" role="img" aria-label="नेपाली">
     <span class="logo-word" aria-hidden="true"><span class="logo-dev" lang="ne">ने</span><span class="logo-newa" lang="ne-Newa">𑐥𑐵𑐮𑐷</span></span>
   </div>
-  <p class="logo-credit" data-i18n-html="createdBy">Created by <strong>Pratyaksha</strong></p>
+  <!-- credit stays in English in every system language -->
+  <p class="logo-credit" lang="en">Created by <strong>Pratyaksha</strong></p>
 </div>
 
 <header class="hero">
@@ -1106,7 +1109,6 @@ var STR = {
   about2Body:{en:"Nepali is usually written in Devanagari, but the same words can be written in Newa script: नेपाल भाषा, letter for letter. A language can live in more than one script.",ne:"नेपाली प्रायः देवनागरीमा लेखिन्छ, तर उही शब्द नेवा लिपिमा पनि लेख्न सकिन्छ: नेपाल भाषा, अक्षर-अक्षर मिलाएर। एउटा भाषा एकभन्दा बढी लिपिमा बाँच्न सक्छ।"},
   about3Title:{en:"In Unicode since 2014",ne:"सन् २०१४ देखि युनिकोडमा"},
   about3Body:{en:"Newa joined Unicode in 2014 (Unicode 7.0) (block U+11400–U+1147F), so phones and computers can show it with a font like Noto Sans Newa — the free font used on this page.",ne:"नेवा सन् २०१४ मा युनिकोडमा आयो (युनिकोड ७.०, खण्ड U+11400–U+1147F), त्यसैले फोन र कम्प्युटरले नोटो सान्स नेवाजस्तो फन्टले यसलाई देखाउन सक्छन् — यस पृष्ठमा प्रयोग भएको निःशुल्क फन्ट।"},
-  createdBy:{en:'Created by <strong>Pratyaksha</strong>',ne:'<strong>प्रत्यक्ष</strong>द्वारा निर्मित'},
   footerLocation:{en:"सिलगढी, दार्जिलिङ · Siliguri, Darjeeling",ne:"सिलगढी, दार्जिलिङ"},
   footer1:{en:'<span class="newa">𑐩𑐵𑐟𑐺𑐨𑐵𑐲𑐵 𑐧𑐔𑐵𑐍𑑄</span> · मातृभाषा बचाऔं — save the mother tongue.',ne:'<span class="newa">𑐩𑐵𑐟𑐺𑐨𑐵𑐲𑐵 𑐧𑐔𑐵𑐍𑑄</span> · मातृभाषा बचाऔं।'},
   footer2:{en:'Letters shown in Noto Sans Newa, a free open-source font (SIL Open Font License). Devanagari is shown in the Nepali Jha Always font, so <span class="dev-word">झ</span> always has its Nepali shape. Letter shapes follow the Unicode Newa block.',ne:"अक्षरहरू निःशुल्क खुला फन्ट नोटो सान्स नेवामा देखाइएका छन्। देवनागरी नेपाली झ सधैँ फन्टमा छ, त्यसैले झ सधैँ नेपाली रूपमा देखिन्छ। अक्षरका आकार युनिकोड नेवा खण्डअनुसार छन्।"},
