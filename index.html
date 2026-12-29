@@ -13,7 +13,7 @@
 <meta name="format-detection" content="telephone=no" />
 <link rel="icon" href="data:," />
 <title>Learn Newa Letters — Nepali in Newa Script</title>
-<meta name="description" content="Learn to read Nepali in Newa (Prachalit) script: vowels, consonants, vowel signs, numbers, everyday words, a quiz, tracing practice, a Devanagari–Newa converter, English-to-Nepali translation and Roman Nepali transliteration into Devanagari and Newa script, with word suggestions while you type." />
+<meta name="description" content="Learn to read Nepali in Newa (Prachalit) script: vowels, consonants, vowel signs, numbers, everyday words, a quiz, tracing practice, a Devanagari–Newa converter, unlimited online English-to-Nepali translation and Roman Nepali transliteration into Devanagari and Newa script, with word suggestions while you type." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -380,6 +380,15 @@
     font-size:1.35rem;line-height:1.55;background:var(--bg);color:var(--ink);resize:vertical;
     font-family:"Baloo 2","Noto Sans Devanagari",sans-serif;
   }
+  .translate-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}
+  .translate-row[hidden]{display:none}
+  .translate-status{color:var(--muted);font-weight:600;font-size:.98rem}
+  .translate-status.online{color:var(--good)}
+  .translate-status.offline{color:var(--crimson)}
+  @media (max-width:640px){
+    .translate-row .btn{flex:1 1 100%;justify-content:center;min-height:52px}
+    .translate-status{flex:1 1 100%;text-align:center}
+  }
   /* word prediction / correct-word suggestions while typing */
   .predict{margin-top:14px;background:var(--navy-soft);border:1px solid var(--line);border-radius:16px;padding:14px}
   .predict-head{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
@@ -730,6 +739,7 @@
       <h2 data-i18n-html="translitTitle">English → Nepali <span class="newa">𑐣𑐾𑐥𑐵𑐮</span></h2>
       <p data-i18n-html="translitIntro">Type English words or sentences — <strong>water, friend, good morning, I love my mother tongue</strong> —
         and read the Nepali translation in <strong>Devanagari and Newa script, both at once</strong>.
+        <strong>Any English word or sentence works — online translation is unlimited</strong>, and the built-in dictionary answers instantly.
         Word suggestions appear while you type. Roman Nepali (<strong>namaste, mero naam</strong>) also works — tap its button below.</p>
     </div>
     <div class="converter">
@@ -740,6 +750,10 @@
       <label class="translit-label" for="translitInput" id="translitInputLabel">English</label>
       <textarea class="translit-input" id="translitInput" rows="3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="predictHint"
         placeholder="water, friend, good morning…">Good morning, my friend. I love my mother tongue.</textarea>
+      <div class="translate-row" id="translateRow">
+        <button class="btn btn-primary" id="translateBtn" data-i18n="translateBtn">Translate online</button>
+        <span class="translate-status" id="translateStatus" role="status" aria-live="polite">Online translation ready — unlimited words</span>
+      </div>
       <div class="predict">
         <div class="predict-head">
           <span class="predict-label" id="predictLabel">Word suggestions — tap the correct word</span>
@@ -786,7 +800,7 @@
       </div>
       <div class="breakdown-words" id="translitBreakdown" aria-label="Word by word"></div>
       <p class="translit-note"><span class="copy-note" id="translitCopyNote" aria-live="polite"></span>
-        <span id="translitNote">Common English words and sentences are translated. A word not in the dictionary is written by its sound, like a name.</span></p>
+        <span id="translitNote">Any English word or sentence can be translated online — unlimited words. The built-in dictionary answers instantly while the online translation loads, and keeps working without internet.</span></p>
     </div>
   </section>
 
@@ -1038,12 +1052,17 @@ var STR = {
   traceClear:{en:"Clear",ne:"मेट्नुहोस्"},
   traceRandom:{en:"Another letter",ne:"अर्को अक्षर"},
   translitTitle:{en:'English → Nepali <span class="newa">𑐣𑐾𑐥𑐵𑐮</span>',ne:'अङ्ग्रेजी → नेपाली <span class="newa">𑐣𑐾𑐥𑐵𑐮</span>'},
-  translitIntro:{en:'Type English words or sentences — <strong>water, friend, good morning, I love my mother tongue</strong> — and read the Nepali translation in <strong>Devanagari and Newa script, both at once</strong>. Word suggestions appear while you type: tap the correct word, and the next word is predicted for you. Roman Nepali (<strong>namaste, mero naam</strong>) also works — tap its button below.',ne:'अङ्ग्रेजी शब्द वा वाक्य लेख्नुहोस् — <strong>water, friend, good morning, I love my mother tongue</strong> — र नेपाली अनुवाद <strong>देवनागरी र नेवा लिपि दुवैमा एकैसाथ</strong> पढ्नुहोस्। लेख्दै गर्दा शब्द सुझाव देखिन्छ: सही शब्द छुनुहोस्, अर्को शब्दको अनुमान पनि देखिन्छ। रोमन नेपाली (<strong>namaste, mero naam</strong>) पनि चल्छ — तल त्यसको बटन छुनुहोस्।'},
+  translitIntro:{en:'Type English words or sentences — <strong>water, friend, good morning, I love my mother tongue</strong> — and read the Nepali translation in <strong>Devanagari and Newa script, both at once</strong>. <strong>Any English word or sentence works — online translation is unlimited</strong>, and the built-in dictionary answers instantly. Word suggestions appear while you type: tap the correct word, and the next word is predicted for you. Roman Nepali (<strong>namaste, mero naam</strong>) also works — tap its button below.',ne:'अङ्ग्रेजी शब्द वा वाक्य लेख्नुहोस् — <strong>water, friend, good morning, I love my mother tongue</strong> — र नेपाली अनुवाद <strong>देवनागरी र नेवा लिपि दुवैमा एकैसाथ</strong> पढ्नुहोस्। <strong>कुनै पनि अङ्ग्रेजी शब्द वा वाक्य चल्छ — अनलाइन अनुवाद असीमित छ</strong>, र भित्रको शब्दकोशले तुरुन्तै उत्तर दिन्छ। लेख्दै गर्दा शब्द सुझाव देखिन्छ: सही शब्द छुनुहोस्, अर्को शब्दको अनुमान पनि देखिन्छ। रोमन नेपाली (<strong>namaste, mero naam</strong>) पनि चल्छ — तल त्यसको बटन छुनुहोस्।'},
   modeEnglish:{en:"English → Nepali",ne:"अङ्ग्रेजी → नेपाली"},
   modeRoman:{en:"Roman Nepali → Nepali",ne:"रोमन नेपाली → नेपाली"},
   translitLabelEn:{en:"English",ne:"अङ्ग्रेजी"},
   translitGuideEn:{en:'Try: <b>water</b> पानी · <b>friend</b> साथी · <b>good morning</b> शुभ प्रभात · <b>mother</b> आमा · <b>language</b> भाषा',ne:'चलाउनुहोस्: <b>water</b> पानी · <b>friend</b> साथी · <b>good morning</b> शुभ प्रभात · <b>mother</b> आमा · <b>language</b> भाषा'},
-  translitNoteEn:{en:'Common English words and sentences are translated. A word not in the dictionary is written by its sound, like a name.',ne:'चल्ती अङ्ग्रेजी शब्द र वाक्य अनुवाद हुन्छन्। शब्दकोशमा नभएको शब्द नामजस्तै आवाजअनुसार लेखिन्छ।'},
+  translitNoteEn:{en:'Any English word or sentence can be translated online — unlimited words. The built-in dictionary answers instantly while the online translation loads, and keeps working without internet.',ne:'कुनै पनि अङ्ग्रेजी शब्द वा वाक्य अनलाइन अनुवाद गर्न सकिन्छ — असीमित शब्द। अनलाइन अनुवाद आउँदासम्म भित्रको शब्दकोशले तुरुन्तै उत्तर दिन्छ, र इन्टरनेट नभए पनि चल्छ।'},
+  translateBtn:{en:"Translate online",ne:"अनलाइन अनुवाद गर्नुहोस्"},
+  statusReady:{en:"Online translation ready — unlimited words",ne:"अनलाइन अनुवाद तयार छ — असीमित शब्द"},
+  statusLoading:{en:"Dictionary shown — translating online…",ne:"शब्दकोश देखाइएको छ — अनलाइन अनुवाद हुँदै छ…"},
+  statusOnline:{en:"✓ Online translation — unlimited words",ne:"✓ अनलाइन अनुवाद — असीमित शब्द"},
+  statusOffline:{en:"Dictionary only — no internet or online service unavailable",ne:"शब्दकोश मात्र — इन्टरनेट छैन वा अनलाइन सेवा उपलब्ध छैन"},
   predictComplete:{en:"Word suggestions — tap the correct word",ne:"शब्द सुझाव — सही शब्द छुनुहोस्"},
   predictNext:{en:"Predicted next word — tap to add",ne:"अर्को शब्दको अनुमान — थप्न छुनुहोस्"},
   predictHint:{en:"Tap a word to use it · ↓ key for keyboard",ne:"शब्द छोएर प्रयोग गर्नुहोस् · किबोर्डमा ↓ कुञ्जी"},
@@ -2733,7 +2752,181 @@ function convertTranslitInput(text){
   return translitMode === "english" ? englishToDev(text) : romanToDev(text);
 }
 
-function runTranslit(){
+
+/* ============ online translation: unlimited English -> Nepali ============
+   The built-in dictionary above answers instantly (and offline).
+   In English mode, typing (debounced) or tapping "Translate online"
+   also asks a free online translation service, so ANY English word
+   or sentence works — no word limit. The online Nepali replaces the
+   dictionary result in Devanagari, and the same text is converted to
+   Newa script. If there is no internet, the dictionary result stays.
+   Services, in order: Google Translate (gtx), then MyMemory. */
+var onlineTimer = null;
+var onlineSeq = 0;          /* only the newest request may update the page */
+var onlineState = "ready";  /* ready | loading | online | offline */
+var onlineCache = {};       /* this visit only: english text -> nepali */
+
+function setOnlineStatus(state){
+  onlineState = state;
+  var el = document.getElementById("translateStatus");
+  if (!el) return;
+  var key = state === "loading" ? "statusLoading"
+    : state === "online" ? "statusOnline"
+    : state === "offline" ? "statusOffline" : "statusReady";
+  el.textContent = t(key);
+  el.className = "translate-status" +
+    (state === "online" ? " online" : state === "offline" ? " offline" : "");
+}
+/* place names keep Pratyaksha's spellings, even from the online service */
+function fixPlaceSpellings(dev){
+  return dev
+    .replace(/कालिम्पोङ|कालिम्पोंग|कालिम्पुङ|कालिम्पुंग/g, "कालेबुङ")
+    .replace(/सिलिगुडी|सिलिगुड़ी|सिलगुडी|सिलगुड़ी/g, "सिलगढी");
+}
+function usableTranslation(dev, source){
+  if (!dev || !dev.trim()) return false;
+  /* an English sentence that comes back with no Devanagari at all
+     was not really translated — try the next service instead */
+  if (/[A-Za-z]{2,}/.test(source) && !/[ऀ-ॿ]/.test(dev)) return false;
+  return true;
+}
+function fetchWithTimeout(url){
+  return new Promise(function(resolve, reject){
+    var done = false;
+    var controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = setTimeout(function(){
+      if (controller) controller.abort();
+      if (!done){ done = true; reject(new Error("timeout")); }
+    }, 9000);
+    fetch(url, controller ? {signal: controller.signal} : undefined).then(
+      function(res){ clearTimeout(timer); if (!done){ done = true; resolve(res); } },
+      function(err){ clearTimeout(timer); if (!done){ done = true; reject(err); } });
+  });
+}
+function googleChunk(chunk){
+  var url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ne&dt=t&q=" +
+    encodeURIComponent(chunk);
+  return fetchWithTimeout(url).then(function(res){
+    if (!res.ok) throw new Error("google " + res.status);
+    return res.json();
+  }).then(function(data){
+    if (!data || !Array.isArray(data[0])) throw new Error("google shape");
+    var dev = data[0].map(function(seg){ return (seg && seg[0]) ? seg[0] : ""; }).join("");
+    if (!usableTranslation(dev, chunk)) throw new Error("google empty");
+    return dev.trim();
+  });
+}
+function myMemoryChunk(chunk){
+  var url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(chunk) +
+    "&langpair=" + encodeURIComponent("en|ne");
+  return fetchWithTimeout(url).then(function(res){
+    if (!res.ok) throw new Error("mymemory " + res.status);
+    return res.json();
+  }).then(function(data){
+    var text = data && data.responseData && data.responseData.translatedText;
+    var status = data && data.responseStatus;
+    if (!text || (status && Number(status) >= 400) ||
+        /MYMEMORY WARNING|QUERY LENGTH LIMIT|QUOTA|NO QUERY SPECIFIED/i.test(text)){
+      throw new Error("mymemory quota");
+    }
+    var ta = document.createElement("textarea");
+    ta.innerHTML = text;
+    var dev = ta.value.trim();
+    if (!usableTranslation(dev, chunk)) throw new Error("mymemory empty");
+    return dev;
+  });
+}
+function translateChunk(chunk){
+  if (!/[A-Za-z]/.test(chunk)){
+    return Promise.resolve(chunk.replace(/\d+/g, function(n){ return romanDigitsToDev(n); }));
+  }
+  return googleChunk(chunk).catch(function(){ return myMemoryChunk(chunk); });
+}
+/* long text is sent in pieces (by sentence, then by word), so a whole
+   paragraph or poem can be translated — unlimited words */
+function chunkLine(line){
+  var MAX = 400, chunks = [], current = "";
+  function push(piece){
+    if (!piece) return;
+    if (current && (current + piece).length > MAX){ chunks.push(current.trim()); current = ""; }
+    current += piece;
+  }
+  var sentences = line.match(/[^.!?।]+[.!?।]*\s*/g) || [line];
+  sentences.forEach(function(sentence){
+    if (sentence.length <= MAX){ push(sentence); return; }
+    sentence.split(/(\s+)/).forEach(function(word){
+      if (word.length <= MAX){ push(word); return; }
+      for (var i = 0; i < word.length; i += MAX) push(word.slice(i, i + MAX));
+    });
+  });
+  if (current.trim()) chunks.push(current.trim());
+  return chunks.length ? chunks : [line];
+}
+function translateOnlineText(text){
+  var linesOut = [];
+  var chain = Promise.resolve();
+  text.split(/\n/).forEach(function(line){
+    chain = chain.then(function(){
+      if (!line.trim()){ linesOut.push(""); return null; }
+      var parts = [];
+      var inner = Promise.resolve();
+      chunkLine(line.trim()).forEach(function(chunk){
+        inner = inner.then(function(){
+          return translateChunk(chunk).then(function(dev){ parts.push(dev); });
+        });
+      });
+      return inner.then(function(){ linesOut.push(parts.join(" ")); });
+    });
+  });
+  return chain.then(function(){
+    return fixPlaceSpellings(linesOut.join("\n")).replace(/[ \t]+\n/g, "\n").trim();
+  });
+}
+function requestOnlineTranslation(immediate){
+  if (translitMode !== "english") return;
+  var text = document.getElementById("translitInput").value;
+  var trimmed = text.trim();
+  if (onlineTimer){ clearTimeout(onlineTimer); onlineTimer = null; }
+  if (!trimmed || !/[A-Za-z]/.test(trimmed)){
+    onlineSeq++;
+    setOnlineStatus("ready");
+    return;
+  }
+  if (onlineCache[trimmed] !== undefined){
+    var cachedSeq = ++onlineSeq;
+    applyOnlineResult(text, onlineCache[trimmed], cachedSeq);
+    return;
+  }
+  setOnlineStatus("loading");
+  function run(){
+    var seq = ++onlineSeq;
+    if (typeof fetch === "undefined" || typeof Promise === "undefined"){
+      if (seq === onlineSeq) setOnlineStatus("offline");
+      return;
+    }
+    translateOnlineText(trimmed).then(function(dev){
+      onlineCache[trimmed] = dev;
+      applyOnlineResult(text, dev, seq);
+    }, function(){
+      /* no internet / service down: the dictionary result stays on screen */
+      if (seq === onlineSeq && translitMode === "english" &&
+          document.getElementById("translitInput").value === text){
+        setOnlineStatus("offline");
+      }
+    });
+  }
+  if (immediate) run();
+  else { onlineSeq++; onlineTimer = setTimeout(run, 700); }
+}
+function applyOnlineResult(text, dev, seq){
+  if (seq !== onlineSeq || translitMode !== "english") return;
+  if (document.getElementById("translitInput").value !== text) return;
+  document.getElementById("translitDev").textContent = dev;
+  document.getElementById("translitNewa").textContent = toNewa(dev);
+  setOnlineStatus("online");
+}
+
+function runTranslit(userAction){
   var input = document.getElementById("translitInput").value;
   var dev = convertTranslitInput(input);
   document.getElementById("translitDev").textContent = dev;
@@ -2763,6 +2956,15 @@ function runTranslit(){
     box.appendChild(chip);
   });
   updatePredictions();
+  /* dictionary result is already on screen; online translation follows */
+  if (translitMode !== "english"){
+    if (onlineTimer){ clearTimeout(onlineTimer); onlineTimer = null; }
+    onlineSeq++;
+  } else if (userAction === true){
+    requestOnlineTranslation(false);
+  } else if (!input.trim()){
+    setOnlineStatus("ready");
+  }
 }
 
 /* ============ word prediction for transliteration ============
@@ -3195,7 +3397,7 @@ function acceptSuggestion(entry){
   }
   ta.focus();
   ta.setSelectionRange(newPos, newPos);
-  runTranslit();
+  runTranslit(true);
 }
 
 /* mode switch: English translation <-> Roman Nepali transliteration */
@@ -3218,6 +3420,8 @@ function refreshTranslitModeText(){
     : "namaste, tapailai kasto chha?";
   document.getElementById("englishExamples").hidden = !english;
   document.getElementById("romanExamples").hidden = english;
+  document.getElementById("translateRow").hidden = !english;
+  setOnlineStatus(onlineState);
 }
 function setTranslitMode(mode){
   translitMode = mode;
@@ -3228,7 +3432,7 @@ function setTranslitMode(mode){
     ta.value = ROMAN_EXAMPLE;
   }
   refreshTranslitModeText();
-  runTranslit();
+  runTranslit(true);
 }
 document.querySelectorAll("[data-translit-mode]").forEach(function(btn){
   btn.addEventListener("click", function(){
@@ -3236,8 +3440,17 @@ document.querySelectorAll("[data-translit-mode]").forEach(function(btn){
   });
 });
 
+document.getElementById("translateBtn").addEventListener("click", function(){
+  if (onlineState === "offline"){
+    delete onlineCache[document.getElementById("translitInput").value.trim()];
+  }
+  requestOnlineTranslation(true);
+});
+window.addEventListener("online", function(){
+  if (translitMode === "english" && onlineState === "offline") requestOnlineTranslation(true);
+});
 var translitInputEl = document.getElementById("translitInput");
-translitInputEl.addEventListener("input", runTranslit);
+translitInputEl.addEventListener("input", function(){ runTranslit(true); });
 translitInputEl.addEventListener("click", updatePredictions);
 translitInputEl.addEventListener("focus", updatePredictions);
 translitInputEl.addEventListener("keyup", function(e){
@@ -3258,7 +3471,7 @@ document.querySelectorAll(".chip[data-translit-example]").forEach(function(chip)
     ta.value = chip.getAttribute("data-translit-example");
     ta.focus();
     ta.setSelectionRange(ta.value.length, ta.value.length);
-    runTranslit();
+    runTranslit(true);
   });
 });
 document.querySelectorAll("[data-copy-target]").forEach(function(btn){
