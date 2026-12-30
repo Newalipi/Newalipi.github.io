@@ -1809,7 +1809,9 @@ var STR = {
   voiceGirlCredit:{en:"Nepali girl voice:",ne:"नेपाली केटीको आवाज:",hi:"नेपाली लड़की की आवाज़:",bn:"নেপালি মেয়ের কণ্ঠ:"},
   voiceGirlLoading:{en:"Loading the Nepali girl voice… {n}% (first time only)",ne:"नेपाली केटीको आवाज ल्याउँदै छ… {n}% (पहिलो पटक मात्र)",hi:"नेपाली लड़की की आवाज़ ला रहे हैं… {n}% (सिर्फ़ पहली बार)",bn:"নেপালি মেয়ের কণ্ঠ আনা হচ্ছে… {n}% (শুধু প্রথমবার)"},
   voiceGirlSpeaking:{en:"Speaking in Nepali — girl voice…",ne:"नेपालीमा बोल्दै छ — केटीको आवाज…",hi:"नेपाली में बोल रहे हैं — लड़की की आवाज़…",bn:"নেপালিতে বলা হচ্ছে — মেয়ের কণ্ঠ…"},
-  voiceGirlFallback:{en:"Girl voice could not load — using this device's Nepali voice.",ne:"केटीको आवाज आउन सकेन — यो यन्त्रको नेपाली आवाज चलाउँदै छ।",hi:"लड़की की आवाज़ नहीं आ सकी — इस डिवाइस की नेपाली आवाज़ चला रहे हैं।",bn:"মেয়ের কণ্ঠ আসতে পারেনি — এই ডিভাইসের নেপালি কণ্ঠ চলছে।"},
+  voiceGirlLoadingWait:{en:"Loading the Nepali girl voice… please wait (first time only)",ne:"नेपाली केटीको आवाज ल्याउँदै छ… कृपया पर्खनुहोस् (पहिलो पटक मात्र)",hi:"नेपाली लड़की की आवाज़ ला रहे हैं… कृपया प्रतीक्षा करें (सिर्फ़ पहली बार)",bn:"নেপালি মেয়ের কণ্ঠ আনা হচ্ছে… অনুগ্রহ করে অপেক্ষা করুন (শুধু প্রথমবার)"},
+  voiceGirlFallback:{en:"Girl voice could not load — using this device's Nepali voice. Tap Listen again to retry the girl voice.",ne:"केटीको आवाज आउन सकेन — यो यन्त्रको नेपाली आवाज चलाउँदै छ। केटीको आवाज फेरि चलाउन Listen फेरि छुनुहोस्।",hi:"लड़की की आवाज़ नहीं आ सकी — इस डिवाइस की नेपाली आवाज़ चला रहे हैं। लड़की की आवाज़ फिर आज़माने के लिए Listen फिर छुएँ।",bn:"মেয়ের কণ্ঠ আসতে পারেনি — এই ডিভাইসের নেপালি কণ্ঠ চলছে। মেয়ের কণ্ঠ আবার চেষ্টা করতে Listen আবার ছুঁন।"},
+  voiceTapAgain:{en:"Sound was blocked — tap Listen again.",ne:"आवाज रोकियो — Listen फेरि छुनुहोस्।",hi:"आवाज़ रुक गई — Listen फिर छुएँ।",bn:"শব্দ আটকে গেছে — Listen আবার ছুঁন।"},
   translateBtn:{en:"Translate online",ne:"अनलाइन अनुवाद गर्नुहोस्",hi:"ऑनलाइन अनुवाद करें",bn:"অনলাইনে অনুবাদ করুন"},
   statusReady:{en:"Online translation ready — unlimited words",ne:"अनलाइन अनुवाद तयार छ — असीमित शब्द",hi:"ऑनलाइन अनुवाद तैयार है — असीमित शब्द",bn:"অনলাইন অনুবাদ তৈরি — সীমাহীন শব্দ"},
   statusLoading:{en:"Dictionary shown — translating online…",ne:"शब्दकोश देखाइएको छ — अनलाइन अनुवाद हुँदै छ…",hi:"शब्दकोश दिखाया गया है — ऑनलाइन अनुवाद हो रहा है…",bn:"অভিধান দেখানো হয়েছে — অনলাইনে অনুবাদ হচ্ছে…"},
@@ -4980,6 +4982,10 @@ var girlVoice = null;      /* loaded Sakhiya girl voice, kept for next taps */
 var girlVoiceLoading = null; /* its loading promise while it downloads */
 var girlPlayback = null;   /* current girl-voice reading, for Stop */
 var girlAudioCtx = null;   /* opened inside the tap, so iPhone allows sound */
+var girlLoadPercent = 0;   /* download progress, also while preloading */
+var girlVoiceFailedAt = 0; /* last load failure, so Safari falls back fast */
+var girlScriptTries = 0;   /* script loads tried, for a cache-busting retry */
+var girlProgressListeners = []; /* who wants download progress updates */
 
 function setVoiceStatus(key, kind, arg){
   voiceStatusKey = key;
@@ -5113,7 +5119,7 @@ function nepaliVoice(){
   }
   return null;
 }
-function speakWithDeviceVoice(text, seq){
+function speakWithDeviceVoice(text, seq, onBlocked){
   if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined")
     return false;
   /* read sentence by sentence, so long text is not cut off */
@@ -5137,54 +5143,110 @@ function speakWithDeviceVoice(text, seq){
       setVoiceStatus("voiceHint", "");
     }
   }
+  var started = false;
   chunks.forEach(function(piece){
     var utter = new SpeechSynthesisUtterance(piece);
     utter.lang = "ne-NP";
     if (voice) utter.voice = voice;
     utter.rate = 0.92;
+    utter.onstart = function(){ started = true; };
     utter.onend = chunkDone;
     utter.onerror = chunkDone;
     window.speechSynthesis.speak(utter);
   });
+  /* Safari can silently refuse speech that starts long after the tap;
+     if nothing began, say so instead of pretending to speak */
+  if (onBlocked){
+    setTimeout(function(){
+      if (!started && seq === speakSeq && voiceSpeaking) onBlocked();
+    }, 2500);
+  }
   return true;
 }
 
 /* load the Sakhiya girl voice once: its small script first, then the
-   voice itself (about 6 MB, kept in the browser cache after that) */
-function loadGirlVoice(onProgress){
-  if (girlVoice) return Promise.resolve(girlVoice);
-  if (girlVoiceLoading) return girlVoiceLoading;
-  girlVoiceLoading = new Promise(function(resolve, reject){
+   voice itself (about 9 MB with its word data the first time, kept in
+   the browser cache after that). Safari is slower at this first load
+   and can cache a failed script, so a failure is retried once with a
+   fresh script address before giving up. onProgress(percent) reports
+   download progress; onProgress(null) means "still working". */
+function loadGirlVoiceOnce(onProgress){
+  return new Promise(function(resolve, reject){
     function loadModel(){
       window.Sakhiya.load({
         model: "sakhiya-laya",
         onStatus: function(stage, detail){
-          if (stage === "model" && detail && detail.total > 0 && onProgress)
+          if (!onProgress) return;
+          if (stage === "model" && detail && detail.total > 0)
             onProgress(Math.min(100, Math.round(detail.loaded / detail.total * 100)));
+          else onProgress(null);
         }
-      }).then(function(voice){
-        girlVoice = voice;
-        girlVoiceLoading = null;
-        resolve(voice);
-      }, function(err){
-        girlVoiceLoading = null;
-        reject(err);
-      });
+      }).then(resolve, reject);
     }
     if (window.Sakhiya && window.Sakhiya.load){ loadModel(); return; }
+    girlScriptTries++;
     var script = document.createElement("script");
-    script.src = "https://nikithamal.github.io/Sakhiya/sakhiya.js";
+    script.src = "https://nikithamal.github.io/Sakhiya/sakhiya.js" +
+      (girlScriptTries > 1 ? "?retry=" + girlScriptTries : "");
     script.onload = function(){
       if (window.Sakhiya && window.Sakhiya.load) loadModel();
-      else { girlVoiceLoading = null; reject(new Error("girl voice script")); }
+      else reject(new Error("girl voice script"));
     };
-    script.onerror = function(){
-      girlVoiceLoading = null;
-      reject(new Error("girl voice script"));
-    };
+    script.onerror = function(){ reject(new Error("girl voice script")); };
     document.head.appendChild(script);
   });
+}
+function loadGirlVoice(onProgress){
+  if (girlVoice) return Promise.resolve(girlVoice);
+  if (onProgress) girlProgressListeners.push(onProgress);
+  if (girlVoiceLoading) return girlVoiceLoading;
+  var report = function(percent){
+    if (percent !== null && percent !== undefined) girlLoadPercent = percent;
+    girlProgressListeners.slice().forEach(function(fn){
+      try { fn(percent); } catch(e){ /* listener gone */ }
+    });
+  };
+  girlVoiceLoading = loadGirlVoiceOnce(report).catch(function(){
+    /* one automatic retry — a dropped download or Safari's cached
+       failed script should not cost the girl voice */
+    return loadGirlVoiceOnce(report);
+  }).then(function(voice){
+    girlVoice = voice;
+    girlVoiceLoading = null;
+    girlProgressListeners = [];
+    girlVoiceFailedAt = 0;
+    return voice;
+  }, function(err){
+    girlVoiceLoading = null;
+    girlProgressListeners = [];
+    girlVoiceFailedAt = Date.now();
+    throw err;
+  });
   return girlVoiceLoading;
+}
+/* start the first download early — when the person first touches the
+   translator — so Listen is ready by the time they tap it. Skipped on
+   data-saver or very slow connections, where the tap decides. */
+function preloadGirlVoice(){
+  if (girlVoice || girlVoiceLoading) return;
+  var conn = navigator.connection;
+  if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
+  loadGirlVoice(null).then(null, function(){ /* Listen will fall back */ });
+}
+/* open sound inside the tap itself: Safari only allows audio that a
+   tap unlocked, even if the voice finishes loading seconds later */
+function unlockGirlAudio(){
+  try {
+    var AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) return;
+    if (!girlAudioCtx) girlAudioCtx = new AudioCtor();
+    if (girlAudioCtx.state !== "running") girlAudioCtx.resume();
+    var silent = girlAudioCtx.createBuffer(1, 1, 22050);
+    var source = girlAudioCtx.createBufferSource();
+    source.buffer = silent;
+    source.connect(girlAudioCtx.destination);
+    source.start(0);
+  } catch(e){ /* the device voice can still read */ }
 }
 
 function listenInNepali(){
@@ -5198,37 +5260,54 @@ function listenInNepali(){
   stopSpeaking();
   var seq = ++speakSeq;
   voiceSpeaking = true;
-  /* open the sound inside this tap, so the phone allows it even while
+  /* open the sound inside this tap, so Safari allows it even while
      the girl voice is still downloading */
-  try {
-    var AudioCtor = window.AudioContext || window.webkitAudioContext;
-    if (AudioCtor){
-      if (!girlAudioCtx) girlAudioCtx = new AudioCtor();
-      if (girlAudioCtx.state !== "running") girlAudioCtx.resume();
-    }
-  } catch(e){ girlAudioCtx = null; }
-  setVoiceStatus(girlVoice ? "voiceGirlSpeaking" : "voiceGirlLoading",
-    "active", girlVoice ? null : 0);
+  unlockGirlAudio();
   var settled = false;
   function fallback(){
     if (settled || seq !== speakSeq) return;
     settled = true;
     girlPlayback = null;
-    if (speakWithDeviceVoice(text, seq))
+    if (speakWithDeviceVoice(text, seq, function(){
+      voiceSpeaking = false;
+      setVoiceStatus("voiceTapAgain", "error");
+    }))
       setVoiceStatus("voiceGirlFallback", "active");
     else {
       voiceSpeaking = false;
       setVoiceStatus("voiceListenUnsupported", "error");
     }
   }
-  /* on a very slow connection the device voice reads this time, while
-     the girl voice keeps downloading for the next tap */
-  var slowTimer = setTimeout(fallback, 30000);
+  /* the girl voice already failed a moment ago: read with the device
+     voice right away, inside this tap where Safari allows speech,
+     and quietly retry the girl voice for the next tap */
+  if (!girlVoice && !girlVoiceLoading &&
+      girlVoiceFailedAt && Date.now() - girlVoiceFailedAt < 600000){
+    preloadGirlVoice();
+    fallback();
+    return;
+  }
+  if (girlVoice) setVoiceStatus("voiceGirlSpeaking", "active");
+  else if (girlLoadPercent > 0)
+    setVoiceStatus("voiceGirlLoading", "active", girlLoadPercent);
+  else setVoiceStatus("voiceGirlLoadingWait", "active");
+  /* Safari's first load can take well over half a minute, so there is
+     no fixed deadline: only a download that has shown no sign of life
+     for 75 seconds falls back to the device voice this time, while
+     the girl voice keeps loading for the next tap */
+  var stallTimer = null;
+  function armStallTimer(){
+    clearTimeout(stallTimer);
+    stallTimer = setTimeout(fallback, 75000);
+  }
+  armStallTimer();
   loadGirlVoice(function(percent){
-    if (seq === speakSeq && !settled)
+    if (seq !== speakSeq || settled) return;
+    armStallTimer();
+    if (percent !== null && percent !== undefined && percent > 0)
       setVoiceStatus("voiceGirlLoading", "active", percent);
   }).then(function(voice){
-    clearTimeout(slowTimer);
+    clearTimeout(stallTimer);
     if (settled || seq !== speakSeq) return;
     settled = true;
     setVoiceStatus("voiceGirlSpeaking", "active");
@@ -5242,7 +5321,12 @@ function listenInNepali(){
     }
     try {
       var options = {lang: "ne", speed: 0.94};
-      if (girlAudioCtx) options.context = girlAudioCtx;
+      if (girlAudioCtx){
+        options.context = girlAudioCtx;
+        /* Safari may have suspended the unlocked context while the
+           voice downloaded; wake it before speaking */
+        if (girlAudioCtx.state !== "running") girlAudioCtx.resume();
+      }
       girlPlayback = voice.play(text, options);
     } catch(e){ settled = false; fallback(); return; }
     if (girlPlayback.on){
@@ -5259,15 +5343,23 @@ function listenInNepali(){
         else finish();
       });
   }, function(){
-    clearTimeout(slowTimer);
+    clearTimeout(stallTimer);
     fallback();
   });
 }
 document.getElementById("voiceBtn").addEventListener("click", function(){
+  preloadGirlVoice();
   if (voiceListening) stopListening();
   else startListening();
 });
 document.getElementById("listenBtn").addEventListener("click", listenInNepali);
+/* touching the translator box is the sign Listen may come next, so the
+   girl voice starts loading then, not after the Listen tap */
+var translitBox = document.getElementById("translitInput");
+if (translitBox){
+  translitBox.addEventListener("focus", preloadGirlVoice);
+  translitBox.addEventListener("input", preloadGirlVoice);
+}
 /* warm up the device voice list, so the backup voice is ready if needed */
 if (window.speechSynthesis){
   window.speechSynthesis.getVoices();
