@@ -1189,6 +1189,82 @@
       padding-right:max(124px,env(safe-area-inset-right,0px));
     }
   }
+
+  /* ---------- app options sheet ----------
+     Tapping the floating ⬇ App symbol opens these options right
+     there — Add to Home Screen, or Install the app — instead of
+     jumping to the last section. A bottom sheet on phones, a
+     centred card on wider screens. */
+  .install-backdrop{
+    position:fixed;inset:0;z-index:120;background:rgba(16,18,31,.55);
+    display:flex;align-items:flex-end;justify-content:center;
+  }
+  .install-backdrop[hidden]{display:none}
+  .install-sheet{
+    position:relative;background:var(--surface);color:var(--ink);
+    width:100%;max-width:480px;max-height:92dvh;overflow:auto;
+    border-radius:24px 24px 0 0;box-shadow:var(--shadow);
+    padding:20px 20px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    animation:install-up .22s ease;
+  }
+  @keyframes install-up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+  @media (prefers-reduced-motion:reduce){ .install-sheet{animation:none} }
+  @media (min-width:701px){
+    .install-backdrop{align-items:center;padding:20px}
+    .install-sheet{border-radius:24px;padding-bottom:20px}
+  }
+  body.install-open{overflow:hidden}
+  .install-sheet-head{display:flex;gap:14px;align-items:center;padding-right:48px}
+  .install-sheet-icon{
+    width:62px;height:62px;flex:0 0 auto;border-radius:16px;
+    border:1px solid var(--line);background:var(--app-icon-bg);
+  }
+  .install-sheet-head h2{font-size:1.35rem;font-weight:800}
+  .install-sheet-head p{margin:2px 0 0;color:var(--muted);font-size:.95rem;line-height:1.4}
+  .install-close{
+    position:absolute;top:12px;right:12px;width:44px;height:44px;
+    border:1px solid var(--line);border-radius:50%;background:var(--surface-2);
+    display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;
+  }
+  .install-sheet-intro{margin:16px 0 0;font-weight:700}
+  .install-options{display:grid;gap:10px;margin-top:10px}
+  .install-option{
+    display:flex;align-items:center;gap:14px;width:100%;min-height:68px;
+    text-align:left;border:1px solid var(--line);background:var(--surface-2);
+    border-radius:16px;padding:14px 16px;
+  }
+  .install-option b{display:block;font-size:1.08rem;line-height:1.3}
+  .install-option small{display:block;color:var(--muted);font-size:.92rem;line-height:1.4;margin-top:2px}
+  .install-option .opt-icon{
+    width:42px;height:42px;flex:0 0 auto;border-radius:12px;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--navy-soft);color:var(--navy);
+  }
+  .install-option .opt-icon svg{width:22px;height:22px}
+  .install-option .opt-chevron{margin-left:auto;flex:0 0 auto;font-size:1.3rem;line-height:1;opacity:.75}
+  .install-option.primary{background:var(--crimson);border-color:var(--crimson);color:var(--on-crimson)}
+  .install-option.primary small{color:inherit;opacity:.88}
+  .install-option.primary .opt-icon{background:rgba(255,255,255,.2);color:inherit}
+  .install-steps{
+    margin-top:16px;border:1px solid var(--line);border-radius:16px;
+    background:var(--gold-soft);padding:16px;transition:box-shadow .2s ease;
+  }
+  .install-steps[hidden]{display:none}
+  .install-steps.flash{box-shadow:0 0 0 3px var(--marigold)}
+  .install-steps h3{font-size:1.05rem;font-weight:800;margin:0 0 10px}
+  .install-steps ol{list-style:none;counter-reset:install-step;margin:0;padding:0;display:grid;gap:10px}
+  .install-steps li{
+    counter-increment:install-step;display:flex;gap:12px;align-items:flex-start;line-height:1.45;
+  }
+  .install-steps li::before{
+    content:counter(install-step);flex:0 0 auto;width:28px;height:28px;margin-top:1px;
+    border-radius:50%;background:var(--crimson);color:var(--on-crimson);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:.92rem;line-height:1;
+  }
+  .install-note{margin:12px 0 0;color:var(--muted);font-size:.95rem;line-height:1.5}
+  .install-note:empty{display:none}
+  .install-later{width:100%;justify-content:center;margin-top:14px;min-height:50px}
 </style>
 <link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="apple-touch-icon" href="icon.svg?v=2"><meta name="apple-mobile-web-app-title" content="Newa Lipi"></head>
 <body>
@@ -1209,10 +1285,11 @@
 </div>
 
 <!-- floating download-app symbol at the top (not last in the menu):
-     stays floating while scrolling; the script installs the app
-     directly when the browser offers it, else opens Get the app -->
-<button type="button" class="app-fab" id="appFab"
-  aria-label="Download the app — free" title="Download the app — free">
+     stays floating while scrolling; tapping it opens the app
+     options sheet — Add to Home Screen / Install the app — right
+     there, with the steps for this phone or computer -->
+<button type="button" class="app-fab" id="appFab" aria-haspopup="dialog"
+  aria-label="Add to Home Screen or install the app — free" title="Add to Home Screen or install the app — free">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
     <path d="M12 3v11"/><path d="m7 10 5 5 5-5"/>
@@ -1653,7 +1730,7 @@
           <h3 lang="en">Newa Lipi — Learn Newa Letters</h3>
           <p data-i18n="appCardText">Same name, same नेपाली logo as this website. Newa Lipi · Created by Pratyaksha.</p>
           <div class="app-install-row">
-            <button class="btn btn-primary" id="installBtn" hidden data-i18n="appInstallBtn">Install the app — free</button>
+            <button class="btn btn-primary" id="installBtn" aria-haspopup="dialog" data-i18n="appInstallBtn">Install the app — free</button>
             <span class="app-status" id="installStatus" role="status" aria-live="polite"></span>
           </div>
         </div>
@@ -1692,6 +1769,65 @@
 
 <!-- copy indication toast: pops up beside the tapped Copy button -->
 <div class="copy-toast" id="copyToast" role="status" aria-live="polite" hidden></div>
+
+<!-- app options sheet: tapping the floating ⬇ App symbol (or the
+     Install button in Get the app) opens this right there, so the
+     Add to Home Screen / Install options are one tap away instead
+     of at the last section. The script fills in the hint and the
+     steps for this device, and uses the browser's own install
+     offer when it has given one (Android / Chrome / Edge). -->
+<div class="install-backdrop" id="installBackdrop" hidden>
+  <div class="install-sheet" id="installSheet" role="dialog" aria-modal="true"
+    aria-labelledby="installSheetTitle">
+    <button type="button" class="install-close" id="installClose" aria-label="Close">✕</button>
+    <div class="install-sheet-head">
+      <img class="install-sheet-icon" src="data:image/png;base64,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" width="62" height="62"
+        alt="" loading="lazy" decoding="async" />
+      <div>
+        <h2 id="installSheetTitle" data-i18n="appTitle">Get the app — free</h2>
+        <p data-i18n="appCardText">Same name, same नेपाली logo as this website. Newa Lipi · Created by Pratyaksha.</p>
+      </div>
+    </div>
+    <p class="install-sheet-intro" data-i18n="appSheetIntro">Choose an option:</p>
+    <div class="install-options">
+      <button type="button" class="install-option primary" id="installOptionHome">
+        <span class="opt-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+            stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="m3 11 9-8 9 8"/><path d="M5 9.5V21h14V9.5"/>
+            <path d="M12 13v5"/><path d="M9.5 15.5h5"/>
+          </svg>
+        </span>
+        <span>
+          <b data-i18n="appAddHome">Add to Home Screen</b>
+          <small id="installHomeHint"></small>
+        </span>
+        <span class="opt-chevron" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="install-option" id="installOptionInstall">
+        <span class="opt-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+            stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M12 3v11"/><path d="m7 10 5 5 5-5"/>
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+        </span>
+        <span>
+          <b data-i18n="appInstallOption">Install the app</b>
+          <small data-i18n="appInstallHint">Full screen, free, works offline after first open</small>
+        </span>
+        <span class="opt-chevron" aria-hidden="true">›</span>
+      </button>
+    </div>
+    <div class="install-steps" id="installSteps" hidden>
+      <h3 id="installStepsTitle"></h3>
+      <ol id="installStepsList"></ol>
+      <p class="install-note" id="installNote"></p>
+    </div>
+    <button type="button" class="btn btn-ghost install-later" id="installLater"
+      data-i18n="appLater">Later</button>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -1865,7 +2001,7 @@ var STR = {
   navAbout:{en:"About the script",ne:"लिपिबारे",hi:"लिपि के बारे में",bn:"লিপি সম্পর্কে"},
   navApp:{en:"Get the app",ne:"एप पाउनुहोस्",hi:"ऐप पाएँ",bn:"অ্যাপ পান"},
   appFab:{en:"App",ne:"एप",hi:"ऐप",bn:"অ্যাপ"},
-  appFabLabel:{en:"Download the app — free",ne:"एप डाउनलोड गर्नुहोस् — निःशुल्क",hi:"ऐप डाउनलोड करें — मुफ़्त",bn:"অ্যাপ ডাউনলোড করুন — বিনামূল্যে"},
+  appFabLabel:{en:"Add to Home Screen or install the app — free",ne:"होम स्क्रिनमा थप्नुहोस् वा एप इन्स्टल गर्नुहोस् — निःशुल्क",hi:"होम स्क्रीन पर जोड़ें या ऐप इंस्टॉल करें — मुफ़्त",bn:"হোম স্ক্রিনে যোগ করুন বা অ্যাপ ইনস্টল করুন — বিনামূল্যে"},
   appTitle:{en:"Get the app — free",ne:"एप पाउनुहोस् — निःशुल्क",hi:"ऐप पाएँ — मुफ़्त",bn:"অ্যাপ পান — বিনামূল্যে"},
   appIntro:{en:"This website is also an app. No cost, no Play Store, no App Store, no account. Install it once and the नेपाली icon sits on your home screen like any other app, opening full screen. Letters, words, quiz, tracing and the converter keep working without internet after the first open; online translation and the Nepali girl voice need internet.",ne:"यो वेबसाइट एप पनि हो। पैसा लाग्दैन, प्ले स्टोर चाहिँदैन, एप स्टोर चाहिँदैन, खाता चाहिँदैन। एक पटक इन्स्टल गर्नुहोस्, अनि नेपाली आइकन तपाईंको होम स्क्रिनमा अरू एपझैँ बस्छ र पूरै स्क्रिनमा खुल्छ। पहिलो पटक खोलेपछि अक्षर, शब्द, प्रश्नोत्तरी, लेखाइ र रूपान्तरक इन्टरनेटबिनै चल्छन्; अनलाइन अनुवाद र नेपाली केटीको आवाजका लागि इन्टरनेट चाहिन्छ।",hi:"यह वेबसाइट एक ऐप भी है। कोई खर्च नहीं, कोई Play Store नहीं, कोई App Store नहीं, कोई खाता नहीं। एक बार इंस्टॉल कीजिए, फिर नेपाली आइकन आपकी होम स्क्रीन पर किसी भी ऐप की तरह रहेगा और पूरी स्क्रीन में खुलेगा। पहली बार खोलने के बाद अक्षर, शब्द, प्रश्नोत्तरी, लेखन अभ्यास और कन्वर्टर बिना इंटरनेट के चलते हैं; ऑनलाइन अनुवाद और नेपाली लड़की की आवाज़ के लिए इंटरनेट चाहिए।",bn:"এই ওয়েবসাইট একটি অ্যাপও। কোনো খরচ নেই, Play Store নেই, App Store নেই, অ্যাকাউন্ট নেই। একবার ইনস্টল করুন, তাহলে नेपाली আইকন আপনার হোম স্ক্রিনে অন্য যেকোনো অ্যাপের মতো থাকবে আর পুরো স্ক্রিনে খুলবে। প্রথমবার খোলার পর অক্ষর, শব্দ, কুইজ, লেখার অনুশীলন ও কনভার্টার ইন্টারনেট ছাড়াই চলবে; অনলাইন অনুবাদ ও নেপালি মেয়ের কণ্ঠের জন্য ইন্টারনেট লাগবে।"},
   appCardText:{en:"Same name, same नेपाली logo as this website. Newa Lipi · Created by Pratyaksha.",ne:"यही वेबसाइटकै नाम, यही नेपाली लोगो। Newa Lipi · Created by Pratyaksha.",hi:"इसी वेबसाइट का नाम, यही नेपाली लोगो। Newa Lipi · Created by Pratyaksha.",bn:"এই ওয়েবসাইটেরই নাম, এই नेपाली লোগো। Newa Lipi · Created by Pratyaksha."},
@@ -1878,6 +2014,25 @@ var STR = {
   appAndroidSteps:{en:'Tap the <strong>Install the app</strong> button above. If you do not see it, tap the <strong>⋮</strong> menu, then <strong>Install app</strong> or <strong>Add to Home screen</strong>.',ne:'माथिको <strong>एप इन्स्टल गर्नुहोस्</strong> बटन छुनुहोस्। देखिएन भने <strong>⋮</strong> मेनु छुनुहोस्, त्यसपछि <strong>Install app</strong> वा <strong>Add to Home screen</strong> छुनुहोस्।',hi:'ऊपर का <strong>ऐप इंस्टॉल करें</strong> बटन दबाएँ। न दिखे तो <strong>⋮</strong> मेनू दबाएँ, फिर <strong>Install app</strong> या <strong>Add to Home screen</strong> चुनें।',bn:'ওপরের <strong>অ্যাপ ইনস্টল করুন</strong> বোতাম ছুঁন। না দেখলে <strong>⋮</strong> মেনু ছুঁয়ে <strong>Install app</strong> বা <strong>Add to Home screen</strong> বাছুন।'},
   appComputerTitle:{en:"Computer (Chrome / Edge)",ne:"कम्प्युटर (Chrome / Edge)",hi:"कंप्यूटर (Chrome / Edge)",bn:"কম্পিউটার (Chrome / Edge)"},
   appComputerSteps:{en:'Click the <strong>install icon</strong> at the right end of the address bar, or open the <strong>⋮</strong> menu and choose <strong>Install Newa Lipi</strong>.',ne:'ठेगाना बारको दायाँ छेउको <strong>इन्स्टल आइकन</strong> थिच्नुहोस्, वा <strong>⋮</strong> मेनु खोलेर <strong>Install Newa Lipi</strong> रोज्नुहोस्।',hi:'पता बार के दाएँ सिरे पर <strong>इंस्टॉल आइकन</strong> दबाएँ, या <strong>⋮</strong> मेनू खोलकर <strong>Install Newa Lipi</strong> चुनें।',bn:'ঠিকানা বারের ডান দিকের <strong>ইনস্টল আইকন</strong> চাপুন, বা <strong>⋮</strong> মেনু খুলে <strong>Install Newa Lipi</strong> বাছুন।'},
+  appSheetIntro:{en:"Choose an option:",ne:"एउटा विकल्प रोज्नुहोस्:",hi:"एक विकल्प चुनें:",bn:"একটি বিকল্প বাছুন:"},
+  appAddHome:{en:"Add to Home Screen",ne:"होम स्क्रिनमा थप्नुहोस्",hi:"होम स्क्रीन पर जोड़ें",bn:"হোম স্ক্রিনে যোগ করুন"},
+  appAddHomeHintIos:{en:"iPhone / iPad — 3 easy taps in Safari",ne:"आईफोन / आईप्याड — Safari मा ३ सजिला छुवाइ",hi:"iPhone / iPad — Safari में 3 आसान टैप",bn:"iPhone / iPad — Safari-তে ৩টি সহজ ছোঁয়া"},
+  appAddHomeHintAndroid:{en:"Android — tap, then confirm Install",ne:"एन्ड्रोइड — छुनुहोस्, त्यसपछि Install पुष्टि गर्नुहोस्",hi:"Android — दबाएँ, फिर Install की पुष्टि करें",bn:"Android — ছুঁন, তারপর Install নিশ্চিত করুন"},
+  appAddHomeHintComputer:{en:"Computer — install from Chrome / Edge",ne:"कम्प्युटर — Chrome / Edge बाट इन्स्टल गर्नुहोस्",hi:"कंप्यूटर — Chrome / Edge से इंस्टॉल करें",bn:"কম্পিউটার — Chrome / Edge থেকে ইনস্টল করুন"},
+  appInstallOption:{en:"Install the app",ne:"एप इन्स्टल गर्नुहोस्",hi:"ऐप इंस्टॉल करें",bn:"অ্যাপ ইনস্টল করুন"},
+  appInstallHint:{en:"Full screen, free, works offline after first open",ne:"पूरै स्क्रिन, निःशुल्क, पहिलो पटक खोलेपछि इन्टरनेटबिना पनि चल्छ",hi:"पूरी स्क्रीन, मुफ़्त, पहली बार खोलने के बाद बिना इंटरनेट भी चलता है",bn:"পুরো স্ক্রিন, বিনামূল্যে, প্রথমবার খোলার পর ইন্টারনেট ছাড়াও চলে"},
+  appLater:{en:"Later",ne:"पछि",hi:"बाद में",bn:"পরে"},
+  appSheetClose:{en:"Close",ne:"बन्द गर्नुहोस्",hi:"बंद करें",bn:"বন্ধ করুন"},
+  appIosStep1:{en:'Tap <strong>Share</strong> in Safari — the square with an arrow ↑',ne:'Safari मा <strong>Share</strong> छुनुहोस् — तीर भएको वर्ग ↑',hi:'Safari में <strong>Share</strong> दबाएँ — तीर वाला वर्ग ↑',bn:'Safari-তে <strong>Share</strong> ছুঁন — তীরসহ বর্গ ↑'},
+  appIosStep2:{en:'Tap <strong>Add to Home Screen</strong>',ne:'<strong>Add to Home Screen</strong> छुनुहोस्',hi:'<strong>Add to Home Screen</strong> दबाएँ',bn:'<strong>Add to Home Screen</strong> ছুঁন'},
+  appIosStep3:{en:'Tap <strong>Add</strong> — the नेपाली icon comes on your home screen',ne:'<strong>Add</strong> छुनुहोस् — नेपाली आइकन होम स्क्रिनमा आउँछ',hi:'<strong>Add</strong> दबाएँ — नेपाली आइकन होम स्क्रीन पर आ जाएगा',bn:'<strong>Add</strong> ছুঁন — नेपाली আইকন হোম স্ক্রিনে আসবে'},
+  appIosNote:{en:"Apple does not let a website add itself to the home screen, so Safari asks you to do these 3 taps. After that, it opens like an app.",ne:"Apple ले वेबसाइटलाई आफैँ होम स्क्रिनमा थपिन दिँदैन, त्यसैले Safari ले यी ३ छुवाइ तपाईंलाई गर्न भन्छ। त्यसपछि यो एपझैँ खुल्छ।",hi:"Apple किसी वेबसाइट को खुद होम स्क्रीन पर जुड़ने नहीं देता, इसलिए Safari आपसे ये 3 टैप करवाता है। उसके बाद यह ऐप की तरह खुलता है।",bn:"Apple কোনো ওয়েবসাইটকে নিজে থেকে হোম স্ক্রিনে যোগ হতে দেয় না, তাই Safari আপনাকে এই ৩টি ছোঁয়া দিতে বলে। তারপর এটি অ্যাপের মতো খোলে।"},
+  appAndroidStep1:{en:'Tap the <strong>⋮</strong> menu in Chrome',ne:'Chrome मा <strong>⋮</strong> मेनु छुनुहोस्',hi:'Chrome में <strong>⋮</strong> मेनू दबाएँ',bn:'Chrome-এ <strong>⋮</strong> মেনু ছুঁন'},
+  appAndroidStep2:{en:'Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>',ne:'<strong>Install app</strong> वा <strong>Add to Home screen</strong> छुनुहोस्',hi:'<strong>Install app</strong> या <strong>Add to Home screen</strong> दबाएँ',bn:'<strong>Install app</strong> বা <strong>Add to Home screen</strong> ছুঁন'},
+  appAndroidStep3:{en:'Tap <strong>Install</strong> / <strong>Add</strong> — the नेपाली icon comes on your home screen',ne:'<strong>Install</strong> / <strong>Add</strong> छुनुहोस् — नेपाली आइकन होम स्क्रिनमा आउँछ',hi:'<strong>Install</strong> / <strong>Add</strong> दबाएँ — नेपाली आइकन होम स्क्रीन पर आ जाएगा',bn:'<strong>Install</strong> / <strong>Add</strong> ছুঁন — नेपाली আইকন হোম স্ক্রিনে আসবে'},
+  appComputerStep1:{en:'Click the <strong>install icon</strong> at the right end of the address bar, or open the <strong>⋮</strong> menu',ne:'ठेगाना बारको दायाँ छेउको <strong>इन्स्टल आइकन</strong> थिच्नुहोस्, वा <strong>⋮</strong> मेनु खोल्नुहोस्',hi:'पता बार के दाएँ सिरे पर <strong>इंस्टॉल आइकन</strong> दबाएँ, या <strong>⋮</strong> मेनू खोलें',bn:'ঠিকানা বারের ডান দিকের <strong>ইনস্টল আইকন</strong> চাপুন, বা <strong>⋮</strong> মেনু খুলুন'},
+  appComputerStep2:{en:'Choose <strong>Install Newa Lipi</strong>',ne:'<strong>Install Newa Lipi</strong> रोज्नुहोस्',hi:'<strong>Install Newa Lipi</strong> चुनें',bn:'<strong>Install Newa Lipi</strong> বাছুন'},
+  appComputerStep3:{en:'Click <strong>Install</strong>',ne:'<strong>Install</strong> थिच्नुहोस्',hi:'<strong>Install</strong> दबाएँ',bn:'<strong>Install</strong> চাপুন'},
   navIndia:{en:"Nepali (India)",ne:"नेपाली (भारत)",hi:"नेपाली (भारत)",bn:"নেপালি (ভারত)"},
   indiaTitle:{en:"Nepali (India)",ne:"नेपाली (भारत)",hi:"नेपाली (भारत)",bn:"নেপালি (ভারত)"},
   indiaIntro:{en:"Same language, two homes. Nepali grew up in India too — in Darjeeling, Kalimpong (कालेबुङ), Siliguri (सिलगढी), Sikkim and Assam — and on 20 August 1992 it was recognised in the Constitution of India. Living in a different home, some words stayed the same and some became different. This section shows both, side by side.",ne:"उही भाषा, दुई घर। नेपाली भारतमा पनि हुर्कियो — दार्जिलिङ, कालेबुङ, सिलगढी, सिक्किम र आसाममा — र २० अगस्ट १९९२ मा यसले भारतको संविधानमा मान्यता पायो। फरक घरमा बस्दा केही शब्द उस्तै रहे, केही फरक भए। यस खण्डमा दुवै सँगसँगै देखाइएका छन्।",hi:"एक ही भाषा, दो घर। नेपाली भारत में भी बड़ी हुई — दार्जिलिंग, कालिम्पोंग (कालेबुङ), सिलीगुड़ी (सिलगढी), सिक्किम और असम में — और २० अगस्त १९९२ को उसे भारत के संविधान में मान्यता मिली। अलग घर में रहते हुए कुछ शब्द वैसे ही रहे और कुछ बदल गए। इस भाग में दोनों साथ-साथ दिखाए गए हैं।",bn:"একই ভাষা, দুটি বাড়ি। নেপালি ভারতেও বড় হয়েছে — দার্জিলিং, কালিম্পং (कालेबुङ), শিলিগুড়ি (सिलगढी), সিকিম ও অসমে — এবং ২০ আগস্ট ১৯৯২-এ ভারতের সংবিধানে এটি স্বীকৃতি পায়। আলাদা বাড়িতে থাকতে থাকতে কিছু শব্দ একই রয়ে গেছে, কিছু বদলে গেছে। এই অংশে দুটোই পাশাপাশি দেখানো হয়েছে।"},
@@ -5667,20 +5822,92 @@ function fallbackCopy(text, done, failed){
 }
 
 /* ============ free installable app (PWA, no app store) ============
-   The manifest + नेपाली icons make this site installable. Chrome /
-   Edge / Android offer a real install offer via beforeinstallprompt,
-   used by the floating download symbol at the top and the Install
-   button in the Get the app section; iPhone Safari has no such
-   offer, so tapping the symbol opens that section, which shows the
-   Share → Add to Home Screen steps instead. The offline worker (sw.js)
-   must sit at the site root beside index.html — see data:application/javascript;base64,LyogTmV3YSBMaXBpIOKAlCBMZWFybiBOZXdhIExldHRlcnM6IGZyZWUgaW5zdGFsbGFibGUgYXBwIChQV0EpIHdvcmtlci4KICAgSU1QT1JUQU5UIHdoZW4gcHVibGlzaGluZzogY29weSB0aGlzIGZpbGUgdG8gdGhlIFJPT1Qgb2YgdGhlIHdlYnNpdGUKICAgYXMgInN3LmpzIiwgYmVzaWRlIGluZGV4Lmh0bWwgKGEgc2VydmljZSB3b3JrZXIgY2FuIG9ubHkgY29udHJvbAogICBwYWdlcyBhdCBvciBiZWxvdyBpdHMgb3duIGZvbGRlciwgc28gaXQgY2Fubm90IHN0YXkgaW5zaWRlIGFzc2V0cy8pLgogICBUaGUgcGFnZSByZWdpc3RlcnMgInN3LmpzIiBmcm9tIHRoZSByb290OyBpZiBpdCBpcyBtaXNzaW5nIHRoZXJlLAogICB0aGUgd2Vic2l0ZSBzdGlsbCB3b3JrcyBleGFjdGx5IGFzIGJlZm9yZSwganVzdCB3aXRob3V0IG9mZmxpbmUuICovCiJ1c2Ugc3RyaWN0IjsKCnZhciBDQUNIRSA9ICJuZXdhLWxpcGktYXBwLXYzIjsgLyogdjM6IGRhcmsgYmx1ZSBpcyBhcHAgaWNvbiBvbmx5OyB3ZWJzaXRlIGxvZ28gYmFjayB0byBvcmlnaW5hbCwgbm8gYmFkZ2UgKi8KdmFyIENPUkUgPSBbCiAgIi4vIiwKICAiLi9pbmRleC5odG1sIiwKICAiLi9hc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3QiLAogICIuL2Fzc2V0cy9hcHAtaWNvbi0xOTIucG5nIiwKICAiLi9hc3NldHMvYXBwLWljb24tNTEyLnBuZyIsCiAgIi4vYXNzZXRzL2FwcC1pY29uLW1hc2thYmxlLTUxMi5wbmciLAogICIuL2Fzc2V0cy9hcHAtaWNvbi0xODAucG5nIiwKICAiLi9hc3NldHMvTm90b1NhbnNOZXdhLVJlZ3VsYXIudHRmIiwKICAiLi9hc3NldHMvTmVwYWxpSmhhQWx3YXlzLVJlZ3VsYXIudHRmIiwKICAiLi9hc3NldHMvYmhhbnViaGFrdGEtYWNoYXJ5YS5qcGciCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgLyogYWRkIG9uZSBieSBvbmUgc28gYSBzaW5nbGUgbWlzc2luZyBmaWxlIGNhbm5vdCBzdG9wIHRoZSByZXN0ICovCiAgICAgIHJldHVybiBQcm9taXNlLmFsbChDT1JFLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoa2V5KSB7CiAgICAgICAgcmV0dXJuIGtleSA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrZXkpOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXEgPSBldmVudC5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIHZhciB1cmwgPSBuZXcgVVJMKHJlcS51cmwpOwoKICAvKiBQYWdlIHZpc2l0czogZnJlc2ggY29weSBmaXJzdCAoc28gdXBkYXRlcyBhcnJpdmUpLCBzYXZlZCBjb3B5CiAgICAgd2hlbiB0aGVyZSBpcyBubyBpbnRlcm5ldCDigJQgbGV0dGVycywgd29yZHMsIHF1aXosIHRyYWNpbmcgYW5kCiAgICAgdGhlIGNvbnZlcnRlciB0aGVuIGtlZXAgd29ya2luZyBvZmZsaW5lLiAqLwogIGlmIChyZXEubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KCIuL2luZGV4Lmh0bWwiLCBjb3B5KTsgfSk7CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBjYWNoZXMubWF0Y2goIi4vaW5kZXguaHRtbCIpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICAgICAgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goIi4vIik7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgdmFyIHNhbWVTaXRlID0gdXJsLm9yaWdpbiA9PT0gc2VsZi5sb2NhdGlvbi5vcmlnaW47CiAgdmFyIGdvb2dsZUZvbnRzID0gdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ29vZ2xlYXBpcy5jb20iIHx8CiAgICAgICAgICAgICAgICAgICAgdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ3N0YXRpYy5jb20iOwogIC8qIEV2ZXJ5dGhpbmcgZWxzZSAob25saW5lIHRyYW5zbGF0aW9uLCB0aGUgTmVwYWxpIGdpcmwgdm9pY2UpCiAgICAgZ29lcyBzdHJhaWdodCB0byB0aGUgbmV0d29yaywgdW50b3VjaGVkLiAqLwogIGlmICghc2FtZVNpdGUgJiYgIWdvb2dsZUZvbnRzKSByZXR1cm47CgogIC8qIEZvbnRzLCBpY29ucyBhbmQgcGljdHVyZXM6IHNhdmVkIGNvcHkgZmlyc3QsIHJlZnJlc2ggYmVoaW5kIGl0LiAqLwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciByZWZyZXNoID0gZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIChyZXMub2sgfHwgcmVzLnR5cGUgPT09ICJvcGFxdWUiKSkgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQocmVxLCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGhpdDsgfSk7CiAgICAgIHJldHVybiBoaXQgfHwgcmVmcmVzaDsKICAgIH0pCiAgKTsKfSk7Cg== —
-   so registration only runs on the live site / local testing, and
+   The manifest + नेपाली icons make this site installable. Tapping
+   the floating ⬇ App symbol opens the app options sheet right
+   there — Add to Home Screen, or Install the app — instead of
+   jumping to the last section. Chrome / Edge / Android give a
+   real install offer via beforeinstallprompt, and choosing an
+   option shows that offer straight away. iPhone Safari gives no
+   such offer and Apple does not let a website add itself, so the
+   sheet shows the Share → Add to Home Screen → Add steps for
+   this device instead. The offline worker (sw.js) must sit at
+   the site root beside index.html — see data:application/javascript;base64,LyogTmV3YSBMaXBpIOKAlCBMZWFybiBOZXdhIExldHRlcnM6IGZyZWUgaW5zdGFsbGFibGUgYXBwIChQV0EpIHdvcmtlci4KICAgSU1QT1JUQU5UIHdoZW4gcHVibGlzaGluZzogY29weSB0aGlzIGZpbGUgdG8gdGhlIFJPT1Qgb2YgdGhlIHdlYnNpdGUKICAgYXMgInN3LmpzIiwgYmVzaWRlIGluZGV4Lmh0bWwgKGEgc2VydmljZSB3b3JrZXIgY2FuIG9ubHkgY29udHJvbAogICBwYWdlcyBhdCBvciBiZWxvdyBpdHMgb3duIGZvbGRlciwgc28gaXQgY2Fubm90IHN0YXkgaW5zaWRlIGFzc2V0cy8pLgogICBUaGUgcGFnZSByZWdpc3RlcnMgInN3LmpzIiBmcm9tIHRoZSByb290OyBpZiBpdCBpcyBtaXNzaW5nIHRoZXJlLAogICB0aGUgd2Vic2l0ZSBzdGlsbCB3b3JrcyBleGFjdGx5IGFzIGJlZm9yZSwganVzdCB3aXRob3V0IG9mZmxpbmUuICovCiJ1c2Ugc3RyaWN0IjsKCnZhciBDQUNIRSA9ICJuZXdhLWxpcGktYXBwLXYzIjsgLyogdjM6IGRhcmsgYmx1ZSBpcyBhcHAgaWNvbiBvbmx5OyB3ZWJzaXRlIGxvZ28gYmFjayB0byBvcmlnaW5hbCwgbm8gYmFkZ2UgKi8KdmFyIENPUkUgPSBbCiAgIi4vIiwKICAiLi9pbmRleC5odG1sIiwKICAiLi9hc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3QiLAogICIuL2Fzc2V0cy9hcHAtaWNvbi0xOTIucG5nIiwKICAiLi9hc3NldHMvYXBwLWljb24tNTEyLnBuZyIsCiAgIi4vYXNzZXRzL2FwcC1pY29uLW1hc2thYmxlLTUxMi5wbmciLAogICIuL2Fzc2V0cy9hcHAtaWNvbi0xODAucG5nIiwKICAiLi9hc3NldHMvTm90b1NhbnNOZXdhLVJlZ3VsYXIudHRmIiwKICAiLi9hc3NldHMvTmVwYWxpSmhhQWx3YXlzLVJlZ3VsYXIudHRmIiwKICAiLi9hc3NldHMvYmhhbnViaGFrdGEtYWNoYXJ5YS5qcGciCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgLyogYWRkIG9uZSBieSBvbmUgc28gYSBzaW5nbGUgbWlzc2luZyBmaWxlIGNhbm5vdCBzdG9wIHRoZSByZXN0ICovCiAgICAgIHJldHVybiBQcm9taXNlLmFsbChDT1JFLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoa2V5KSB7CiAgICAgICAgcmV0dXJuIGtleSA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrZXkpOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXEgPSBldmVudC5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIHZhciB1cmwgPSBuZXcgVVJMKHJlcS51cmwpOwoKICAvKiBQYWdlIHZpc2l0czogZnJlc2ggY29weSBmaXJzdCAoc28gdXBkYXRlcyBhcnJpdmUpLCBzYXZlZCBjb3B5CiAgICAgd2hlbiB0aGVyZSBpcyBubyBpbnRlcm5ldCDigJQgbGV0dGVycywgd29yZHMsIHF1aXosIHRyYWNpbmcgYW5kCiAgICAgdGhlIGNvbnZlcnRlciB0aGVuIGtlZXAgd29ya2luZyBvZmZsaW5lLiAqLwogIGlmIChyZXEubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KCIuL2luZGV4Lmh0bWwiLCBjb3B5KTsgfSk7CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBjYWNoZXMubWF0Y2goIi4vaW5kZXguaHRtbCIpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICAgICAgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goIi4vIik7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgdmFyIHNhbWVTaXRlID0gdXJsLm9yaWdpbiA9PT0gc2VsZi5sb2NhdGlvbi5vcmlnaW47CiAgdmFyIGdvb2dsZUZvbnRzID0gdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ29vZ2xlYXBpcy5jb20iIHx8CiAgICAgICAgICAgICAgICAgICAgdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ3N0YXRpYy5jb20iOwogIC8qIEV2ZXJ5dGhpbmcgZWxzZSAob25saW5lIHRyYW5zbGF0aW9uLCB0aGUgTmVwYWxpIGdpcmwgdm9pY2UpCiAgICAgZ29lcyBzdHJhaWdodCB0byB0aGUgbmV0d29yaywgdW50b3VjaGVkLiAqLwogIGlmICghc2FtZVNpdGUgJiYgIWdvb2dsZUZvbnRzKSByZXR1cm47CgogIC8qIEZvbnRzLCBpY29ucyBhbmQgcGljdHVyZXM6IHNhdmVkIGNvcHkgZmlyc3QsIHJlZnJlc2ggYmVoaW5kIGl0LiAqLwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciByZWZyZXNoID0gZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIChyZXMub2sgfHwgcmVzLnR5cGUgPT09ICJvcGFxdWUiKSkgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQocmVxLCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGhpdDsgfSk7CiAgICAgIHJldHVybiBoaXQgfHwgcmVmcmVzaDsKICAgIH0pCiAgKTsKfSk7Cg== — so
+   registration only runs on the live site / local testing, and
    silently does nothing anywhere the file is not present. */
 var deferredInstallPrompt = null;
 var appInstalled = false;
+var installStepsForced = false;
+var installSheetLastFocus = null;
 function isStandaloneApp(){
   return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
     window.navigator.standalone === true;
+}
+function installPlatform(){
+  var ua = navigator.userAgent || "";
+  if (/iphone|ipad|ipod/i.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "ios";
+  if (/android/i.test(ua)) return "android";
+  return "computer";
+}
+function refreshInstallSheet(){
+  var hint = document.getElementById("installHomeHint");
+  var steps = document.getElementById("installSteps");
+  if (!hint || !steps) return;
+  var platform = installPlatform();
+  hint.textContent = t(platform === "ios" ? "appAddHomeHintIos"
+    : platform === "android" ? "appAddHomeHintAndroid" : "appAddHomeHintComputer");
+  document.getElementById("installClose").setAttribute("aria-label", t("appSheetClose"));
+  var titleKey = platform === "ios" ? "appIosTitle"
+    : platform === "android" ? "appAndroidTitle" : "appComputerTitle";
+  var stepKeys = platform === "ios"
+    ? ["appIosStep1", "appIosStep2", "appIosStep3"]
+    : platform === "android"
+    ? ["appAndroidStep1", "appAndroidStep2", "appAndroidStep3"]
+    : ["appComputerStep1", "appComputerStep2", "appComputerStep3"];
+  document.getElementById("installStepsTitle").textContent = t(titleKey);
+  document.getElementById("installStepsList").innerHTML = stepKeys.map(function(k){
+    return "<li><span>" + t(k) + "</span></li>";
+  }).join("");
+  document.getElementById("installNote").textContent =
+    platform === "ios" ? t("appIosNote") : "";
+  /* with a real install offer waiting, choosing an option installs
+     directly, so the steps stay hidden until they are needed */
+  steps.hidden = !!deferredInstallPrompt && !installStepsForced;
+}
+function openInstallSheet(forceSteps){
+  var backdrop = document.getElementById("installBackdrop");
+  if (!backdrop) return;
+  installStepsForced = !!forceSteps;
+  refreshInstallSheet();
+  if (backdrop.hidden){
+    installSheetLastFocus = document.activeElement;
+    backdrop.hidden = false;
+    document.body.classList.add("install-open");
+  }
+  var first = document.getElementById("installOptionHome");
+  if (first) first.focus({preventScroll:true});
+}
+function closeInstallSheet(){
+  var backdrop = document.getElementById("installBackdrop");
+  if (!backdrop || backdrop.hidden) return;
+  backdrop.hidden = true;
+  document.body.classList.remove("install-open");
+  if (installSheetLastFocus && installSheetLastFocus.focus)
+    installSheetLastFocus.focus({preventScroll:true});
+  installSheetLastFocus = null;
+}
+function showInstallSteps(){
+  installStepsForced = true;
+  refreshInstallSheet();
+  var steps = document.getElementById("installSteps");
+  if (!steps) return;
+  steps.classList.remove("flash");
+  void steps.offsetWidth; /* restart the highlight */
+  steps.classList.add("flash");
+  window.setTimeout(function(){ steps.classList.remove("flash"); }, 1600);
+  var reduce = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  steps.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"nearest"});
 }
 function updateInstallStatus(){
   var btn = document.getElementById("installBtn");
@@ -5691,15 +5918,20 @@ function updateInstallStatus(){
     btn.hidden = true;
     if (fab) fab.hidden = true;
     status.textContent = t("appUsing");
+    closeInstallSheet();
   } else if (appInstalled){
     btn.hidden = true;
     if (fab) fab.hidden = true;
     status.textContent = t("appInstalled");
+    closeInstallSheet();
   } else {
-    btn.hidden = !deferredInstallPrompt;
+    /* the Install button always shows: it opens the options sheet
+       even when the browser has not offered a direct install */
+    btn.hidden = false;
     if (fab) fab.hidden = false;
     status.textContent = "";
   }
+  refreshInstallSheet();
 }
 window.addEventListener("beforeinstallprompt", function(e){
   e.preventDefault();
@@ -5713,29 +5945,65 @@ window.addEventListener("appinstalled", function(){
 });
 /* show the browser's own install offer, when it has given one;
    returns false when there is none (iPhone Safari, or the offer was
-   already used), so the caller can show the steps instead */
+   already used), so the caller can show the steps instead. If the
+   person says no to the offer, the options sheet comes back with
+   the steps showing, so Add to Home Screen is still one tap away. */
 function promptInstall(){
   if (!deferredInstallPrompt) return false;
   var promptEvent = deferredInstallPrompt;
   deferredInstallPrompt = null;
-  var showInstall = promptEvent.prompt; /* browser install offer, not a dialog */
-  showInstall.call(promptEvent);
-  if (promptEvent.userChoice) promptEvent.userChoice.then(function(){
+  try {
+    var showInstall = promptEvent.prompt; /* browser install offer, not a dialog */
+    showInstall.call(promptEvent);
+  } catch (err) {
     updateInstallStatus();
+    return false;
+  }
+  if (promptEvent.userChoice) promptEvent.userChoice.then(function(choice){
+    updateInstallStatus();
+    if (choice && choice.outcome !== "accepted" && !appInstalled)
+      openInstallSheet(true);
   });
   updateInstallStatus();
   return true;
 }
-document.getElementById("installBtn").addEventListener("click", promptInstall);
-/* the floating download symbol at the top: install straight away
-   when the browser allows it, otherwise open Get the app (last
-   section) where the steps for this phone/computer are written */
+/* choosing Add to Home Screen or Install the app in the sheet:
+   install directly when the browser allows it, otherwise bring
+   the steps for this device into view */
+function chooseInstallOption(){
+  if (promptInstall()){
+    closeInstallSheet();
+    return;
+  }
+  showInstallSteps();
+}
+document.getElementById("installOptionHome")
+  .addEventListener("click", chooseInstallOption);
+document.getElementById("installOptionInstall")
+  .addEventListener("click", chooseInstallOption);
+document.getElementById("installClose")
+  .addEventListener("click", closeInstallSheet);
+document.getElementById("installLater")
+  .addEventListener("click", closeInstallSheet);
+document.getElementById("installBackdrop")
+  .addEventListener("click", function(e){
+    if (e.target === this) closeInstallSheet();
+  });
+document.addEventListener("keydown", function(e){
+  var backdrop = document.getElementById("installBackdrop");
+  if (e.key === "Escape" && backdrop && !backdrop.hidden) closeInstallSheet();
+});
+/* Install button in Get the app: direct install when the browser
+   offers it, otherwise the same options sheet */
+document.getElementById("installBtn").addEventListener("click", function(){
+  if (promptInstall()) return;
+  openInstallSheet(false);
+});
+/* the floating download symbol at the top: tapping it gives the
+   options — Add to Home Screen / Install the app — right there */
 document.getElementById("appFab").addEventListener("click", function(){
   if (menuOpen) setMenuOpen(false, false);
-  if (promptInstall()) return;
-  if (openSection("app", true)){
-    try { history.replaceState(null, "", "#app"); } catch(err){}
-  }
+  openInstallSheet(false);
 });
 if ("serviceWorker" in navigator &&
     (location.hostname === "newalipi.github.io" ||
