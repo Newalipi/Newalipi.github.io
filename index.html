@@ -1146,6 +1146,49 @@
     section.accordion-section{scroll-margin-top:58px}
     .detail{scroll-margin-top:58px}
   }
+
+  /* ---------- floating download-app symbol at the top ----------
+     The app download option lives at the top now, not last in the
+     menu: a small floating pill that stays in place while the page
+     scrolls under it. On phones it sits top-left, opposite the ☰
+     button, clear of the centred logo; on wider screens top-right,
+     with room reserved in the language bar and the sticky section
+     menu so nothing slides underneath it. Tapping it installs the
+     app directly when the browser offers that, and otherwise opens
+     the Get the app section with the steps for that device. */
+  .app-fab{
+    display:inline-flex;position:fixed;z-index:60;
+    top:max(10px,env(safe-area-inset-top,0px));
+    left:max(12px,env(safe-area-inset-left,0px));
+    height:44px;min-height:44px;padding:0 14px 0 12px;
+    align-items:center;justify-content:center;gap:6px;
+    border:1px solid var(--crimson);border-radius:999px;
+    background:var(--crimson);color:var(--on-crimson);
+    box-shadow:0 10px 26px rgba(25,28,46,.28);
+    font-weight:800;font-size:.98rem;line-height:1;
+    transition:transform .15s ease;
+  }
+  .app-fab svg{width:19px;height:19px;flex:0 0 auto}
+  .app-fab:hover{transform:translateY(-1px)}
+  .app-fab:active{transform:scale(.97)}
+  .app-fab[hidden]{display:none}
+  /* already inside the installed app: no download symbol needed */
+  @media (display-mode:standalone){ .app-fab{display:none!important} }
+  /* smallest phones: symbol only, so the centred logo keeps its room */
+  @media (max-width:380px){
+    .app-fab{width:44px;padding:0}
+    .app-fab-label{display:none}
+  }
+  @media (min-width:701px){
+    .app-fab{
+      left:auto;
+      right:max(16px,env(safe-area-inset-right,0px));
+      top:max(12px,env(safe-area-inset-top,0px));
+    }
+    .langbar-inner,.nav-inner{
+      padding-right:max(124px,env(safe-area-inset-right,0px));
+    }
+  }
 </style>
 <link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="apple-touch-icon" href="icon.svg?v=2"><meta name="apple-mobile-web-app-title" content="Newa Lipi"></head>
 <body>
@@ -1164,6 +1207,19 @@
   <div id="menuSettings"></div>
   <div id="menuSections"></div>
 </div>
+
+<!-- floating download-app symbol at the top (not last in the menu):
+     stays floating while scrolling; the script installs the app
+     directly when the browser offers it, else opens Get the app -->
+<button type="button" class="app-fab" id="appFab"
+  aria-label="Download the app — free" title="Download the app — free">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M12 3v11"/><path d="m7 10 5 5 5-5"/>
+    <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+  </svg>
+  <span class="app-fab-label" data-i18n="appFab">App</span>
+</button>
 
 <div class="langbar">
   <div class="wrap langbar-inner">
@@ -1282,7 +1338,8 @@
     <a href="#converter" data-i18n="navConverter">Converter</a>
     <a class="nav-india" href="#nepali-india"><span class="flag-in" aria-hidden="true">🇮🇳</span><span data-i18n="navIndia">Nepali (India)</span></a>
     <a href="#about" data-i18n="navAbout">About the script</a>
-    <a href="#app" data-i18n="navApp">Get the app</a>
+    <!-- no Get the app link last here: the floating download symbol
+         at the top is the app download option now -->
   </div>
 </nav>
 
@@ -1807,6 +1864,8 @@ var STR = {
   navConverter:{en:"Converter",ne:"रूपान्तरक",hi:"कन्वर्टर",bn:"কনভার্টার"},
   navAbout:{en:"About the script",ne:"लिपिबारे",hi:"लिपि के बारे में",bn:"লিপি সম্পর্কে"},
   navApp:{en:"Get the app",ne:"एप पाउनुहोस्",hi:"ऐप पाएँ",bn:"অ্যাপ পান"},
+  appFab:{en:"App",ne:"एप",hi:"ऐप",bn:"অ্যাপ"},
+  appFabLabel:{en:"Download the app — free",ne:"एप डाउनलोड गर्नुहोस् — निःशुल्क",hi:"ऐप डाउनलोड करें — मुफ़्त",bn:"অ্যাপ ডাউনলোড করুন — বিনামূল্যে"},
   appTitle:{en:"Get the app — free",ne:"एप पाउनुहोस् — निःशुल्क",hi:"ऐप पाएँ — मुफ़्त",bn:"অ্যাপ পান — বিনামূল্যে"},
   appIntro:{en:"This website is also an app. No cost, no Play Store, no App Store, no account. Install it once and the नेपाली icon sits on your home screen like any other app, opening full screen. Letters, words, quiz, tracing and the converter keep working without internet after the first open; online translation and the Nepali girl voice need internet.",ne:"यो वेबसाइट एप पनि हो। पैसा लाग्दैन, प्ले स्टोर चाहिँदैन, एप स्टोर चाहिँदैन, खाता चाहिँदैन। एक पटक इन्स्टल गर्नुहोस्, अनि नेपाली आइकन तपाईंको होम स्क्रिनमा अरू एपझैँ बस्छ र पूरै स्क्रिनमा खुल्छ। पहिलो पटक खोलेपछि अक्षर, शब्द, प्रश्नोत्तरी, लेखाइ र रूपान्तरक इन्टरनेटबिनै चल्छन्; अनलाइन अनुवाद र नेपाली केटीको आवाजका लागि इन्टरनेट चाहिन्छ।",hi:"यह वेबसाइट एक ऐप भी है। कोई खर्च नहीं, कोई Play Store नहीं, कोई App Store नहीं, कोई खाता नहीं। एक बार इंस्टॉल कीजिए, फिर नेपाली आइकन आपकी होम स्क्रीन पर किसी भी ऐप की तरह रहेगा और पूरी स्क्रीन में खुलेगा। पहली बार खोलने के बाद अक्षर, शब्द, प्रश्नोत्तरी, लेखन अभ्यास और कन्वर्टर बिना इंटरनेट के चलते हैं; ऑनलाइन अनुवाद और नेपाली लड़की की आवाज़ के लिए इंटरनेट चाहिए।",bn:"এই ওয়েবসাইট একটি অ্যাপও। কোনো খরচ নেই, Play Store নেই, App Store নেই, অ্যাকাউন্ট নেই। একবার ইনস্টল করুন, তাহলে नेपाली আইকন আপনার হোম স্ক্রিনে অন্য যেকোনো অ্যাপের মতো থাকবে আর পুরো স্ক্রিনে খুলবে। প্রথমবার খোলার পর অক্ষর, শব্দ, কুইজ, লেখার অনুশীলন ও কনভার্টার ইন্টারনেট ছাড়াই চলবে; অনলাইন অনুবাদ ও নেপালি মেয়ের কণ্ঠের জন্য ইন্টারনেট লাগবে।"},
   appCardText:{en:"Same name, same नेपाली logo as this website. Newa Lipi · Created by Pratyaksha.",ne:"यही वेबसाइटकै नाम, यही नेपाली लोगो। Newa Lipi · Created by Pratyaksha.",hi:"इसी वेबसाइट का नाम, यही नेपाली लोगो। Newa Lipi · Created by Pratyaksha.",bn:"এই ওয়েবসাইটেরই নাম, এই नेपाली লোগো। Newa Lipi · Created by Pratyaksha."},
@@ -2288,6 +2347,11 @@ function applyLanguage(mode){
   document.getElementById("letterSearch").setAttribute("aria-label", t("ariaSearchLetters"));
   document.getElementById("indiaSearch").setAttribute("aria-label", t("ariaSearchIndia"));
   document.getElementById("mainNav").setAttribute("aria-label", t("ariaSections"));
+  var appFabEl = document.getElementById("appFab");
+  if (appFabEl){
+    appFabEl.setAttribute("aria-label", t("appFabLabel"));
+    appFabEl.title = t("appFabLabel");
+  }
   document.getElementById("scriptChoice").setAttribute("aria-label", t("ariaScriptChoice"));
   document.getElementById("letterTabs").setAttribute("aria-label", t("ariaLetterGroups"));
   document.getElementById("indiaCatTabs").setAttribute("aria-label", t("ariaIndiaCats"));
@@ -5605,9 +5669,10 @@ function fallbackCopy(text, done, failed){
 /* ============ free installable app (PWA, no app store) ============
    The manifest + नेपाली icons make this site installable. Chrome /
    Edge / Android offer a real install offer via beforeinstallprompt,
-   shown as the Install button in the Get the app section; iPhone
-   Safari has no such offer, so the section shows the Share →
-   Add to Home Screen steps instead. The offline worker (sw.js)
+   used by the floating download symbol at the top and the Install
+   button in the Get the app section; iPhone Safari has no such
+   offer, so tapping the symbol opens that section, which shows the
+   Share → Add to Home Screen steps instead. The offline worker (sw.js)
    must sit at the site root beside index.html — see data:application/javascript;base64,LyogTmV3YSBMaXBpIOKAlCBMZWFybiBOZXdhIExldHRlcnM6IGZyZWUgaW5zdGFsbGFibGUgYXBwIChQV0EpIHdvcmtlci4KICAgSU1QT1JUQU5UIHdoZW4gcHVibGlzaGluZzogY29weSB0aGlzIGZpbGUgdG8gdGhlIFJPT1Qgb2YgdGhlIHdlYnNpdGUKICAgYXMgInN3LmpzIiwgYmVzaWRlIGluZGV4Lmh0bWwgKGEgc2VydmljZSB3b3JrZXIgY2FuIG9ubHkgY29udHJvbAogICBwYWdlcyBhdCBvciBiZWxvdyBpdHMgb3duIGZvbGRlciwgc28gaXQgY2Fubm90IHN0YXkgaW5zaWRlIGFzc2V0cy8pLgogICBUaGUgcGFnZSByZWdpc3RlcnMgInN3LmpzIiBmcm9tIHRoZSByb290OyBpZiBpdCBpcyBtaXNzaW5nIHRoZXJlLAogICB0aGUgd2Vic2l0ZSBzdGlsbCB3b3JrcyBleGFjdGx5IGFzIGJlZm9yZSwganVzdCB3aXRob3V0IG9mZmxpbmUuICovCiJ1c2Ugc3RyaWN0IjsKCnZhciBDQUNIRSA9ICJuZXdhLWxpcGktYXBwLXYzIjsgLyogdjM6IGRhcmsgYmx1ZSBpcyBhcHAgaWNvbiBvbmx5OyB3ZWJzaXRlIGxvZ28gYmFjayB0byBvcmlnaW5hbCwgbm8gYmFkZ2UgKi8KdmFyIENPUkUgPSBbCiAgIi4vIiwKICAiLi9pbmRleC5odG1sIiwKICAiLi9hc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3QiLAogICIuL2Fzc2V0cy9hcHAtaWNvbi0xOTIucG5nIiwKICAiLi9hc3NldHMvYXBwLWljb24tNTEyLnBuZyIsCiAgIi4vYXNzZXRzL2FwcC1pY29uLW1hc2thYmxlLTUxMi5wbmciLAogICIuL2Fzc2V0cy9hcHAtaWNvbi0xODAucG5nIiwKICAiLi9hc3NldHMvTm90b1NhbnNOZXdhLVJlZ3VsYXIudHRmIiwKICAiLi9hc3NldHMvTmVwYWxpSmhhQWx3YXlzLVJlZ3VsYXIudHRmIiwKICAiLi9hc3NldHMvYmhhbnViaGFrdGEtYWNoYXJ5YS5qcGciCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgLyogYWRkIG9uZSBieSBvbmUgc28gYSBzaW5nbGUgbWlzc2luZyBmaWxlIGNhbm5vdCBzdG9wIHRoZSByZXN0ICovCiAgICAgIHJldHVybiBQcm9taXNlLmFsbChDT1JFLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoa2V5KSB7CiAgICAgICAgcmV0dXJuIGtleSA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrZXkpOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXEgPSBldmVudC5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIHZhciB1cmwgPSBuZXcgVVJMKHJlcS51cmwpOwoKICAvKiBQYWdlIHZpc2l0czogZnJlc2ggY29weSBmaXJzdCAoc28gdXBkYXRlcyBhcnJpdmUpLCBzYXZlZCBjb3B5CiAgICAgd2hlbiB0aGVyZSBpcyBubyBpbnRlcm5ldCDigJQgbGV0dGVycywgd29yZHMsIHF1aXosIHRyYWNpbmcgYW5kCiAgICAgdGhlIGNvbnZlcnRlciB0aGVuIGtlZXAgd29ya2luZyBvZmZsaW5lLiAqLwogIGlmIChyZXEubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KCIuL2luZGV4Lmh0bWwiLCBjb3B5KTsgfSk7CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBjYWNoZXMubWF0Y2goIi4vaW5kZXguaHRtbCIpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICAgICAgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goIi4vIik7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgdmFyIHNhbWVTaXRlID0gdXJsLm9yaWdpbiA9PT0gc2VsZi5sb2NhdGlvbi5vcmlnaW47CiAgdmFyIGdvb2dsZUZvbnRzID0gdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ29vZ2xlYXBpcy5jb20iIHx8CiAgICAgICAgICAgICAgICAgICAgdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ3N0YXRpYy5jb20iOwogIC8qIEV2ZXJ5dGhpbmcgZWxzZSAob25saW5lIHRyYW5zbGF0aW9uLCB0aGUgTmVwYWxpIGdpcmwgdm9pY2UpCiAgICAgZ29lcyBzdHJhaWdodCB0byB0aGUgbmV0d29yaywgdW50b3VjaGVkLiAqLwogIGlmICghc2FtZVNpdGUgJiYgIWdvb2dsZUZvbnRzKSByZXR1cm47CgogIC8qIEZvbnRzLCBpY29ucyBhbmQgcGljdHVyZXM6IHNhdmVkIGNvcHkgZmlyc3QsIHJlZnJlc2ggYmVoaW5kIGl0LiAqLwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciByZWZyZXNoID0gZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIChyZXMub2sgfHwgcmVzLnR5cGUgPT09ICJvcGFxdWUiKSkgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQocmVxLCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGhpdDsgfSk7CiAgICAgIHJldHVybiBoaXQgfHwgcmVmcmVzaDsKICAgIH0pCiAgKTsKfSk7Cg== —
    so registration only runs on the live site / local testing, and
    silently does nothing anywhere the file is not present. */
@@ -5620,15 +5685,19 @@ function isStandaloneApp(){
 function updateInstallStatus(){
   var btn = document.getElementById("installBtn");
   var status = document.getElementById("installStatus");
+  var fab = document.getElementById("appFab");
   if (!btn || !status) return;
   if (isStandaloneApp()){
     btn.hidden = true;
+    if (fab) fab.hidden = true;
     status.textContent = t("appUsing");
   } else if (appInstalled){
     btn.hidden = true;
+    if (fab) fab.hidden = true;
     status.textContent = t("appInstalled");
   } else {
     btn.hidden = !deferredInstallPrompt;
+    if (fab) fab.hidden = false;
     status.textContent = "";
   }
 }
@@ -5642,8 +5711,11 @@ window.addEventListener("appinstalled", function(){
   deferredInstallPrompt = null;
   updateInstallStatus();
 });
-document.getElementById("installBtn").addEventListener("click", function(){
-  if (!deferredInstallPrompt) return;
+/* show the browser's own install offer, when it has given one;
+   returns false when there is none (iPhone Safari, or the offer was
+   already used), so the caller can show the steps instead */
+function promptInstall(){
+  if (!deferredInstallPrompt) return false;
   var promptEvent = deferredInstallPrompt;
   deferredInstallPrompt = null;
   var showInstall = promptEvent.prompt; /* browser install offer, not a dialog */
@@ -5652,6 +5724,18 @@ document.getElementById("installBtn").addEventListener("click", function(){
     updateInstallStatus();
   });
   updateInstallStatus();
+  return true;
+}
+document.getElementById("installBtn").addEventListener("click", promptInstall);
+/* the floating download symbol at the top: install straight away
+   when the browser allows it, otherwise open Get the app (last
+   section) where the steps for this phone/computer are written */
+document.getElementById("appFab").addEventListener("click", function(){
+  if (menuOpen) setMenuOpen(false, false);
+  if (promptInstall()) return;
+  if (openSection("app", true)){
+    try { history.replaceState(null, "", "#app"); } catch(err){}
+  }
 });
 if ("serviceWorker" in navigator &&
     (location.hostname === "newalipi.github.io" ||
