@@ -1202,7 +1202,7 @@
   .install-backdrop[hidden]{display:none}
   .install-sheet{
     position:relative;background:var(--surface);color:var(--ink);
-    width:100%;max-width:480px;max-height:92dvh;overflow:auto;
+    width:100%;max-width:480px;max-height:92vh;max-height:92dvh;overflow:auto;
     border-radius:24px 24px 0 0;box-shadow:var(--shadow);
     padding:20px 20px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     animation:install-up .22s ease;
@@ -1242,6 +1242,7 @@
   }
   .install-option .opt-icon svg{width:22px;height:22px}
   .install-option .opt-chevron{margin-left:auto;flex:0 0 auto;font-size:1.3rem;line-height:1;opacity:.75}
+  .install-option[hidden]{display:none}
   .install-option.primary{background:var(--crimson);border-color:var(--crimson);color:var(--on-crimson)}
   .install-option.primary small{color:inherit;opacity:.88}
   .install-option.primary .opt-icon{background:rgba(255,255,255,.2);color:inherit}
@@ -1265,6 +1266,22 @@
   .install-note{margin:12px 0 0;color:var(--muted);font-size:.95rem;line-height:1.5}
   .install-note:empty{display:none}
   .install-later{width:100%;justify-content:center;margin-top:14px;min-height:50px}
+  /* iPhone: Apple gives no install button a website can press, so
+     tapping Add to Home Screen switches the sheet to these steps
+     only — a visible change, big numbered taps, and an arrow
+     pointing down to Safari's own Share button below the page. */
+  .install-sheet.steps-only .install-options,
+  .install-sheet.steps-only .install-sheet-intro{display:none}
+  .install-sheet.steps-only .install-steps{margin-top:16px}
+  .install-share-arrow{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin-top:14px;padding:12px 14px;border-radius:16px;text-align:center;
+    background:var(--crimson);color:var(--on-crimson);font-weight:800;line-height:1.35;
+  }
+  .install-share-arrow[hidden]{display:none}
+  .install-share-arrow .arrow-down{font-size:1.5rem;line-height:1;animation:install-bounce 1s ease-in-out infinite}
+  @keyframes install-bounce{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+  @media (prefers-reduced-motion:reduce){ .install-share-arrow .arrow-down{animation:none} }
 </style>
 <link rel="icon" type="image/svg+xml" href="icon.svg?v=2"><link rel="apple-touch-icon" href="icon.svg?v=2"><meta name="apple-mobile-web-app-title" content="Newa Lipi"></head>
 <body>
@@ -1788,7 +1805,7 @@
         <p data-i18n="appCardText">Same name, same नेपाली logo as this website. Newa Lipi · Created by Pratyaksha.</p>
       </div>
     </div>
-    <p class="install-sheet-intro" data-i18n="appSheetIntro">Choose an option:</p>
+    <p class="install-sheet-intro" id="installSheetIntro">Choose an option:</p>
     <div class="install-options">
       <button type="button" class="install-option primary" id="installOptionHome">
         <span class="opt-icon" aria-hidden="true">
@@ -1823,6 +1840,11 @@
       <h3 id="installStepsTitle"></h3>
       <ol id="installStepsList"></ol>
       <p class="install-note" id="installNote"></p>
+    </div>
+    <div class="install-share-arrow" id="installShareArrow" hidden>
+      <span class="arrow-down" aria-hidden="true">⬇</span>
+      <span id="installShareArrowText"></span>
+      <span class="arrow-down" aria-hidden="true">⬇</span>
     </div>
     <button type="button" class="btn btn-ghost install-later" id="installLater"
       data-i18n="appLater">Later</button>
@@ -2023,10 +2045,13 @@ var STR = {
   appInstallHint:{en:"Full screen, free, works offline after first open",ne:"पूरै स्क्रिन, निःशुल्क, पहिलो पटक खोलेपछि इन्टरनेटबिना पनि चल्छ",hi:"पूरी स्क्रीन, मुफ़्त, पहली बार खोलने के बाद बिना इंटरनेट भी चलता है",bn:"পুরো স্ক্রিন, বিনামূল্যে, প্রথমবার খোলার পর ইন্টারনেট ছাড়াও চলে"},
   appLater:{en:"Later",ne:"पछि",hi:"बाद में",bn:"পরে"},
   appSheetClose:{en:"Close",ne:"बन्द गर्नुहोस्",hi:"बंद करें",bn:"বন্ধ করুন"},
-  appIosStep1:{en:'Tap <strong>Share</strong> in Safari — the square with an arrow ↑',ne:'Safari मा <strong>Share</strong> छुनुहोस् — तीर भएको वर्ग ↑',hi:'Safari में <strong>Share</strong> दबाएँ — तीर वाला वर्ग ↑',bn:'Safari-তে <strong>Share</strong> ছুঁন — তীরসহ বর্গ ↑'},
+  appIosStep1:{en:'Tap <strong>Share</strong> at the <strong>bottom of Safari</strong> — the square with an arrow ↑ (iPad: top right)',ne:'Safari मा <strong>Share</strong> छुनुहोस् — तीर भएको वर्ग ↑',hi:'Safari में <strong>Share</strong> दबाएँ — तीर वाला वर्ग ↑',bn:'Safari-তে <strong>Share</strong> ছুঁন — তীরসহ বর্গ ↑'},
   appIosStep2:{en:'Tap <strong>Add to Home Screen</strong>',ne:'<strong>Add to Home Screen</strong> छुनुहोस्',hi:'<strong>Add to Home Screen</strong> दबाएँ',bn:'<strong>Add to Home Screen</strong> ছুঁন'},
   appIosStep3:{en:'Tap <strong>Add</strong> — the नेपाली icon comes on your home screen',ne:'<strong>Add</strong> छुनुहोस् — नेपाली आइकन होम स्क्रिनमा आउँछ',hi:'<strong>Add</strong> दबाएँ — नेपाली आइकन होम स्क्रीन पर आ जाएगा',bn:'<strong>Add</strong> ছুঁন — नेपाली আইকন হোম স্ক্রিনে আসবে'},
   appIosNote:{en:"Apple does not let a website add itself to the home screen, so Safari asks you to do these 3 taps. After that, it opens like an app.",ne:"Apple ले वेबसाइटलाई आफैँ होम स्क्रिनमा थपिन दिँदैन, त्यसैले Safari ले यी ३ छुवाइ तपाईंलाई गर्न भन्छ। त्यसपछि यो एपझैँ खुल्छ।",hi:"Apple किसी वेबसाइट को खुद होम स्क्रीन पर जुड़ने नहीं देता, इसलिए Safari आपसे ये 3 टैप करवाता है। उसके बाद यह ऐप की तरह खुलता है।",bn:"Apple কোনো ওয়েবসাইটকে নিজে থেকে হোম স্ক্রিনে যোগ হতে দেয় না, তাই Safari আপনাকে এই ৩টি ছোঁয়া দিতে বলে। তারপর এটি অ্যাপের মতো খোলে।"},
+  appIosDoNow:{en:"On iPhone, do these 3 taps now:",ne:"आईफोनमा अहिले यी ३ छुवाइ गर्नुहोस्:",hi:"iPhone पर अभी ये 3 टैप करें:",bn:"iPhone-এ এখন এই ৩টি ছোঁয়া দিন:"},
+  appIosShareWhere:{en:"Safari Share button is below, at the bottom of the screen",ne:"Safari को Share बटन तल, स्क्रिनको पुछारमा छ",hi:"Safari का Share बटन नीचे, स्क्रीन के सबसे नीचे है",bn:"Safari-র Share বোতাম নিচে, স্ক্রিনের একদম নিচে"},
+  appIosOpenSafari:{en:"Safari is the surest way on iPhone. Open Safari, go to newalipi.github.io, then do the 3 taps above.",ne:"आईफोनमा Safari नै सबैभन्दा पक्का बाटो हो। Safari खोल्नुहोस्, newalipi.github.io मा जानुहोस्, अनि माथिका ३ छुवाइ गर्नुहोस्।",hi:"iPhone पर Safari ही सबसे पक्का रास्ता है। Safari खोलें, newalipi.github.io पर जाएँ, फिर ऊपर के 3 टैप करें।",bn:"iPhone-এ Safari-ই সবচেয়ে নিশ্চিত পথ। Safari খুলুন, newalipi.github.io-তে যান, তারপর ওপরের ৩টি ছোঁয়া দিন।"},
   appAndroidStep1:{en:'Tap the <strong>⋮</strong> menu in Chrome',ne:'Chrome मा <strong>⋮</strong> मेनु छुनुहोस्',hi:'Chrome में <strong>⋮</strong> मेनू दबाएँ',bn:'Chrome-এ <strong>⋮</strong> মেনু ছুঁন'},
   appAndroidStep2:{en:'Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>',ne:'<strong>Install app</strong> वा <strong>Add to Home screen</strong> छुनुहोस्',hi:'<strong>Install app</strong> या <strong>Add to Home screen</strong> दबाएँ',bn:'<strong>Install app</strong> বা <strong>Add to Home screen</strong> ছুঁন'},
   appAndroidStep3:{en:'Tap <strong>Install</strong> / <strong>Add</strong> — the नेपाली icon comes on your home screen',ne:'<strong>Install</strong> / <strong>Add</strong> छुनुहोस् — नेपाली आइकन होम स्क्रिनमा आउँछ',hi:'<strong>Install</strong> / <strong>Add</strong> दबाएँ — नेपाली आइकन होम स्क्रीन पर आ जाएगा',bn:'<strong>Install</strong> / <strong>Add</strong> ছুঁন — नेपाली আইকন হোম স্ক্রিনে আসবে'},
@@ -5831,7 +5856,7 @@ function fallbackCopy(text, done, failed){
    such offer and Apple does not let a website add itself, so the
    sheet shows the Share → Add to Home Screen → Add steps for
    this device instead. The offline worker (sw.js) must sit at
-   the site root beside index.html — see data:application/javascript;base64,LyogTmV3YSBMaXBpIOKAlCBMZWFybiBOZXdhIExldHRlcnM6IGZyZWUgaW5zdGFsbGFibGUgYXBwIChQV0EpIHdvcmtlci4KICAgSU1QT1JUQU5UIHdoZW4gcHVibGlzaGluZzogY29weSB0aGlzIGZpbGUgdG8gdGhlIFJPT1Qgb2YgdGhlIHdlYnNpdGUKICAgYXMgInN3LmpzIiwgYmVzaWRlIGluZGV4Lmh0bWwgKGEgc2VydmljZSB3b3JrZXIgY2FuIG9ubHkgY29udHJvbAogICBwYWdlcyBhdCBvciBiZWxvdyBpdHMgb3duIGZvbGRlciwgc28gaXQgY2Fubm90IHN0YXkgaW5zaWRlIGFzc2V0cy8pLgogICBUaGUgcGFnZSByZWdpc3RlcnMgInN3LmpzIiBmcm9tIHRoZSByb290OyBpZiBpdCBpcyBtaXNzaW5nIHRoZXJlLAogICB0aGUgd2Vic2l0ZSBzdGlsbCB3b3JrcyBleGFjdGx5IGFzIGJlZm9yZSwganVzdCB3aXRob3V0IG9mZmxpbmUuICovCiJ1c2Ugc3RyaWN0IjsKCnZhciBDQUNIRSA9ICJuZXdhLWxpcGktYXBwLXYzIjsgLyogdjM6IGRhcmsgYmx1ZSBpcyBhcHAgaWNvbiBvbmx5OyB3ZWJzaXRlIGxvZ28gYmFjayB0byBvcmlnaW5hbCwgbm8gYmFkZ2UgKi8KdmFyIENPUkUgPSBbCiAgIi4vIiwKICAiLi9pbmRleC5odG1sIiwKICAiLi9hc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3QiLAogICIuL2Fzc2V0cy9hcHAtaWNvbi0xOTIucG5nIiwKICAiLi9hc3NldHMvYXBwLWljb24tNTEyLnBuZyIsCiAgIi4vYXNzZXRzL2FwcC1pY29uLW1hc2thYmxlLTUxMi5wbmciLAogICIuL2Fzc2V0cy9hcHAtaWNvbi0xODAucG5nIiwKICAiLi9hc3NldHMvTm90b1NhbnNOZXdhLVJlZ3VsYXIudHRmIiwKICAiLi9hc3NldHMvTmVwYWxpSmhhQWx3YXlzLVJlZ3VsYXIudHRmIiwKICAiLi9hc3NldHMvYmhhbnViaGFrdGEtYWNoYXJ5YS5qcGciCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgLyogYWRkIG9uZSBieSBvbmUgc28gYSBzaW5nbGUgbWlzc2luZyBmaWxlIGNhbm5vdCBzdG9wIHRoZSByZXN0ICovCiAgICAgIHJldHVybiBQcm9taXNlLmFsbChDT1JFLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoa2V5KSB7CiAgICAgICAgcmV0dXJuIGtleSA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrZXkpOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXEgPSBldmVudC5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIHZhciB1cmwgPSBuZXcgVVJMKHJlcS51cmwpOwoKICAvKiBQYWdlIHZpc2l0czogZnJlc2ggY29weSBmaXJzdCAoc28gdXBkYXRlcyBhcnJpdmUpLCBzYXZlZCBjb3B5CiAgICAgd2hlbiB0aGVyZSBpcyBubyBpbnRlcm5ldCDigJQgbGV0dGVycywgd29yZHMsIHF1aXosIHRyYWNpbmcgYW5kCiAgICAgdGhlIGNvbnZlcnRlciB0aGVuIGtlZXAgd29ya2luZyBvZmZsaW5lLiAqLwogIGlmIChyZXEubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KCIuL2luZGV4Lmh0bWwiLCBjb3B5KTsgfSk7CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBjYWNoZXMubWF0Y2goIi4vaW5kZXguaHRtbCIpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICAgICAgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goIi4vIik7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgdmFyIHNhbWVTaXRlID0gdXJsLm9yaWdpbiA9PT0gc2VsZi5sb2NhdGlvbi5vcmlnaW47CiAgdmFyIGdvb2dsZUZvbnRzID0gdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ29vZ2xlYXBpcy5jb20iIHx8CiAgICAgICAgICAgICAgICAgICAgdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ3N0YXRpYy5jb20iOwogIC8qIEV2ZXJ5dGhpbmcgZWxzZSAob25saW5lIHRyYW5zbGF0aW9uLCB0aGUgTmVwYWxpIGdpcmwgdm9pY2UpCiAgICAgZ29lcyBzdHJhaWdodCB0byB0aGUgbmV0d29yaywgdW50b3VjaGVkLiAqLwogIGlmICghc2FtZVNpdGUgJiYgIWdvb2dsZUZvbnRzKSByZXR1cm47CgogIC8qIEZvbnRzLCBpY29ucyBhbmQgcGljdHVyZXM6IHNhdmVkIGNvcHkgZmlyc3QsIHJlZnJlc2ggYmVoaW5kIGl0LiAqLwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciByZWZyZXNoID0gZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIChyZXMub2sgfHwgcmVzLnR5cGUgPT09ICJvcGFxdWUiKSkgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQocmVxLCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGhpdDsgfSk7CiAgICAgIHJldHVybiBoaXQgfHwgcmVmcmVzaDsKICAgIH0pCiAgKTsKfSk7Cg== — so
+   the site root beside index.html — see data:application/javascript;base64,LyogTmV3YSBMaXBpIOKAlCBMZWFybiBOZXdhIExldHRlcnM6IGZyZWUgaW5zdGFsbGFibGUgYXBwIChQV0EpIHdvcmtlci4KICAgSU1QT1JUQU5UIHdoZW4gcHVibGlzaGluZzogY29weSB0aGlzIGZpbGUgdG8gdGhlIFJPT1Qgb2YgdGhlIHdlYnNpdGUKICAgYXMgInN3LmpzIiwgYmVzaWRlIGluZGV4Lmh0bWwgKGEgc2VydmljZSB3b3JrZXIgY2FuIG9ubHkgY29udHJvbAogICBwYWdlcyBhdCBvciBiZWxvdyBpdHMgb3duIGZvbGRlciwgc28gaXQgY2Fubm90IHN0YXkgaW5zaWRlIGFzc2V0cy8pLgogICBUaGUgcGFnZSByZWdpc3RlcnMgInN3LmpzIiBmcm9tIHRoZSByb290OyBpZiBpdCBpcyBtaXNzaW5nIHRoZXJlLAogICB0aGUgd2Vic2l0ZSBzdGlsbCB3b3JrcyBleGFjdGx5IGFzIGJlZm9yZSwganVzdCB3aXRob3V0IG9mZmxpbmUuICovCiJ1c2Ugc3RyaWN0IjsKCnZhciBDQUNIRSA9ICJuZXdhLWxpcGktYXBwLXY0IjsgLyogdjQ6IGlQaG9uZSBBZGQgdG8gSG9tZSBTY3JlZW4gc3RlcHMgZml4ZWQgKi8KdmFyIENPUkUgPSBbCiAgIi4vIiwKICAiLi9pbmRleC5odG1sIiwKICAiLi9hc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3QiLAogICIuL2Fzc2V0cy9hcHAtaWNvbi0xOTIucG5nIiwKICAiLi9hc3NldHMvYXBwLWljb24tNTEyLnBuZyIsCiAgIi4vYXNzZXRzL2FwcC1pY29uLW1hc2thYmxlLTUxMi5wbmciLAogICIuL2Fzc2V0cy9hcHAtaWNvbi0xODAucG5nIiwKICAiLi9hc3NldHMvTm90b1NhbnNOZXdhLVJlZ3VsYXIudHRmIiwKICAiLi9hc3NldHMvTmVwYWxpSmhhQWx3YXlzLVJlZ3VsYXIudHRmIiwKICAiLi9hc3NldHMvYmhhbnViaGFrdGEtYWNoYXJ5YS5qcGciCl07CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImluc3RhbGwiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsKICAgICAgLyogYWRkIG9uZSBieSBvbmUgc28gYSBzaW5nbGUgbWlzc2luZyBmaWxlIGNhbm5vdCBzdG9wIHRoZSByZXN0ICovCiAgICAgIHJldHVybiBQcm9taXNlLmFsbChDT1JFLm1hcChmdW5jdGlvbiAodXJsKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlLmFkZCh1cmwpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLnNraXBXYWl0aW5nKCk7IH0pCiAgKTsKfSk7CgpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLm1hcChmdW5jdGlvbiAoa2V5KSB7CiAgICAgICAgcmV0dXJuIGtleSA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrZXkpOwogICAgICB9KSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuY2xpZW50cy5jbGFpbSgpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJmZXRjaCIsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciByZXEgPSBldmVudC5yZXF1ZXN0OwogIGlmIChyZXEubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIHZhciB1cmwgPSBuZXcgVVJMKHJlcS51cmwpOwoKICAvKiBQYWdlIHZpc2l0czogZnJlc2ggY29weSBmaXJzdCAoc28gdXBkYXRlcyBhcnJpdmUpLCBzYXZlZCBjb3B5CiAgICAgd2hlbiB0aGVyZSBpcyBubyBpbnRlcm5ldCDigJQgbGV0dGVycywgd29yZHMsIHF1aXosIHRyYWNpbmcgYW5kCiAgICAgdGhlIGNvbnZlcnRlciB0aGVuIGtlZXAgd29ya2luZyBvZmZsaW5lLiAqLwogIGlmIChyZXEubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KCIuL2luZGV4Lmh0bWwiLCBjb3B5KTsgfSk7CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgIHJldHVybiBjYWNoZXMubWF0Y2goIi4vaW5kZXguaHRtbCIpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICAgICAgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goIi4vIik7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgdmFyIHNhbWVTaXRlID0gdXJsLm9yaWdpbiA9PT0gc2VsZi5sb2NhdGlvbi5vcmlnaW47CiAgdmFyIGdvb2dsZUZvbnRzID0gdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ29vZ2xlYXBpcy5jb20iIHx8CiAgICAgICAgICAgICAgICAgICAgdXJsLmhvc3RuYW1lID09PSAiZm9udHMuZ3N0YXRpYy5jb20iOwogIC8qIEV2ZXJ5dGhpbmcgZWxzZSAob25saW5lIHRyYW5zbGF0aW9uLCB0aGUgTmVwYWxpIGdpcmwgdm9pY2UpCiAgICAgZ29lcyBzdHJhaWdodCB0byB0aGUgbmV0d29yaywgdW50b3VjaGVkLiAqLwogIGlmICghc2FtZVNpdGUgJiYgIWdvb2dsZUZvbnRzKSByZXR1cm47CgogIC8qIEZvbnRzLCBpY29ucyBhbmQgcGljdHVyZXM6IHNhdmVkIGNvcHkgZmlyc3QsIHJlZnJlc2ggYmVoaW5kIGl0LiAqLwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIHZhciByZWZyZXNoID0gZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIChyZXMub2sgfHwgcmVzLnR5cGUgPT09ICJvcGFxdWUiKSkgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQocmVxLCBjb3B5KTsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGhpdDsgfSk7CiAgICAgIHJldHVybiBoaXQgfHwgcmVmcmVzaDsKICAgIH0pCiAgKTsKfSk7Cg== — so
    registration only runs on the live site / local testing, and
    silently does nothing anywhere the file is not present. */
 var deferredInstallPrompt = null;
@@ -5841,6 +5866,14 @@ var installSheetLastFocus = null;
 function isStandaloneApp(){
   return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
     window.navigator.standalone === true;
+}
+function isIosSafari(){
+  var ua = navigator.userAgent || "";
+  return installPlatform() === "ios" && /safari/i.test(ua) &&
+    !/crios|fxios|edgios|opios|gsa\//i.test(ua);
+}
+function isIphone(){
+  return /iphone|ipod/i.test(navigator.userAgent || "");
 }
 function installPlatform(){
   var ua = navigator.userAgent || "";
@@ -5868,8 +5901,17 @@ function refreshInstallSheet(){
   document.getElementById("installStepsList").innerHTML = stepKeys.map(function(k){
     return "<li><span>" + t(k) + "</span></li>";
   }).join("");
+  var ios = platform === "ios";
+  /* iPhone has only one real route (Safari Share), so the second,
+     identical Install option is hidden there — two buttons doing
+     the same thing read as "nothing happened" when tapped. */
+  document.getElementById("installOptionInstall").hidden = ios;
+  document.getElementById("installSheetIntro").textContent =
+    ios ? t("appIosDoNow") : t("appSheetIntro");
+  document.getElementById("installShareArrowText").textContent = t("appIosShareWhere");
+  document.getElementById("installShareArrow").hidden = !(ios && isIphone() && isIosSafari());
   document.getElementById("installNote").textContent =
-    platform === "ios" ? t("appIosNote") : "";
+    ios ? (isIosSafari() ? t("appIosNote") : t("appIosOpenSafari")) : "";
   /* with a real install offer waiting, choosing an option installs
      directly, so the steps stay hidden until they are needed */
   steps.hidden = !!deferredInstallPrompt && !installStepsForced;
@@ -5878,6 +5920,7 @@ function openInstallSheet(forceSteps){
   var backdrop = document.getElementById("installBackdrop");
   if (!backdrop) return;
   installStepsForced = !!forceSteps;
+  document.getElementById("installSheet").classList.remove("steps-only");
   refreshInstallSheet();
   if (backdrop.hidden){
     installSheetLastFocus = document.activeElement;
@@ -5885,7 +5928,10 @@ function openInstallSheet(forceSteps){
     document.body.classList.add("install-open");
   }
   var first = document.getElementById("installOptionHome");
-  if (first) first.focus({preventScroll:true});
+  /* no autofocus on touch screens: on iPhone it makes Safari jump
+     and the sheet looks as if it did not open */
+  if (first && window.matchMedia && window.matchMedia("(pointer: fine)").matches)
+    first.focus({preventScroll:true});
 }
 function closeInstallSheet(){
   var backdrop = document.getElementById("installBackdrop");
@@ -5901,13 +5947,21 @@ function showInstallSteps(){
   refreshInstallSheet();
   var steps = document.getElementById("installSteps");
   if (!steps) return;
+  steps.hidden = false;
+  /* visible change on tap: options go away, the 3 taps take the
+     whole sheet, starting at the top of the sheet */
+  document.getElementById("installSheet").classList.add("steps-only");
   steps.classList.remove("flash");
   void steps.offsetWidth; /* restart the highlight */
   steps.classList.add("flash");
   window.setTimeout(function(){ steps.classList.remove("flash"); }, 1600);
   var reduce = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  steps.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"nearest"});
+  var sheet = document.getElementById("installSheet");
+  try {
+    sheet.scrollTo({top: Math.max(0, steps.offsetTop - 12),
+      behavior: reduce ? "auto" : "smooth"});
+  } catch (e) { sheet.scrollTop = Math.max(0, steps.offsetTop - 12); }
 }
 function updateInstallStatus(){
   var btn = document.getElementById("installBtn");
