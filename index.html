@@ -21,7 +21,7 @@
 <link rel="icon" href="data:," />
 <title>English to Nepali &amp; Nepal Lipi (Newa Script) Translator | Newa Lipi — Learn Newa Letters</title>
 <meta name="description" content="Free English to Nepali translator and English to Nepal Lipi (Newa/Prachalit script) converter: Roman Nepali transliteration into Devanagari and Newa script, Indian Nepali (India) words, and learn Newa letters with quiz and tracing practice. Created by Pratyaksha, Siliguri, Darjeeling." />
-<meta name="keywords" content="Pratyaksha, Created by Pratyaksha, Newa Lipi by Pratyaksha, English to Nepali translator, English to Nepal Lipi, Nepal Lipi translator, Newa script, Prachalit script, Nepali in Newa script, Roman Nepali transliteration, Devanagari to Newa converter, Newa to Devanagari, learn Newa letters, Indian Nepali, Nepali India, learn Nepali online, Nepali translator free, speak English to Nepali, Nepali voice typing, listen in Nepali" />
+<meta name="keywords" content="Pratyaksha, Created by Pratyaksha, Newa Lipi by Pratyaksha, English to Nepali translator, English to Nepal Lipi, Nepal Lipi translator, Newa script, Prachalit script, Nepali in Newa script, Roman Nepali transliteration, Devanagari to Newa converter, Newa to Devanagari, learn Newa letters, Indian Nepali, Nepali India, learn Nepali online, Nepali translator free, speak English to Nepali, Nepali voice typing, listen in Nepali, Nepali girl voice, Nepali female voice" />
 <meta name="author" content="Pratyaksha" />
 <meta name="creator" content="Pratyaksha" />
 <meta name="publisher" content="Pratyaksha" />
@@ -621,6 +621,10 @@
   .voice-status{color:var(--muted);font-weight:600;font-size:.98rem;display:flex;align-items:center}
   .voice-status.active{color:var(--good)}
   .voice-status.error{color:var(--crimson)}
+  /* small credit for the Nepali girl voice, under the voice buttons */
+  .voice-credit{margin:10px 0 0;color:var(--muted);font-size:.92rem}
+  .voice-credit a{color:var(--crimson);font-weight:700;text-decoration:none;display:inline-block;padding:10px 2px;margin:-10px 0}
+  .voice-credit a:hover{text-decoration:underline}
   @media (max-width:640px){
     .voice-row .btn{flex:1 1 42%;min-height:54px;padding:10px 12px}
     .voice-status{flex:1 1 100%;text-align:center;justify-content:center}
@@ -1375,6 +1379,8 @@
         </button>
         <span class="voice-status" id="voiceStatus" role="status" aria-live="polite">Tap the mic and speak — no typing needed.</span>
       </div>
+      <p class="voice-credit"><span data-i18n="voiceGirlCredit">Nepali girl voice:</span>
+        <a href="https://github.com/NikitHamal/Sakhiya" target="_blank" rel="noopener">Voice by Sakhiya</a></p>
       <div class="translate-row" id="translateRow">
         <button class="btn btn-primary" id="translateBtn" data-i18n="translateBtn">Translate online</button>
         <span class="translate-status" id="translateStatus" role="status" aria-live="polite">Online translation ready — unlimited words</span>
@@ -1799,6 +1805,10 @@ var STR = {
   voiceNoSpeech:{en:"Nothing was heard — tap the mic and speak again.",ne:"केही सुनिएन — माइक छोएर फेरि बोल्नुहोस्।",hi:"कुछ सुनाई नहीं दिया — माइक छूकर फिर बोलें।",bn:"কিছু শোনা যায়নি — মাইকে স্পর্শ করে আবার বলুন।"},
   voiceError:{en:"Voice typing stopped — please try again.",ne:"आवाजले लेख्न रोकियो — फेरि चलाउनुहोस्।",hi:"आवाज़ से लिखना रुक गया — फिर आज़माएँ।",bn:"ভয়েস টাইপিং থেমে গেছে — আবার চেষ্টা করুন।"},
   voiceNothingToListen:{en:"Nothing to listen to yet — type or speak first.",ne:"सुन्ने केही छैन — पहिला लेख्नुहोस् वा बोल्नुहोस्।",hi:"सुनने के लिए अभी कुछ नहीं — पहले लिखें या बोलें।",bn:"শোনার মতো এখন কিছু নেই — আগে লিখুন বা বলুন।"},
+  voiceGirlCredit:{en:"Nepali girl voice:",ne:"नेपाली केटीको आवाज:",hi:"नेपाली लड़की की आवाज़:",bn:"নেপালি মেয়ের কণ্ঠ:"},
+  voiceGirlLoading:{en:"Loading the Nepali girl voice… {n}% (first time only)",ne:"नेपाली केटीको आवाज ल्याउँदै छ… {n}% (पहिलो पटक मात्र)",hi:"नेपाली लड़की की आवाज़ ला रहे हैं… {n}% (सिर्फ़ पहली बार)",bn:"নেপালি মেয়ের কণ্ঠ আনা হচ্ছে… {n}% (শুধু প্রথমবার)"},
+  voiceGirlSpeaking:{en:"Speaking in Nepali — girl voice…",ne:"नेपालीमा बोल्दै छ — केटीको आवाज…",hi:"नेपाली में बोल रहे हैं — लड़की की आवाज़…",bn:"নেপালিতে বলা হচ্ছে — মেয়ের কণ্ঠ…"},
+  voiceGirlFallback:{en:"Girl voice could not load — using this device's Nepali voice.",ne:"केटीको आवाज आउन सकेन — यो यन्त्रको नेपाली आवाज चलाउँदै छ।",hi:"लड़की की आवाज़ नहीं आ सकी — इस डिवाइस की नेपाली आवाज़ चला रहे हैं।",bn:"মেয়ের কণ্ঠ আসতে পারেনি — এই ডিভাইসের নেপালি কণ্ঠ চলছে।"},
   translateBtn:{en:"Translate online",ne:"अनलाइन अनुवाद गर्नुहोस्",hi:"ऑनलाइन अनुवाद करें",bn:"অনলাইনে অনুবাদ করুন"},
   statusReady:{en:"Online translation ready — unlimited words",ne:"अनलाइन अनुवाद तयार छ — असीमित शब्द",hi:"ऑनलाइन अनुवाद तैयार है — असीमित शब्द",bn:"অনলাইন অনুবাদ তৈরি — সীমাহীন শব্দ"},
   statusLoading:{en:"Dictionary shown — translating online…",ne:"शब्दकोश देखाइएको छ — अनलाइन अनुवाद हुँदै छ…",hi:"शब्दकोश दिखाया गया है — ऑनलाइन अनुवाद हो रहा है…",bn:"অভিধান দেখানো হয়েছে — অনলাইনে অনুবাদ হচ্ছে…"},
@@ -4950,10 +4960,16 @@ document.querySelectorAll(".chip[data-translit-example]").forEach(function(chip)
    Mic button: English mode listens in English (en-IN), Roman mode listens
    in Nepali (ne-NP) — the words land in the input box and translate at
    once, so speaking is faster than typing. Listen button: reads the
-   Devanagari result aloud in Nepali (ne-NP voice), even while the same
-   words are shown in Newa script — the language is Nepali either way.
-   Uses the browser's own speech services; nothing is recorded or kept.
-   Browsers without voice typing (e.g. Firefox) get a clear message. */
+   Devanagari result aloud in a Nepali girl voice — Sakhiya Laya, the
+   small open Nepali voice (code MIT; voice free for noncommercial and
+   educational use, credited under the buttons) — even while the same
+   words are shown in Newa script, because the language is Nepali either
+   way. The voice (about 6 MB) is fetched only on the first Listen tap,
+   then kept in the browser cache, and it speaks on the device itself:
+   the text is never uploaded. If it cannot load (no internet, very old
+   browser), the device's own Nepali voice reads instead, so Listen
+   always works. Browsers without voice typing (e.g. Firefox) get a
+   clear message. */
 var SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 var recognition = null;
 var voiceListening = false;
@@ -4965,10 +4981,16 @@ var voiceSpeaking = false;
 var speakSeq = 0;          /* only the newest reading may update the page */
 var voiceStatusKey = "voiceHint";
 var voiceStatusKind = "";  /* "" | "active" | "error" */
+var voiceStatusArg = null; /* number shown inside the status, e.g. loading % */
+var girlVoice = null;      /* loaded Sakhiya girl voice, kept for next taps */
+var girlVoiceLoading = null; /* its loading promise while it downloads */
+var girlPlayback = null;   /* current girl-voice reading, for Stop */
+var girlAudioCtx = null;   /* opened inside the tap, so iPhone allows sound */
 
-function setVoiceStatus(key, kind){
+function setVoiceStatus(key, kind, arg){
   voiceStatusKey = key;
   voiceStatusKind = kind || "";
+  voiceStatusArg = (arg === undefined ? null : arg);
   refreshVoiceText();
 }
 function refreshVoiceText(){
@@ -4994,7 +5016,9 @@ function refreshVoiceText(){
     }
   }
   voiceBtn.disabled = false;
-  status.textContent = t(voiceStatusKey);
+  status.textContent = voiceStatusArg === null
+    ? t(voiceStatusKey)
+    : t(voiceStatusKey, {n: localNum(voiceStatusArg)});
   status.className = "voice-status" + (voiceStatusKind ? " " + voiceStatusKind : "");
 }
 
@@ -5064,6 +5088,10 @@ function stopListening(){
 }
 function stopSpeaking(){
   speakSeq++;
+  if (girlPlayback){
+    try { girlPlayback.cancel(); } catch(e){ /* already stopped */ }
+    girlPlayback = null;
+  }
   if (window.speechSynthesis) window.speechSynthesis.cancel();
   if (voiceSpeaking){
     voiceSpeaking = false;
@@ -5082,6 +5110,8 @@ function stopVoiceAll(){
   setVoiceStatus("voiceHint", "");
 }
 
+/* the device's own Nepali voice, only as a backup if the girl voice
+   cannot load (no internet on the first tap, very old browser) */
 function nepaliVoice(){
   if (!window.speechSynthesis) return null;
   var voices = window.speechSynthesis.getVoices() || [];
@@ -5091,19 +5121,9 @@ function nepaliVoice(){
   }
   return null;
 }
-function listenInNepali(){
-  if (voiceSpeaking){ stopSpeaking(); return; }
-  if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined"){
-    setVoiceStatus("voiceListenUnsupported", "error");
-    return;
-  }
-  var text = document.getElementById("translitDev").textContent.trim();
-  if (!text){
-    setVoiceStatus("voiceNothingToListen", "error");
-    return;
-  }
-  if (voiceListening) stopListening();
-  stopSpeaking();
+function speakWithDeviceVoice(text, seq){
+  if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === "undefined")
+    return false;
   /* read sentence by sentence, so long text is not cut off */
   var sentences = text.match(/[^।.!?\n]+[।.!?]*/g) || [text];
   var chunks = [], chunk = "";
@@ -5115,11 +5135,8 @@ function listenInNepali(){
   });
   if (chunk) chunks.push(chunk);
   if (!chunks.length) chunks = [text];
-  var seq = ++speakSeq;
   var remaining = chunks.length;
   var voice = nepaliVoice();
-  voiceSpeaking = true;
-  setVoiceStatus("voiceSpeaking", "active");
   function chunkDone(){
     if (seq !== speakSeq) return;
     remaining--;
@@ -5137,14 +5154,129 @@ function listenInNepali(){
     utter.onerror = chunkDone;
     window.speechSynthesis.speak(utter);
   });
+  return true;
 }
 
+/* load the Sakhiya girl voice once: its small script first, then the
+   voice itself (about 6 MB, kept in the browser cache after that) */
+function loadGirlVoice(onProgress){
+  if (girlVoice) return Promise.resolve(girlVoice);
+  if (girlVoiceLoading) return girlVoiceLoading;
+  girlVoiceLoading = new Promise(function(resolve, reject){
+    function loadModel(){
+      window.Sakhiya.load({
+        model: "sakhiya-laya",
+        onStatus: function(stage, detail){
+          if (stage === "model" && detail && detail.total > 0 && onProgress)
+            onProgress(Math.min(100, Math.round(detail.loaded / detail.total * 100)));
+        }
+      }).then(function(voice){
+        girlVoice = voice;
+        girlVoiceLoading = null;
+        resolve(voice);
+      }, function(err){
+        girlVoiceLoading = null;
+        reject(err);
+      });
+    }
+    if (window.Sakhiya && window.Sakhiya.load){ loadModel(); return; }
+    var script = document.createElement("script");
+    script.src = "https://nikithamal.github.io/Sakhiya/sakhiya.js";
+    script.onload = function(){
+      if (window.Sakhiya && window.Sakhiya.load) loadModel();
+      else { girlVoiceLoading = null; reject(new Error("girl voice script")); }
+    };
+    script.onerror = function(){
+      girlVoiceLoading = null;
+      reject(new Error("girl voice script"));
+    };
+    document.head.appendChild(script);
+  });
+  return girlVoiceLoading;
+}
+
+function listenInNepali(){
+  if (voiceSpeaking){ stopSpeaking(); return; }
+  var text = document.getElementById("translitDev").textContent.trim();
+  if (!text){
+    setVoiceStatus("voiceNothingToListen", "error");
+    return;
+  }
+  if (voiceListening) stopListening();
+  stopSpeaking();
+  var seq = ++speakSeq;
+  voiceSpeaking = true;
+  /* open the sound inside this tap, so the phone allows it even while
+     the girl voice is still downloading */
+  try {
+    var AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtor){
+      if (!girlAudioCtx) girlAudioCtx = new AudioCtor();
+      if (girlAudioCtx.state !== "running") girlAudioCtx.resume();
+    }
+  } catch(e){ girlAudioCtx = null; }
+  setVoiceStatus(girlVoice ? "voiceGirlSpeaking" : "voiceGirlLoading",
+    "active", girlVoice ? null : 0);
+  var settled = false;
+  function fallback(){
+    if (settled || seq !== speakSeq) return;
+    settled = true;
+    girlPlayback = null;
+    if (speakWithDeviceVoice(text, seq))
+      setVoiceStatus("voiceGirlFallback", "active");
+    else {
+      voiceSpeaking = false;
+      setVoiceStatus("voiceListenUnsupported", "error");
+    }
+  }
+  /* on a very slow connection the device voice reads this time, while
+     the girl voice keeps downloading for the next tap */
+  var slowTimer = setTimeout(fallback, 30000);
+  loadGirlVoice(function(percent){
+    if (seq === speakSeq && !settled)
+      setVoiceStatus("voiceGirlLoading", "active", percent);
+  }).then(function(voice){
+    clearTimeout(slowTimer);
+    if (settled || seq !== speakSeq) return;
+    settled = true;
+    setVoiceStatus("voiceGirlSpeaking", "active");
+    var started = false, finished = false;
+    function finish(){
+      if (finished || seq !== speakSeq) return;
+      finished = true;
+      girlPlayback = null;
+      voiceSpeaking = false;
+      setVoiceStatus("voiceHint", "");
+    }
+    try {
+      var options = {lang: "ne", speed: 0.94};
+      if (girlAudioCtx) options.context = girlAudioCtx;
+      girlPlayback = voice.play(text, options);
+    } catch(e){ settled = false; fallback(); return; }
+    if (girlPlayback.on){
+      girlPlayback.on("start", function(){ started = true; });
+      girlPlayback.on("end", finish);
+      girlPlayback.on("error", function(){
+        if (!started){ settled = false; fallback(); }
+        else finish();
+      });
+    }
+    if (girlPlayback.done && girlPlayback.done.catch)
+      girlPlayback.done.catch(function(){
+        if (!started && seq === speakSeq){ settled = false; fallback(); }
+        else finish();
+      });
+  }, function(){
+    clearTimeout(slowTimer);
+    fallback();
+  });
+}
 document.getElementById("voiceBtn").addEventListener("click", function(){
   if (voiceListening) stopListening();
   else startListening();
 });
 document.getElementById("listenBtn").addEventListener("click", listenInNepali);
-/* warm up the voice list so a Nepali voice is ready on the first tap */
+/* warm up the device voice list, so the backup voice is ready if needed */
 if (window.speechSynthesis){
   window.speechSynthesis.getVoices();
   if (window.speechSynthesis.addEventListener)
