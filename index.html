@@ -1366,8 +1366,8 @@
         <button class="mode-btn" id="modeRoman" data-translit-mode="roman" aria-pressed="false" data-i18n="modeRoman">Roman Nepali → Nepali</button>
       </div>
       <label class="translit-label" for="translitInput" id="translitInputLabel">English</label>
-      <textarea class="translit-input" id="translitInput" rows="3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="predictHint"
-        placeholder="water, friend, good morning…">Good morning, my friend. I love my mother tongue.</textarea>
+      <!-- always blank: no pre-filled sentence or words, ready to type or speak -->
+      <textarea class="translit-input" id="translitInput" rows="3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="predictHint"></textarea>
       <div class="voice-row">
         <button class="btn btn-voice" id="voiceBtn" aria-pressed="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
@@ -1451,7 +1451,8 @@
       <div class="conv-grid">
         <div>
           <label for="convInput" id="convInputLabel">नेपाली · Devanagari</label>
-          <textarea id="convInput" rows="4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="यहाँ लेख्नुहोस्…">मेरो मातृभाषा नेपाली हो।</textarea>
+          <!-- always blank: no pre-filled sentence or words -->
+          <textarea id="convInput" rows="4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
         </div>
         <div>
           <label id="convOutputLabel"><span class="newa">𑐣𑐾𑐥𑐵𑐮</span> · Newa script</label>
@@ -1859,7 +1860,6 @@ var STR = {
   copyFailed:{en:"✕ Copy failed",ne:"✕ कपी भएन",hi:"✕ कॉपी नहीं हुआ",bn:"✕ কপি হয়নি"},
   writeFirst:{en:"Write something first.",ne:"पहिला केही लेख्नुहोस्।",hi:"पहले कुछ लिखें।",bn:"আগে কিছু লিখুন।"},
   copyFail:{en:"Copy failed — select the text and copy it manually.",ne:"कपी भएन — अक्षर छानेर आफैँ कपी गर्नुहोस्।",hi:"कॉपी नहीं हुआ — अक्षर चुनकर खुद कॉपी करें।",bn:"কপি হয়নি — লেখা বেছে নিয়ে নিজে কপি করুন।"},
-  phWriteDeva:{en:"यहाँ लेख्नुहोस्…",ne:"यहाँ लेख्नुहोस्…",hi:"यहाँ लिखें…",bn:"এখানে লিখুন…"},
   phOutNewa:{en:"Newa script will appear here…",ne:"नेवा लिपि यहाँ देखिन्छ…",hi:"नेवा लिपि यहाँ दिखेगी…",bn:"নেওয়া লিপি এখানে দেখা যাবে…"},
   phOutDeva:{en:"Devanagari will appear here…",ne:"देवनागरी यहाँ देखिन्छ…",hi:"देवनागरी यहाँ दिखेगी…",bn:"দেবনাগরী এখানে দেখা যাবে…"},
   ariaSections:{en:"Sections",ne:"खण्डहरू",hi:"भाग",bn:"অংশ"},
@@ -4879,9 +4879,9 @@ function acceptSuggestion(entry){
   runTranslit(true);
 }
 
-/* mode switch: English translation <-> Roman Nepali transliteration */
-var ENGLISH_EXAMPLE = "Good morning, my friend. I love my mother tongue.";
-var ROMAN_EXAMPLE = "namaste, mero matribhasha nepali ho.";
+/* mode switch: English translation <-> Roman Nepali transliteration.
+   The translation box always stays blank until the visitor types or
+   speaks — never pre-fill it with a sentence or words. */
 function refreshTranslitModeText(){
   var english = translitMode === "english";
   document.querySelectorAll("[data-translit-mode]").forEach(function(btn){
@@ -4894,9 +4894,7 @@ function refreshTranslitModeText(){
     t(english ? "translitGuideEn" : "translitGuide");
   document.getElementById("translitNote").innerHTML =
     t(english ? "translitNoteEn" : "translitNote");
-  document.getElementById("translitInput").placeholder = english
-    ? "water, friend, good morning…"
-    : "namaste, tapailai kasto chha?";
+  document.getElementById("translitInput").placeholder = "";
   document.getElementById("englishExamples").hidden = !english;
   document.getElementById("romanExamples").hidden = english;
   document.getElementById("translateRow").hidden = !english;
@@ -4906,12 +4904,8 @@ function refreshTranslitModeText(){
 function setTranslitMode(mode){
   if (typeof stopVoiceAll === "function") stopVoiceAll();
   translitMode = mode;
-  var ta = document.getElementById("translitInput");
-  if (mode === "english" && (ta.value === ROMAN_EXAMPLE || !ta.value.trim())){
-    ta.value = ENGLISH_EXAMPLE;
-  } else if (mode === "roman" && (ta.value === ENGLISH_EXAMPLE || !ta.value.trim())){
-    ta.value = ROMAN_EXAMPLE;
-  }
+  /* switching mode never adds words: a blank box stays blank,
+     and the visitor's own words are kept as they are */
   refreshTranslitModeText();
   runTranslit(true);
 }
@@ -5026,10 +5020,8 @@ function startListening(){
   if (!SpeechRecognitionCtor || voiceListening) return;
   stopSpeaking();
   var ta = document.getElementById("translitInput");
-  /* the untouched example sentence is replaced, your own words are kept */
-  var current = ta.value;
-  voiceBase = (current.trim() === ENGLISH_EXAMPLE || current.trim() === ROMAN_EXAMPLE)
-    ? "" : current;
+  /* spoken words are added after whatever is already in the box */
+  voiceBase = ta.value;
   voiceHeard = false;
   voiceErrorKey = null;
   voiceStopRequested = false;
@@ -5378,7 +5370,7 @@ function setDirection(toNewaFlag){
   document.getElementById("convInputLabel").innerHTML = t(toNewaDir ? "labelDeva" : "labelNewa");
   document.getElementById("convOutputLabel").innerHTML = t(toNewaDir ? "labelNewa" : "labelDeva");
   var input = document.getElementById("convInput");
-  input.placeholder = toNewaDir ? t("phWriteDeva") : "𑐫𑐴𑐵𑑃 𑐮𑐾𑐏𑑂𑐣𑐸𑐴𑑀𑐳𑑂…";
+  input.placeholder = "";
   input.classList.toggle("newa", !toNewaDir);
   var out = document.getElementById("convOutput");
   out.classList.toggle("newa-out", toNewaDir);
@@ -5435,6 +5427,10 @@ function fallbackCopy(text, done, failed){
 /* ============ init ============ */
 selectLetter(LETTERS[0], false);
 newQuiz();
+/* translation and converter boxes always start blank — no pre-filled
+   sentence or words, even if the browser restored an old value */
+document.getElementById("translitInput").value = "";
+document.getElementById("convInput").value = "";
 runTranslit();
 runConverter();
 /* start in the device language when it is Nepali, Hindi or Bangla,
