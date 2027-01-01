@@ -7,7 +7,9 @@ const toNewa=t=>[...t].map(c=>DEV_TO_NEWA[c]||c).join('');
 const NEWA_TO_DEV={}; Object.entries(DEV_TO_NEWA).forEach(([d,n])=>NEWA_TO_DEV[n]=d);
 const toDev=t=>[...t].map(c=>NEWA_TO_DEV[c]||c).join('');
 const FIX=[[/कालिम्पोङ|कालिम्पुङ/g,'कालेबुङ'],[/सिलिगुडी|सिलगुडी|सिलिगुरी/g,'सिलगढी'],[/दार्जीलिङ|दार्जिलिंग/g,'दार्जिलिङ'],[/खर्साङ्ग/g,'खर्साङ'],[/गंगटोक|गङटोक/g,'गान्तोक']];
-const fix=t=>FIX.reduce((s,[r,v])=>s.replace(r,v),t);
+const PHRASE_FIX=[[/थण्डा मौसम|ठण्डा मौसम|ठंडा मौसम|थन्डा मौसम/g,'चिसो मौसम'],[/थण्डा|ठण्डा|ठंडा|थन्डा/g,'चिसो'],[/ठंड/g,'चिसो']];
+const fix=t=>PHRASE_FIX.reduce((s,[r,v])=>s.replace(r,v),FIX.reduce((s,[r,v])=>s.replace(r,v),t));
+const isNepali=t=>/[\u0900-\u097F]/.test(t)&&!/[\u0980-\u09FF]/.test(t);
 let originals=null, devanagariText='';
 let cache=new Map();
 try{const saved=JSON.parse(localStorage.getItem('newalipi-cache')||'{}');Object.entries(saved).forEach(([k,v])=>cache.set(k,v));}catch(e){}
@@ -23,7 +25,7 @@ function collect(){
   return nodes;
 }
 const COMMON={'Home':'गृहपृष्ठ','Search':'खोज्नुहोस्','Images':'तस्बिरहरू','Videos':'भिडियोहरू','News':'समाचार','Maps':'नक्सा','Sign in':'साइन इन गर्नुहोस्','Settings':'सेटिङ','About':'बारेमा','Contact':'सम्पर्क','Read more':'थप पढ्नुहोस्','Learn more':'थप जान्नुहोस्','Next':'अर्को','Previous':'अघिल्लो','Back':'पछाडि','Menu':'मेनु','Close':'बन्द गर्नुहोस्','Listen':'सुन्नुहोस्','Share':'साझा गर्नुहोस्','Download':'डाउनलोड','Free':'निःशुल्क','Welcome':'स्वागत छ','Thank you':'धन्यवाद'};
-async function translateOne(text){
+async function translateOne(text){const low=text.trim().toLowerCase();if(low==='chilling weather'||low==='cold weather')return 'चिसो मौसम';if(low==='chilling')return 'चिसो';
   if(COMMON[text]) return COMMON[text];
   if(cache.has(text)) return cache.get(text);
   let out='';
@@ -32,10 +34,14 @@ async function translateOne(text){
     const r=await fetch(url); const j=await r.json();
     out=fix((j[0]||[]).map(x=>x[0]).join(''));
   }catch(e){}
-  if(!out){
-    const r2=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,480))+'&langpair=en|ne');
-    const j2=await r2.json(); out=fix(j2.responseData.translatedText||text);
+  if(!isNepali(out)){
+    try{const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ne&dt=t&q='+encodeURIComponent(text));const j=await r.json();const o2=fix((j[0]||[]).map(x=>x[0]).join(''));if(isNepali(o2))out=o2;}catch(e){}
   }
+  if(!isNepali(out)){
+    try{const r2=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,480))+'&langpair=en|ne');
+    const j2=await r2.json();const o3=fix(j2.responseData.translatedText||'');if(isNepali(o3))out=o3;}catch(e){}
+  }
+  if(!isNepali(out))out=text;
   cache.set(text,out); saveCache(); return out;
 }
 function banner(msg){
