@@ -12,8 +12,8 @@ const fix=t=>PHRASE_FIX.reduce((s,[r,v])=>s.replace(r,v),FIX.reduce((s,[r,v])=>s
 const isNepali=t=>/[\u0900-\u097F]/.test(t)&&!/[\u0980-\u09FF]/.test(t)&&!/YOU USED ALL|QUOTA|INVALID EMAIL|MYMEMORY WARNING/i.test(t);
 let originals=null, devanagariText='';
 let cache=new Map();
-try{const saved=JSON.parse(localStorage.getItem('newalipi-cache')||'{}');Object.entries(saved).forEach(([k,v])=>cache.set(k,v));}catch(e){}
-function saveCache(){try{const o={};let i=0;for(const [k,v] of cache){if(i++>800)break;o[k]=v;}localStorage.setItem('newalipi-cache',JSON.stringify(o));}catch(e){}}
+try{const saved=JSON.parse(localStorage.getItem('newalipi-cache-v2')||'{}');Object.entries(saved).forEach(([k,v])=>cache.set(k,v));}catch(e){}
+function saveCache(){try{const o={};let i=0;for(const [k,v] of cache){if(i++>800)break;o[k]=v;}localStorage.setItem('newalipi-cache-v2',JSON.stringify(o));}catch(e){}}
 function collect(){
   const nodes=[], walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){
     const p=n.parentElement; if(!p) return NodeFilter.FILTER_REJECT;
@@ -27,7 +27,7 @@ function collect(){
 const COMMON={'Home':'गृहपृष्ठ','Search':'खोज्नुहोस्','Images':'तस्बिरहरू','Videos':'भिडियोहरू','News':'समाचार','Maps':'नक्सा','Sign in':'साइन इन गर्नुहोस्','Settings':'सेटिङ','About':'बारेमा','Contact':'सम्पर्क','Read more':'थप पढ्नुहोस्','Learn more':'थप जान्नुहोस्','Next':'अर्को','Previous':'अघिल्लो','Back':'पछाडि','Menu':'मेनु','Close':'बन्द गर्नुहोस्','Listen':'सुन्नुहोस्','Share':'साझा गर्नुहोस्','Download':'डाउनलोड','Free':'निःशुल्क','Welcome':'स्वागत छ','Thank you':'धन्यवाद'};
 async function translateOne(text){const low=text.trim().toLowerCase();if(low==='chilling weather'||low==='cold weather')return 'चिसो मौसम';if(low==='chilling')return 'चिसो';
   if(COMMON[text]) return COMMON[text];
-  if(cache.has(text)) return cache.get(text);
+  if(cache.has(text)&&isNepali(cache.get(text))) return cache.get(text);
   let out='';
   try{
     const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ne&dt=t&q='+encodeURIComponent(text);
