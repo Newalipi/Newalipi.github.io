@@ -9,7 +9,7 @@ const toDev=t=>[...t].map(c=>NEWA_TO_DEV[c]||c).join('');
 const FIX=[[/कालिम्पोङ|कालिम्पुङ/g,'कालेबुङ'],[/सिलिगुडी|सिलगुडी|सिलिगुरी/g,'सिलगढी'],[/दार्जीलिङ|दार्जिलिंग/g,'दार्जिलिङ'],[/खर्साङ्ग/g,'खर्साङ'],[/गंगटोक|गङटोक/g,'गान्तोक']];
 const PHRASE_FIX=[[/थण्डा मौसम|ठण्डा मौसम|ठंडा मौसम|थन्डा मौसम/g,'चिसो मौसम'],[/थण्डा|ठण्डा|ठंडा|थन्डा/g,'चिसो'],[/ठंड/g,'चिसो']];
 const fix=t=>PHRASE_FIX.reduce((s,[r,v])=>s.replace(r,v),FIX.reduce((s,[r,v])=>s.replace(r,v),t));
-const isNepali=t=>/[\u0900-\u097F]/.test(t)&&!/[\u0980-\u09FF]/.test(t);
+const isNepali=t=>/[\u0900-\u097F]/.test(t)&&!/[\u0980-\u09FF]/.test(t)&&!/YOU USED ALL|QUOTA|INVALID EMAIL|MYMEMORY WARNING/i.test(t);
 let originals=null, devanagariText='';
 let cache=new Map();
 try{const saved=JSON.parse(localStorage.getItem('newalipi-cache')||'{}');Object.entries(saved).forEach(([k,v])=>cache.set(k,v));}catch(e){}
