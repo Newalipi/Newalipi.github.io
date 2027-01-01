@@ -28,12 +28,10 @@ const COMMON={'Home':'गृहपृष्ठ','Search':'खोज्नुह�
 async function translateOne(text){const low=text.trim().toLowerCase();if(low==='chilling weather'||low==='cold weather')return 'चिसो मौसम';if(low==='chilling')return 'चिसो';
   if(COMMON[text]) return COMMON[text];
   if(cache.has(text)&&isNepali(cache.get(text))) return cache.get(text);
-  let out='';
-  try{
-    const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ne&dt=t&q='+encodeURIComponent(text);
+  let out='';try{const lr=await fetch('http://127.0.0.1:8765/?q='+encodeURIComponent(text));const lj=await lr.json();if(isNepali(lj.text))out=fix(lj.text);}catch(e){}
+  try{if(!out){const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ne&dt=t&q='+encodeURIComponent(text);
     const r=await fetch(url); const j=await r.json();
-    out=fix((j[0]||[]).map(x=>x[0]).join(''));
-  }catch(e){}
+    out=fix((j[0]||[]).map(x=>x[0]).join(''));}}catch(e){}
   if(!isNepali(out)){
     try{const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ne&dt=t&q='+encodeURIComponent(text));const j=await r.json();const o2=fix((j[0]||[]).map(x=>x[0]).join(''));if(isNepali(o2))out=o2;}catch(e){}
   }
